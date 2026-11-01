@@ -12,7 +12,7 @@ enum class Diag {
     TestPattern,   // send a bouncing sprite over the wire        [cpu build]
     TftBars,       // color-bar panel test on the display chip    [ppu build]
 };
-constexpr Diag DIAG = Diag::WireLoopback;  // select the test to run
+constexpr Diag DIAG = Diag::None;  // select the test to run
 
 // Run the selected diagnostic. Returns true if one ran (the caller returns early); false for None.
 bool selftest_setup();
