@@ -1,0 +1,266 @@
+// bench — EMU16 synthetic load benchmark (v1). A measuring instrument, not a game: it replays the
+// step list in schedule.gen.txt (generated from bench/schedule.json), one step after another, and
+// generates exactly the per-frame PPU traffic and CPU work each step asks for. No input, no clock,
+// fixed seeds: every run is identical on every host.
+//
+// Each step = SEP_FRAMES of separator + STEP_FRAMES measured:
+//   separator  static screen showing the step label (drawn on its first frame only) + a fixed CPU
+//              burn of SEP_BURN loop iterations, so it shows up in the ESP32 serial log as a
+//              high-emulate / no-push plateau that no measured step reaches.
+//   measured   per frame, in this order: scroll (SET_REG x2), TM_EDIT of `tile` ids, PAL of `pal`
+//              entries, TEXT of `text` cells, `spr` bouncing sprites (OAM), `cpu` burn iterations,
+//              then PRESENT. An axis at 0 emits nothing.
+// After the last step a final "DONE" separator runs, then main returns N_STEPS (pc_emu: RESULT
+// return=N_STEPS; hardware: the CPU halts and the DONE screen stays up).
+//
+// Build (from the repo root):
+//   python bench/gen_schedule.py
+//   python main.py bench/bench.txt --save-rom bench
+include "../lib/sys.lib";
+include "../lib/ppu.lib";
+include "schedule.gen.txt";
+{
+    const PAT_SPRITE = 5;        // pattern slots 1..4 = background tiles, 5 = the sprite
+    const SPR_MIN    = 8;        // sprite positions are kept in [SPR_MIN, SPR_MAX_*] and drawn at
+    const SPR_MAX_X  = 152;      // pos - SPR_MIN, so screen x is 0..144 and y is 0..112 (on screen)
+    const SPR_MAX_Y  = 120;
+
+    // 16-entry RGB565 palette, little-endian.
+    var byte bench_pal[32] = {
+        0x00, 0x00,   //  0 black (backdrop)
+        0xFF, 0xFF,   //  1 white
+        0x00, 0xF8,   //  2 red
+        0xE0, 0x07,   //  3 green
+        0x1F, 0x00,   //  4 blue
+        0xE0, 0xFF,   //  5 yellow
+        0xFF, 0x07,   //  6 cyan
+        0x1F, 0xF8,   //  7 magenta
+        0x10, 0x84,   //  8 gray
+        0x60, 0xFC,   //  9 orange
+        0x20, 0x03,   // 10 dark green
+        0x10, 0x00,   // 11 dark blue
+        0x00, 0x80,   // 12 dark red
+        0x10, 0x80,   // 13 purple
+        0x10, 0x04,   // 14 teal
+        0x18, 0xC6    // 15 light gray
+    };
+
+    var byte scratch[1024];      // boot-time pattern / tilemap staging buffer
+
+    var int spx[64];             // sprite positions + velocities (all 64 seeded at boot)
+    var int spy[64];
+    var int spvx[64];
+    var int spvy[64];
+
+    var int bbuf[32];            // burn() working set
+    var int bacc;
+    var int lcg = 4321;          // fixed-seed LCG for the boot-time sprite layout
+
+    var int scx;                 // background scroll_x (scroll axis, wraps at 512)
+
+    // Current step's parameters, copied out of the st_* arrays once per step.
+    var int c_spr; var int c_tile; var int c_scroll; var int c_pal; var int c_text; var int c_cpu;
+    var int c_tile_w; var int c_tile_h; var int c_text_w; var int c_text_h;
+
+    int lcg_next() {
+        lcg = lcg * 25173 + 13849;
+        return (lcg >> 4) & 0x0FFF;
+    }
+
+    // Tile pattern `slot`: a 4x4-pixel checkerboard of palette colors a/b.
+    void make_tile(int slot, int a, int b) {
+        var int x; var int y; var int c;
+        y = 0;
+        while y < 16 {
+            x = 0;
+            while x < 16 {
+                c = (x >> 2) ^ (y >> 2);
+                if (c & 1) == 1 { c = b; } else { c = a; }
+                scratch[y * 16 + x] = c;
+                x = x + 1;
+            }
+            y = y + 1;
+        }
+        sys_ppu_upload(PPU_PAT + slot * 256, &scratch, 256);
+    }
+
+    // Sprite pattern: a diamond (magenta, white rim) on transparent (index 0).
+    void make_sprite() {
+        var int x; var int y; var int dx; var int dy; var int d; var int c;
+        y = 0;
+        while y < 16 {
+            x = 0;
+            while x < 16 {
+                dx = x - 8; if x < 8 { dx = 7 - x; }
+                dy = y - 8; if y < 8 { dy = 7 - y; }
+                d = dx + dy;
+                c = 0;
+                if d < 8 { c = 1; }
+                if d < 6 { c = 7; }
+                scratch[y * 16 + x] = c;
+                x = x + 1;
+            }
+            y = y + 1;
+        }
+        sys_ppu_upload(PPU_PAT + PAT_SPRITE * 256, &scratch, 256);
+    }
+
+    void boot() {
+        var int i;
+        sys_ppu_upload(PPU_PAL, &bench_pal, 32);
+        ppu_upload_font(&font8x8);
+        make_tile(1, 2, 10);
+        make_tile(2, 3, 11);
+        make_tile(3, 4, 12);
+        make_tile(4, 5, 13);
+        make_sprite();
+        i = 0;                                   // 32x32 tilemap: diagonal stripes of tiles 1..4
+        while i < 1024 {
+            scratch[i] = (((i >> 5) + (i & 31)) & 3) + 1;
+            i = i + 1;
+        }
+        sys_ppu_upload(PPU_TILEMAP, &scratch, 1024);
+        i = 0;
+        while i < 64 {
+            spx[i] = SPR_MIN + lcg_next() % (SPR_MAX_X - SPR_MIN);
+            spy[i] = SPR_MIN + lcg_next() % (SPR_MAX_Y - SPR_MIN);
+            spvx[i] = (lcg_next() & 3) + 1;
+            spvy[i] = (lcg_next() & 1) + 1;
+            if (lcg_next() & 1) == 1 { spvx[i] = 0 - spvx[i]; }
+            if (lcg_next() & 1) == 1 { spvy[i] = 0 - spvy[i]; }
+            i = i + 1;
+        }
+        i = 0;
+        while i < 32 { bbuf[i] = i; i = i + 1; }
+        bacc = 0;
+        scx = 0;
+    }
+
+    // Pure CPU work: n iterations of an arithmetic + memory loop, no PPU traffic.
+    void burn(int n) {
+        var int k;
+        k = 0;
+        while k < n {
+            bacc = bacc + (bbuf[k & 31] ^ k);
+            bbuf[k & 31] = bacc;
+            k = k + 1;
+        }
+    }
+
+    void load_step(int si) {
+        c_spr = st_spr[si];       c_tile = st_tile[si];     c_scroll = st_scroll[si];
+        c_pal = st_pal[si];       c_text = st_text[si];     c_cpu = st_cpu[si];
+        c_tile_w = st_tile_w[si]; c_tile_h = st_tile_h[si];
+        c_text_w = st_text_w[si]; c_text_h = st_text_h[si];
+    }
+
+    // TM_EDIT: rewrite a w x h block at tilemap (0,0) with ids that shift every frame.
+    void emit_tiles(int f) {
+        var int n; var int i;
+        cu8(3); cu8(0); cu8(0); cu8(c_tile_w); cu8(c_tile_h);
+        n = c_tile; i = 0;
+        while i < n {
+            cu8(((i + f) & 3) + 1);
+            i = i + 1;
+        }
+    }
+
+    // PAL: rewrite entries 1..n with colors that shift every frame.
+    void emit_pal(int f) {
+        var int n; var int i; var int col;
+        cu8(5); cu8(1); cu8(c_pal);
+        n = c_pal; i = 0; col = f << 5;
+        while i < n {
+            cu16(col);
+            col = col + 0x0841;
+            i = i + 1;
+        }
+    }
+
+    // TEXT: rewrite a w x h block of cells at (0,0) with glyphs that shift every frame.
+    void emit_text(int f) {
+        var int n; var int i;
+        cu8(4); cu8(0); cu8(0); cu8(c_text_w); cu8(c_text_h);
+        n = c_text; i = 0;
+        while i < n {
+            cu8(((i + f) & 63) + 1);   // glyph slots 1..64 ('!'..'`'), never the empty slot 0
+            cu8((i & 7) + 1);
+            cu8(PPU_NO_BG);
+            i = i + 1;
+        }
+    }
+
+    // Move the first n sprites one step (bounce off the screen edges) and add them to OAM.
+    void move_sprites() {
+        var int i; var int x; var int y;
+        i = 0;
+        while i < c_spr {
+            x = spx[i] + spvx[i];
+            if x < SPR_MIN { x = SPR_MIN + SPR_MIN - x; spvx[i] = 0 - spvx[i]; }
+            if x > SPR_MAX_X { x = SPR_MAX_X + SPR_MAX_X - x; spvx[i] = 0 - spvx[i]; }
+            y = spy[i] + spvy[i];
+            if y < SPR_MIN { y = SPR_MIN + SPR_MIN - y; spvy[i] = 0 - spvy[i]; }
+            if y > SPR_MAX_Y { y = SPR_MAX_Y + SPR_MAX_Y - y; spvy[i] = 0 - spvy[i]; }
+            spx[i] = x;
+            spy[i] = y;
+            oam_set(PAT_SPRITE, x - SPR_MIN, y - SPR_MIN, 0);
+            i = i + 1;
+        }
+    }
+
+    void measured_frame(int f) {
+        cmd_reset();
+        if c_scroll > 0 {
+            scx = (scx + c_scroll) & 511;
+            ppu_scroll(scx, 0);
+        }
+        if c_tile > 0 { emit_tiles(f); }
+        if c_pal > 0 { emit_pal(f); }
+        if c_text > 0 { emit_text(f); }
+        if c_spr > 0 { move_sprites(); }
+        if c_cpu > 0 { burn(c_cpu); }
+        ppu_present();
+    }
+
+    // One separator frame. The first frame restores the palette, clears the text plane and draws
+    // `label` (no burn, so it stays under the 100k-instruction batch cap); every later frame is the
+    // fixed burn. OAM is empty throughout, so the screen is static after the first frame.
+    void sep_frame(int label, int first) {
+        cmd_reset();
+        if first == 1 {
+            sys_ppu_upload(PPU_PAL, &bench_pal, 32);
+            tile_clear(0, 0, 20, 16);
+            tile_text(1, 7, label, 1);
+        } else {
+            burn(SEP_BURN);
+        }
+        ppu_present();
+    }
+
+    void separator(int label) {
+        var int f;
+        f = 0;
+        while f < SEP_FRAMES {
+            if f == 0 { sep_frame(label, 1); } else { sep_frame(label, 0); }
+            f = f + 1;
+        }
+    }
+
+    int main() {
+        var int si; var int f;
+        boot();
+        si = 0;
+        while si < N_STEPS {
+            separator(&st_label + si * LABEL_BYTES);
+            load_step(si);
+            f = 0;
+            while f < STEP_FRAMES {
+                measured_frame(f);
+                f = f + 1;
+            }
+            si = si + 1;
+        }
+        separator("DONE");
+        return N_STEPS;
+    }
+}

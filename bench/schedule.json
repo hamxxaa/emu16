@@ -1,0 +1,44 @@
+{
+  "comment": "EMU16 benchmark v1 step schedule. Single source of truth for bench.txt (via gen_schedule.py) and the host scripts. cpu and sep_burn are loop iterations of bench.txt's burn() loop.",
+  "sep_frames": 90,
+  "step_frames": 300,
+  "sep_burn": 4000,
+  "steps": [
+    {"id": "IDLE",      "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+
+    {"id": "SPR_8",     "spr": 8,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SPR_16",    "spr": 16, "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SPR_32",    "spr": 32, "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SPR_48",    "spr": 48, "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SPR_64",    "spr": 64, "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+
+    {"id": "TILE_16",   "spr": 0,  "tile": 16,  "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "TILE_64",   "spr": 0,  "tile": 64,  "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "TILE_128",  "spr": 0,  "tile": 128, "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "TILE_256",  "spr": 0,  "tile": 256, "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "TILE_512",  "spr": 0,  "tile": 512, "scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "TILE_1024", "spr": 0,  "tile": 1024,"scroll": 0, "pal": 0,   "text": 0,   "cpu": 0},
+
+    {"id": "SCROLL_1",  "spr": 0,  "tile": 0,   "scroll": 1, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SCROLL_2",  "spr": 0,  "tile": 0,   "scroll": 2, "pal": 0,   "text": 0,   "cpu": 0},
+    {"id": "SCROLL_4",  "spr": 0,  "tile": 0,   "scroll": 4, "pal": 0,   "text": 0,   "cpu": 0},
+
+    {"id": "PAL_16",    "spr": 0,  "tile": 0,   "scroll": 0, "pal": 16,  "text": 0,   "cpu": 0},
+    {"id": "PAL_64",    "spr": 0,  "tile": 0,   "scroll": 0, "pal": 64,  "text": 0,   "cpu": 0},
+    {"id": "PAL_255",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 255, "text": 0,   "cpu": 0},
+
+    {"id": "TEXT_40",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 40,  "cpu": 0},
+    {"id": "TEXT_160",  "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 160, "cpu": 0},
+    {"id": "TEXT_320",  "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 320, "cpu": 0},
+
+    {"id": "CPU_5K",    "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 208},
+    {"id": "CPU_10K",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 416},
+    {"id": "CPU_20K",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 833},
+    {"id": "CPU_30K",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 1250},
+    {"id": "CPU_45K",   "spr": 0,  "tile": 0,   "scroll": 0, "pal": 0,   "text": 0,   "cpu": 1875},
+
+    {"id": "S_LIGHT",   "spr": 8,  "tile": 16,  "scroll": 1, "pal": 4,   "text": 20,  "cpu": 208},
+    {"id": "S_MEDIUM",  "spr": 24, "tile": 64,  "scroll": 1, "pal": 16,  "text": 40,  "cpu": 416},
+    {"id": "S_HEAVY",   "spr": 64, "tile": 256, "scroll": 2, "pal": 64,  "text": 160, "cpu": 833}
+  ]
+}
