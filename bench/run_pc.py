@@ -62,7 +62,9 @@ def ensure_worktree(path):
     head = git(["rev-parse", "HEAD"], cwd=path)
     if head != tag_commit:
         sys.exit(f"worktree {path} is at {head[:7]}, expected {TAG} ({tag_commit[:7]})")
-    dirty = [l for l in git(["status", "--porcelain", "--untracked-files=no"], cwd=path).splitlines() if l]
+    # bench/ is excluded: compile_rom copies the benchmark sources there on every run.
+    dirty = [l for l in git(["status", "--porcelain", "--untracked-files=no"], cwd=path).splitlines()
+             if l and not l.split(maxsplit=1)[1].startswith("bench/")]
     if dirty:
         sys.exit(f"worktree {path} has modified tracked files:\n" + "\n".join(dirty))
     return tag_commit
