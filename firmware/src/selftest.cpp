@@ -125,8 +125,10 @@ bool selftest_setup()
     if (DIAG == Diag::AudioTone)   { audio_i2s_begin(); return true; }
     if (DIAG == Diag::ApuBlip)     { audio_i2s_begin(); apu_receive(APU_BLIP, sizeof(APU_BLIP)); audio_task_begin(); return true; }
 #endif
-#if defined(WIRE_ROLE_CPU)
+#if WIRE_ENABLED
     if (DIAG == Diag::WireLoopback) { wire_test_setup(); return true; }
+#endif
+#if defined(WIRE_ROLE_CPU)
     if (DIAG == Diag::TestPattern)  { testpattern_setup(); return true; }
 #endif
 #if defined(WIRE_ROLE_PPU)
@@ -143,8 +145,10 @@ bool selftest_loop()
     if (DIAG == Diag::AudioTone)   { tone_write_block(); return true; }
     if (DIAG == Diag::ApuBlip)     { delay(100); return true; }   // the audio task is playing it
 #endif
-#if defined(WIRE_ROLE_CPU)
+#if WIRE_ENABLED
     if (DIAG == Diag::WireLoopback) { wire_test_loop(); return true; }
+#endif
+#if defined(WIRE_ROLE_CPU)
     if (DIAG == Diag::TestPattern)  { testpattern_loop(); return true; }
 #endif
 #if defined(WIRE_ROLE_PPU)

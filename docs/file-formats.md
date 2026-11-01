@@ -189,7 +189,8 @@ business.
   bitset with no header at all, since flags alone are rarely enough to need versioning.
 
 The host storage backend is isolated in [`firmware/src/storage.h`](../firmware/src/storage.h)
-(`STORAGE_FS` macro) — the single seam where LittleFS swaps for SD, for both `.pak` reads and saves.
+(`STORAGE_FS` macro) — the seam for `.pak` reads and saves. ROM listing and filesystem
+mounting in `firmware/src/main.cpp` also need changes when SD becomes the storage backend.
 See [firmware.md](firmware.md#storage).
 
 ---

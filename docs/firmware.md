@@ -25,15 +25,15 @@ Pins (`firmware/src/hw_pins.h`; the TFT's own pins are TFT_eSPI build flags in
 |---|---|
 | D-pad | LEFT 4 · UP 5 · RIGHT 6 · DOWN 7 |
 | Buttons | A 15 · B 16 · X 17 · Y 18 |
-| I2S audio → MAX98357A amp | BCLK 13 · LRC 14 · DIN 21 |
+| I2S audio → MAX98357A amp | BCLK 13 · LRC 14 · DIN 3 |
 | TFT (via `platformio.ini`) | SCLK 12 · MOSI 11 · CS 10 · DC 9 · RST 8 |
-| SD card (wired, not yet used — see [Storage](#storage)) | MOSI 35 · MISO 37 · SCK 36 · CS 38 |
+| SD card (pins reserved, not used yet) | SCK 39 · MISO 40 · MOSI 41 · CS 42 |
 | Inter-chip SPI (two-chip only) | SCLK 12 · MOSI 11 · MISO 10 · CS 9 · READY 8 |
 
 All 8 button pins are `INPUT_PULLUP` (active-low: pressed reads `LOW`). Display is driven via
 `TFT_eSPI` over SPI (`tft.init()`, rotation 3, byte-swap enabled for RGB565). ⚠️ Both boards are
-**ESP32-S3-N16R8** = octal PSRAM, which reserves **GPIO 35-37** — the SD pins above therefore conflict
-with PSRAM and must move before SD is wired for real (it's only wired, not yet used). On a two-chip
+**ESP32-S3-N16R8** = octal PSRAM, which reserves **GPIO 35-37**; the SD pins above avoid them.
+I2S DIN is on strapping pin 3, which is safe because the amp's DIN is an input. On a two-chip
 `cpu` build the TFT is gone and its freed pins (8-12) become the inter-chip SPI master.
 
 ## Boot flow (`setup()`)
@@ -146,7 +146,8 @@ the split is a firmware-only concept.)
 
 **The wire** (5 signals + common ground): SPI **SCLK/MOSI/MISO/CS** (CPU chip = master) plus a
 **READY** line the PPU chip drives — high when it's armed to receive, low while it composes+pushes. The
-master waits on READY before each send, which is both flow control and frame pacing. Framed messages
+master waits on READY before each send, which is both flow control and frame pacing. The master's READY
+input is pulled down, so a missing PPU reads as "stuck low" and is reported on serial. Framed messages
 are `[type][len][flags]` + payload padded to a 4-byte multiple (ESP32 SPI-DMA wants word-aligned
 transfers); `sys_ppu_dma` and `sys_ppu_upload` merge into one "write these bytes to PPU RAM" message,
 since on the CPU chip both just read a source and ship it.
@@ -155,18 +156,21 @@ since on the CPU chip both just read a source and ship it.
 wait for the PPU's compose+push. So the `cpu` board runs the next frame's logic while the `ppu` board
 composes and pushes the current one. Frame time is `max(game logic, compose+push)`, not their sum. The
 only step that isn't overlapped is the SPI transfer itself (`spi_device_transmit` blocks the sender);
-the link runs at 40 MHz to keep it small. A live `== FPS n | emulate x us/frame ==` line prints to the
+the link runs at 40 MHz to keep it small. The inter-chip pins route through the GPIO matrix, so 40 MHz
+depends on short, solid wiring; if the `WireLoopback` diagnostic reports mismatches, lower
+`WIRE_CLOCK_HZ` in `wire.cpp` to 26.67 MHz or 20 MHz (10 MHz is the safe fallback) and reflash only
+the `cpu` board. A 2 KB command buffer takes ~0.4 ms at 40 MHz and ~1.6 ms at 10 MHz.
+A live `== FPS n | emulate x us/frame ==` line prints to the
 `cpu` board's serial. Frame pacing (`g_frame_target_ms`, default 16 ms ≈ 60 fps, set by `sys_set_fps`)
 stays on the `cpu` board; the `ppu` board has no say in timing.
 
 ## Storage
 
-[`firmware/src/storage.h`](../firmware/src/storage.h) is the **entire** filesystem seam: a
-`STORAGE_FS` macro (currently `LittleFS`) plus five tiny wrapper functions (`write_file`,
-`read_file`, `exists`, `open_ro`, `ensure_dir`). Nothing else in `main.cpp` talks to LittleFS
-directly. Migrating to SD (the wired-but-unused SD reader — see [Hardware](#hardware)) later is
-meant to be a one-line change here: point `STORAGE_FS` at the SD filesystem object and ensure it's
-`.begin()`'d in `setup()`. Both `.pak` reads and save read/writes go through this seam.
+[`firmware/src/storage.h`](../firmware/src/storage.h) wraps save and asset-pack I/O with a
+`STORAGE_FS` macro (currently `LittleFS`) and five helpers (`write_file`, `read_file`,
+`exists`, `open_ro`, `ensure_dir`). ROM enumeration and filesystem mounting still use
+`LittleFS` directly in `main.cpp`. Full SD integration will need to change those paths
+as well as initialize the SD bus.
 
 ## Toggles (`main.cpp`)
 

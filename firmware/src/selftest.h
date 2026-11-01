@@ -8,11 +8,11 @@ enum class Diag {
     Framebuffer,   // fill the TFT solid green                  [single/cpu build]
     AudioTone,     // a raw 440 Hz I2S tone, APU bypassed        [single/cpu build]
     ApuBlip,       // the real APU plays a repeating blip         [single/cpu build]
-    WireLoopback,  // byte-perfect check of the inter-chip SPI    [cpu build]
+    WireLoopback,  // byte-perfect check of the inter-chip SPI    [cpu + ppu builds]
     TestPattern,   // send a bouncing sprite over the wire        [cpu build]
     TftBars,       // color-bar panel test on the display chip    [ppu build]
 };
-constexpr Diag DIAG = Diag::None;
+constexpr Diag DIAG = Diag::WireLoopback;  // select the test to run
 
 // Run the selected diagnostic. Returns true if one ran (the caller returns early); false for None.
 bool selftest_setup();

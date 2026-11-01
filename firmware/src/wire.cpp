@@ -30,8 +30,10 @@ static constexpr int      PING_PAYLOAD   = 16;          // bytes actually checks
 // 40 MHz (80MHz APB / 2) — shrinks the ~2KB command transfer from ~1.6ms (at 10MHz) to ~0.4ms, so
 // the wire is no longer meaningfully on the frame's critical path. This is MASTER-ONLY (the slave
 // clocks off SCLK), so only the CPU chip reflashes to change it. NOTE: the inter-chip pins route via
-// the GPIO matrix (not the SPI2 IO_MUX pins), which lowers the reliable ceiling; if the display tears
-// or games glitch at 40MHz, step down: 26666667 (80/3) or 20000000 (80/4).
+// the GPIO matrix (not the SPI2 IO_MUX pins), which lowers the reliable ceiling, and long or loose
+// wiring (e.g. a breadboard) lowers it further. If the WireLoopback diag reports mismatches, or the
+// display tears / games glitch, step down to one of these and reflash the CPU chip:
+//   26666667 (80/3) or 20000000 (80/4); 10000000 is the known-safe fallback.
 static constexpr uint32_t WIRE_CLOCK_HZ  = 40 * 1000 * 1000;
 
 // DMA buffers — word-aligned, internal DRAM (a plain static array is not PSRAM, so it is DMA-capable).
@@ -61,7 +63,9 @@ static bool s_master_ready = false;   // guards against double spi_bus_initializ
 static void wire_master_init_spi()
 {
     if (s_master_ready) return;
-    pinMode(WIRE_READY, INPUT);   // READY comes FROM the PPU
+    // READY comes FROM the PPU. Pulled down so an absent/unpowered PPU reads LOW and the
+    // "READY stuck low" warning fires instead of the master sending blind.
+    pinMode(WIRE_READY, INPUT_PULLDOWN);
 
     spi_bus_config_t bus = make_bus_config();
     ESP_ERROR_CHECK(spi_bus_initialize(WIRE_HOST, &bus, SPI_DMA_CH_AUTO));

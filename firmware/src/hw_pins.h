@@ -4,18 +4,18 @@
 // HEADS UP -- pin allocation is split across two files. The DISPLAY's pins are NOT here: they are
 // TFT_eSPI build flags in firmware/platformio.ini (currently RST=8, DC=9, CS=10, MOSI=11, SCLK=12).
 // Check BOTH files before claiming a GPIO. Also reserved by the ESP32-S3 itself: 0/3/45/46
-// (strapping), 19/20 (native USB), 43/44 (UART0 = the debug Serial), 26-32 (flash/PSRAM),
-// 48 (onboard RGB LED on the devkitc-1).
+// (strapping; 3 is used for I2S DIN, see below), 19/20 (native USB), 43/44 (UART0 = the debug
+// Serial), 26-32 (flash/PSRAM), 48 (onboard RGB LED on the devkitc-1).
 #pragma once
 
-// ⚠️ Both boards are ESP32-S3-N16R8 = OCTAL PSRAM, which reserves GPIO 35/36/37. The SD pins below
-// (a leftover from a non-PSRAM assumption) therefore CONFLICT with PSRAM once it's enabled — SD is
-// only wired, not yet used, so it's harmless today, but MOVE these off 35-37 before wiring SD for
-// real (or before enabling PSRAM). The inter-chip wire (wire.h) already avoids 35-37.
-#define SD_MOSI 35
-#define SD_MISO 37
-#define SD_SCK  36
-#define SD_CS   38
+// SD reader: pins reserved, not used by the firmware yet. N16R8 octal PSRAM reserves GPIO 35-37,
+// so SD uses the free JTAG-header GPIOs instead.
+// These pins cannot also be used by an external GPIO-JTAG debugger. The board's USB/UART
+// programming and serial monitor are unaffected.
+#define SD_SCK  39
+#define SD_MISO 40
+#define SD_MOSI 41
+#define SD_CS   42
 
 #define LEFT_ARROW_PIN  4
 #define UP_ARROW_PIN    5
@@ -37,4 +37,6 @@
 // GND).
 #define I2S_BCLK_PIN 13   // bit clock      -> amp BCLK
 #define I2S_LRC_PIN  14   // word select    -> amp LRC
-#define I2S_DOUT_PIN 21   // serial data    -> amp DIN
+// DIN sits on strapping pin 3: the amp's DIN is a high-impedance input, so it never pulls the pin
+// at reset and the boot strap is unaffected.
+#define I2S_DOUT_PIN  3   // serial data    -> amp DIN

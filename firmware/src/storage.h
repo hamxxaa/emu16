@@ -1,9 +1,8 @@
 // Storage backend for game saves and asset packs.
 //
-// TODAY this is LittleFS (internal flash). The user runs flash as a stand-in until an SD card
-// reader is wired up. To migrate to SD later, this is the ONLY place that should change:
-// point STORAGE_FS at the SD filesystem object (e.g. `SD` or an `SDFS`) and make sure it has been
-// .begin()'d in setup(). Everything above (save/load + asset syscalls) talks only to these helpers.
+// Currently LittleFS (internal flash). Saves and asset packs use these helpers, but ROM listing
+// and filesystem mounting still use LittleFS directly in main.cpp. Full SD integration must
+// update those paths too.
 #pragma once
 #include <Arduino.h>
 #include <LittleFS.h>
