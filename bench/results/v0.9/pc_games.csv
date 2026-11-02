@@ -1,0 +1,4 @@
+game,warmup_frames,frames,batches,halted,instr_total,instr_per_frame,pct_of_60fps_budget,checksum
+arena,60,600,600,1,5774650,9624.4,30.4,0xDF0CB20F6F6D219A
+block_blast,60,600,600,1,25891718,43152.9,136.3,0xBCC914E449A70555
+deeper,60,600,600,1,14525700,24209.5,76.5,0x777FCF8590495925

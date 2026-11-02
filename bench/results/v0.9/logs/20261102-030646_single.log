@@ -1,0 +1,1199 @@
+PROF n=59 win=1002 frame=16983/17000 vm=76/107 sys=1658/1706 submit=1658/1706 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1654/1703 convert=947/955 cmp=2236/2282 push=0/0 idle=12040/12078 print=8/479 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 1734, convert+push 3186 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=75/85 sys=1658/1708 submit=1658/1708 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1655/1705 convert=947/955 cmp=2236/2269 push=0/0 idle=12044/12078 print=5/323 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 1734, convert+push 3186 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=76/116 sys=1658/1713 submit=1658/1713 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1655/1710 convert=947/955 cmp=2236/2269 push=0/0 idle=12042/12079 print=5/323 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 1735, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 111360 frames in 5007 ms (~22240 Hz), dropped=0
+PROF n=59 win=1002 frame=16983/17000 vm=75/85 sys=1658/1701 submit=1658/1701 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1655/1698 convert=947/955 cmp=2237/2276 push=0/0 idle=12044/12078 print=5/323 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 1733, convert+push 3187 (us/frame) ==
+PROF n=59 win=1001 frame=16966/17000 vm=137/3635 sys=1658/1717 submit=1658/1717 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1655/1713 convert=947/955 cmp=2199/2279 push=159/9421 idle=11841/12078 print=5/318 pushed=1 bytes=0 msgs=0
+== FPS 58 | emulate 1796, convert+push 3310 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=75/108 sys=1658/1709 submit=1658/1709 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1655/1705 convert=948/956 cmp=2236/2275 push=0/0 idle=12041/12078 print=7/417 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 1733, convert+push 3186 (us/frame) ==
+Game loading: /bench.rom
+ROM size: 44232 bytes
+Game loaded successfully!
+== FPS 26 | emulate 24901, convert+push 3727 (us/frame) ==
+PROF n=28 win=1033 frame=36892/139425 vm=22931/56207 sys=1144/1713 submit=1142/1713 dma=0/0 upload=1/50 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1137/1710 convert=947/955 cmp=2078/2268 push=672/9464 idle=6479/12078 print=11/322 pushed=2 bytes=0 msgs=0
+== FPS 17 | emulate 53518, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56742/57106 vm=52936/52983 sys=582/613 submit=582/613 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=579/610 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=17/308 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 109312 frames in 5004 ms (~21844 Hz), dropped=0
+== FPS 17 | emulate 53518, convert+push 3188 (us/frame) ==
+PROF n=18 win=1021 frame=56740/57015 vm=52937/52972 sys=581/594 submit=581/594 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=578/589 convert=947/955 cmp=2238/2250 push=0/0 idle=1/2 print=14/263 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53511, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56732/57020 vm=52930/52972 sys=581/613 submit=581/613 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=579/611 convert=947/955 cmp=2238/2249 push=0/0 idle=0/1 print=14/265 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53516, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56737/57087 vm=52933/53015 sys=583/610 submit=583/610 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=580/607 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=15/279 pushed=0 bytes=0 msgs=0
+PROF n=45 win=1003 frame=22285/57099 vm=7136/53037 sys=577/606 submit=577/606 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=574/603 convert=947/954 cmp=2235/2242 push=0/0 idle=11368/13149 print=5/263 pushed=0 bytes=0 msgs=0
+== FPS 45 | emulate 7560, convert+push 3185 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=82/85 sys=577/610 submit=577/610 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=574/607 convert=947/955 cmp=2235/2242 push=0/0 idle=13120/13149 print=5/308 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 659, convert+push 3185 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=59 win=1002 frame=16983/17001 vm=83/102 sys=576/606 submit=576/606 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=573/603 convert=947/955 cmp=2236/2269 push=0/0 idle=13119/13149 print=5/306 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 660, convert+push 3185 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=83/116 sys=577/623 submit=577/623 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=574/620 convert=947/955 cmp=2236/2242 push=0/0 idle=13118/13149 print=5/313 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 660, convert+push 3185 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=82/88 sys=577/606 submit=577/606 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=574/603 convert=947/954 cmp=2235/2242 push=0/0 idle=13120/13149 print=5/308 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 659, convert+push 3185 (us/frame) ==
+== FPS 34 | emulate 16066, convert+push 3422 (us/frame) ==
+PROF n=36 win=1014 frame=28171/56832 vm=15059/52972 sys=580/630 submit=580/628 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=576/603 convert=947/955 cmp=2201/2242 push=261/9422 idle=9088/13149 print=8/304 pushed=1 bytes=0 msgs=0
+== FPS 17 | emulate 53521, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56745/57180 vm=52939/53068 sys=582/602 submit=582/602 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=579/594 convert=947/955 cmp=2237/2250 push=0/0 idle=0/2 print=16/295 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 17 | emulate 53523, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56745/57095 vm=52940/53026 sys=583/607 submit=583/607 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=580/604 convert=948/955 cmp=2237/2250 push=0/0 idle=0/2 print=14/263 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53520, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56741/57111 vm=52937/53037 sys=582/614 submit=582/614 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=579/611 convert=947/954 cmp=2237/2249 push=0/0 idle=0/2 print=14/267 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53517, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56737/57101 vm=52934/53035 sys=582/615 submit=582/615 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=580/612 convert=947/954 cmp=2238/2250 push=0/0 idle=0/1 print=14/264 pushed=0 bytes=0 msgs=0
+PROF n=44 win=1001 frame=22735/57101 vm=9604/53036 sys=777/842 submit=777/842 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=774/839 convert=947/955 cmp=748/2243 push=7865/9429 idle=2680/4187 print=6/264 pushed=37 bytes=0 msgs=0
+== FPS 44 | emulate 10201, convert+push 9676 (us/frame) ==
+PROF n=60 win=1013 frame=16883/17007 vm=1409/1507 sys=814/858 submit=814/858 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=811/855 convert=948/955 cmp=140/414 push=9352/9441 idle=4087/4358 print=7/427 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 2223, convert+push 10554 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=61 win=1009 frame=16540/17001 vm=1411/1484 sys=815/892 submit=815/892 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=812/883 convert=948/956 cmp=325/774 push=9355/9452 idle=3553/4357 print=6/388 pushed=61 bytes=0 msgs=0
+== FPS 60 | emulate 2227, convert+push 10736 (us/frame) ==
+PROF n=60 win=1014 frame=16900/17000 vm=1409/1507 sys=813/842 submit=813/842 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=810/839 convert=948/955 cmp=134/402 push=9352/9421 idle=4111/4372 print=6/396 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 2223, convert+push 10543 (us/frame) ==
+PROF n=61 win=1010 frame=16557/17000 vm=1408/1484 sys=813/859 submit=813/859 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=810/848 convert=948/956 cmp=312/740 push=9353/9431 idle=3589/4361 print=6/389 pushed=61 bytes=0 msgs=0
+== FPS 60 | emulate 2221, convert+push 10725 (us/frame) ==
+PROF n=33 win=1001 frame=30360/56755 vm=18870/52972 sys=732/859 submit=732/859 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=728/850 convert=947/955 cmp=798/2243 push=6238/9425 idle=2669/4355 print=11/386 pushed=22 bytes=0 msgs=0
+== FPS 31 | emulate 21160, convert+push 7836 (us/frame) ==
+PROF n=18 win=1022 frame=56755/57392 vm=52939/53043 sys=585/601 submit=585/601 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/591 convert=946/955 cmp=2238/2243 push=0/0 idle=0/2 print=22/412 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53523, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1021 frame=56748/57216 vm=52939/53009 sys=586/604 submit=586/604 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/599 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53525, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56747/57240 vm=52937/53009 sys=587/610 submit=587/610 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/607 convert=946/955 cmp=2237/2250 push=0/0 idle=1/2 print=18/325 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3185 (us/frame) ==
+PROF n=18 win=1021 frame=56743/57212 vm=52934/53008 sys=586/617 submit=586/617 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/615 convert=947/955 cmp=2237/2249 push=0/0 idle=0/2 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53521, convert+push 3187 (us/frame) ==
+PROF n=48 win=1014 frame=21108/57218 vm=9005/53008 sys=988/1077 submit=988/1077 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=984/1073 convert=947/955 cmp=336/2242 push=8184/9414 idle=1529/2126 print=6/309 pushed=42 bytes=0 msgs=0
+== FPS 49 | emulate 8750, convert+push 9750 (us/frame) ==
+PROF n=62 win=1004 frame=16193/17000 vm=2727/2808 sys=1046/1085 submit=1046/1085 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1042/1081 convert=947/955 cmp=163/384 push=9353/9401 idle=1822/2504 print=7/443 pushed=62 bytes=0 msgs=0
+== FPS 61 | emulate 3774, convert+push 10571 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1012 frame=16063/17000 vm=2729/2896 sys=1048/1095 submit=1048/1095 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1044/1083 convert=947/956 cmp=81/342 push=9355/9416 idle=1769/2501 print=6/394 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 3776, convert+push 10511 (us/frame) ==
+PROF n=62 win=1005 frame=16209/17001 vm=2728/2824 sys=1046/1085 submit=1046/1085 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1042/1074 convert=948/975 cmp=153/498 push=9355/9422 idle=1845/2503 print=6/413 pushed=62 bytes=0 msgs=0
+== FPS 61 | emulate 3775, convert+push 10548 (us/frame) ==
+PROF n=62 win=1002 frame=16161/17000 vm=2725/2809 sys=1047/1093 submit=1047/1093 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1043/1086 convert=947/955 cmp=149/388 push=9353/9408 idle=1805/2504 print=6/402 pushed=62 bytes=0 msgs=0
+== FPS 61 | emulate 3774, convert+push 10571 (us/frame) ==
+PROF n=25 win=1020 frame=40833/56754 vm=33185/52972 sys=754/1081 submit=754/1081 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=749/1074 convert=947/955 cmp=1404/2249 push=3745/9413 idle=713/2465 print=15/395 pushed=10 bytes=0 msgs=0
+== FPS 22 | emulate 38725, convert+push 5427 (us/frame) ==
+PROF n=18 win=1022 frame=56754/57364 vm=52939/53038 sys=585/597 submit=585/597 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/586 convert=948/955 cmp=2237/2243 push=0/0 idle=0/2 print=23/415 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1021 frame=56746/57192 vm=52938/53004 sys=585/600 submit=585/600 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/595 convert=947/954 cmp=2237/2243 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56745/57187 vm=52935/52971 sys=587/616 submit=587/616 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/614 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=18/324 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53520, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56743/57143 vm=52933/52973 sys=588/623 submit=588/623 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=585/621 convert=946/954 cmp=2238/2250 push=0/0 idle=0/2 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3186 (us/frame) ==
+PROF n=54 win=1016 frame=18803/57149 vm=7135/52915 sys=1474/1544 submit=1474/1544 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1470/1540 convert=947/955 cmp=113/2242 push=9005/9424 idle=0/1 print=5/311 pushed=52 bytes=0 msgs=0
+== FPS 55 | emulate 7717, convert+push 10313 (us/frame) ==
+PROF n=58 win=1007 frame=17363/17875 vm=5378/5451 sys=1502/1529 submit=1502/1529 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1498/1518 convert=947/955 cmp=48/140 push=9352/9405 idle=0/8 print=6/403 pushed=58 bytes=0 msgs=0
+== FPS 57 | emulate 6880, convert+push 10459 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=58 win=1007 frame=17364/17904 vm=5375/5534 sys=1510/1539 submit=1510/1539 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1505/1535 convert=947/955 cmp=42/151 push=9354/9412 idle=0/1 print=6/392 pushed=58 bytes=0 msgs=0
+== FPS 57 | emulate 6884, convert+push 10457 (us/frame) ==
+PROF n=58 win=1011 frame=17434/17892 vm=5378/5456 sys=1508/1541 submit=1508/1541 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1503/1537 convert=947/955 cmp=111/318 push=9352/9422 idle=0/1 print=6/403 pushed=58 bytes=0 msgs=0
+== FPS 57 | emulate 6887, convert+push 10521 (us/frame) ==
+PROF n=58 win=1007 frame=17359/17818 vm=5379/5466 sys=1508/1552 submit=1508/1552 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1504/1541 convert=947/956 cmp=37/116 push=9353/9420 idle=0/2 print=6/396 pushed=58 bytes=0 msgs=0
+== FPS 57 | emulate 6887, convert+push 10447 (us/frame) ==
+PROF n=30 win=1037 frame=34580/56756 vm=26176/52973 sys=1076/1520 submit=1076/1520 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1071/1509 convert=947/954 cmp=978/2250 push=5303/9409 idle=0/1 print=13/394 pushed=17 bytes=0 msgs=0
+== FPS 26 | emulate 30376, convert+push 6808 (us/frame) ==
+PROF n=18 win=1022 frame=56755/57367 vm=52939/53034 sys=586/618 submit=586/618 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/615 convert=947/955 cmp=2237/2250 push=0/0 idle=0/2 print=23/418 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1021 frame=56746/57212 vm=52933/53016 sys=589/623 submit=589/623 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/620 convert=947/954 cmp=2237/2250 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56742/57221 vm=52932/53007 sys=586/625 submit=586/625 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/620 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=18/330 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53518, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56743/57208 vm=52934/53007 sys=585/607 submit=585/607 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/602 convert=947/954 cmp=2238/2249 push=0/0 idle=0/1 print=17/316 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53519, convert+push 3187 (us/frame) ==
+PROF n=42 win=1004 frame=23908/57202 vm=12291/53001 sys=1834/1994 submit=1834/1994 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1829/1989 convert=947/955 cmp=251/2250 push=8461/9429 idle=0/2 print=7/315 pushed=38 bytes=0 msgs=0
+== FPS 43 | emulate 12949, convert+push 9958 (us/frame) ==
+PROF n=49 win=1002 frame=20451/21010 vm=8019/8090 sys=1966/2013 submit=1966/2013 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1961/2001 convert=947/955 cmp=28/84 push=9354/9408 idle=0/1 print=8/409 pushed=49 bytes=0 msgs=0
+== FPS 48 | emulate 9981, convert+push 10440 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=49 win=1004 frame=20474/20910 vm=8016/8059 sys=1967/2015 submit=1967/2015 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1962/2003 convert=947/959 cmp=50/163 push=9356/9414 idle=0/2 print=8/397 pushed=49 bytes=0 msgs=0
+== FPS 48 | emulate 9986, convert+push 10465 (us/frame) ==
+PROF n=49 win=1002 frame=20459/20988 vm=8017/8074 sys=1967/1995 submit=1967/1995 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1962/1989 convert=947/955 cmp=35/146 push=9354/9427 idle=0/1 print=8/394 pushed=49 bytes=0 msgs=0
+== FPS 48 | emulate 9983, convert+push 10448 (us/frame) ==
+PROF n=49 win=1002 frame=20445/20908 vm=8016/8070 sys=1966/2001 submit=1966/2001 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1961/1997 convert=947/967 cmp=23/74 push=9355/9433 idle=0/1 print=8/393 pushed=49 bytes=0 msgs=0
+== FPS 48 | emulate 9982, convert+push 10437 (us/frame) ==
+PROF n=49 win=1002 frame=20453/20975 vm=8016/8067 sys=1966/1995 submit=1966/1995 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1960/1989 convert=947/955 cmp=33/93 push=9354/9426 idle=0/8 print=7/389 pushed=49 bytes=0 msgs=0
+== FPS 48 | emulate 9983, convert+push 10446 (us/frame) ==
+PROF n=30 win=1051 frame=35022/56754 vm=26076/52971 sys=1370/1997 submit=1370/1997 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1365/1989 convert=947/955 cmp=912/2243 push=5614/9410 idle=0/1 print=13/397 pushed=18 bytes=0 msgs=0
+== FPS 26 | emulate 30248, convert+push 7072 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1021 frame=56755/57288 vm=52937/53019 sys=588/625 submit=588/625 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/623 convert=947/948 cmp=2238/2250 push=0/0 idle=0/1 print=22/406 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56742/57152 vm=52932/52972 sys=584/597 submit=584/597 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=581/591 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=18/329 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53517, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56741/57128 vm=52931/52972 sys=585/618 submit=585/618 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/615 convert=947/955 cmp=2238/2249 push=0/0 idle=0/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53517, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56741/57138 vm=52931/52972 sys=587/617 submit=587/617 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/615 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=17/316 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53517, convert+push 3186 (us/frame) ==
+PROF n=36 win=1014 frame=28157/57133 vm=16533/52982 sys=2172/2457 submit=2172/2457 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2167/2451 convert=947/955 cmp=330/2242 push=8054/9412 idle=0/2 print=9/325 pushed=31 bytes=0 msgs=0
+== FPS 36 | emulate 17462, convert+push 9653 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=43 win=1014 frame=23585/24098 vm=10660/10771 sys=2426/2456 submit=2426/2456 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2420/2451 convert=947/955 cmp=57/146 push=9355/9421 idle=0/2 print=9/414 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13088, convert+push 10469 (us/frame) ==
+PROF n=43 win=1013 frame=23546/24100 vm=10659/10704 sys=2428/2464 submit=2428/2464 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2422/2458 convert=946/956 cmp=18/61 push=9354/9426 idle=1/8 print=9/423 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13087, convert+push 10430 (us/frame) ==
+PROF n=43 win=1012 frame=23542/24093 vm=10650/10714 sys=2429/2480 submit=2429/2480 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2423/2463 convert=947/956 cmp=22/76 push=9355/9420 idle=0/2 print=9/395 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13080, convert+push 10437 (us/frame) ==
+PROF n=43 win=1013 frame=23555/24098 vm=10659/10701 sys=2426/2456 submit=2426/2456 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2420/2451 convert=947/957 cmp=29/97 push=9355/9418 idle=1/8 print=9/400 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13085, convert+push 10442 (us/frame) ==
+PROF n=43 win=1013 frame=23547/24086 vm=10656/10701 sys=2427/2457 submit=2427/2457 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2421/2451 convert=947/955 cmp=23/82 push=9355/9415 idle=1/8 print=9/394 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13083, convert+push 10437 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=43 win=1013 frame=23570/24102 vm=10658/10696 sys=2427/2459 submit=2427/2459 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2421/2454 convert=948/961 cmp=43/129 push=9355/9419 idle=0/2 print=9/395 pushed=43 bytes=0 msgs=0
+== FPS 42 | emulate 13087, convert+push 10459 (us/frame) ==
+PROF n=25 win=1020 frame=40783/56757 vm=32648/52976 sys=1403/2479 submit=1403/2479 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1397/2467 convert=946/948 cmp=1200/2249 push=4493/9422 idle=0/2 print=16/411 pushed=12 bytes=0 msgs=0
+== FPS 23 | emulate 36610, convert+push 6224 (us/frame) ==
+PROF n=18 win=1021 frame=56756/57366 vm=52936/53038 sys=591/622 submit=591/622 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/619 convert=947/954 cmp=2237/2250 push=0/0 idle=0/1 print=22/405 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53525, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56746/57227 vm=52931/53011 sys=592/621 submit=592/621 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/619 convert=947/954 cmp=2237/2250 push=0/0 idle=0/1 print=17/323 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56744/57218 vm=52932/53010 sys=590/621 submit=590/621 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/619 convert=946/954 cmp=2238/2250 push=0/0 idle=0/2 print=17/315 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 17 | emulate 53525, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56749/57263 vm=52937/53064 sys=588/599 submit=588/599 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=585/593 convert=947/955 cmp=2238/2243 push=0/0 idle=0/1 print=17/314 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53523, convert+push 3187 (us/frame) ==
+PROF n=53 win=1012 frame=19091/57240 vm=4348/53005 sys=587/622 submit=587/622 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/619 convert=947/955 cmp=211/2242 push=8470/9417 idle=4406/12198 print=6/327 pushed=48 bytes=0 msgs=0
+== FPS 55 | emulate 3783, convert+push 9897 (us/frame) ==
+PROF n=63 win=1010 frame=16031/17001 vm=379/465 sys=587/630 submit=587/630 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/627 convert=947/955 cmp=1/1 push=9354/9402 idle=4631/5440 print=6/399 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 966, convert+push 10412 (us/frame) ==
+PROF n=63 win=1010 frame=16031/17001 vm=379/466 sys=587/632 submit=587/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/629 convert=947/955 cmp=1/1 push=9354/9412 idle=4631/5442 print=6/383 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 966, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1011 frame=16047/17001 vm=380/466 sys=587/626 submit=587/626 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/623 convert=947/955 cmp=1/1 push=9355/9419 idle=4645/5499 print=6/380 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 968, convert+push 10413 (us/frame) ==
+PROF n=63 win=1017 frame=16142/23002 vm=549/10971 sys=588/637 submit=588/637 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=584/629 convert=946/955 cmp=16/981 push=9353/9412 idle=4556/5439 print=6/386 pushed=63 bytes=0 msgs=0
+== FPS 59 | emulate 2022, convert+push 10306 (us/frame) ==
+PROF n=18 win=1021 frame=56754/57340 vm=52934/53029 sys=592/622 submit=592/622 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=588/619 convert=946/955 cmp=2238/2249 push=0/0 idle=0/1 print=21/385 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56748/57215 vm=52933/53002 sys=591/629 submit=591/629 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/625 convert=946/948 cmp=2238/2250 push=0/0 idle=0/1 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53525, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56746/57219 vm=52932/53006 sys=589/625 submit=589/625 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/621 convert=947/955 cmp=2238/2250 push=0/0 idle=1/2 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53522, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56751/57219 vm=52937/53027 sys=589/604 submit=589/604 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/599 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53527, convert+push 3187 (us/frame) ==
+PROF n=20 win=1012 frame=50599/57237 vm=45166/53008 sys=591/634 submit=591/634 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=588/622 convert=947/955 cmp=1902/2249 push=1405/9414 idle=534/3879 print=16/324 pushed=3 bytes=0 msgs=0
+== FPS 22 | emulate 39396, convert+push 5162 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=1129/1209 sys=589/627 submit=589/627 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/621 convert=947/955 cmp=1/2 push=9354/9406 idle=3862/4365 print=6/398 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 1720, convert+push 10413 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=1129/1211 sys=588/617 submit=588/617 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/611 convert=947/954 cmp=1/1 push=9354/9402 idle=3863/4380 print=6/381 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 1717, convert+push 10412 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=1131/1209 sys=588/618 submit=588/618 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=581/612 convert=947/955 cmp=1/1 push=9354/9407 idle=3862/4366 print=6/379 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 1718, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=1131/1209 sys=589/627 submit=589/627 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=582/621 convert=947/955 cmp=1/1 push=9356/9404 idle=3858/4380 print=6/379 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 1721, convert+push 10415 (us/frame) ==
+PROF n=51 win=1027 frame=20148/56759 vm=6402/52970 sys=589/621 submit=589/621 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=583/614 convert=947/955 cmp=239/2243 push=8438/9406 idle=3408/4366 print=7/390 pushed=46 bytes=0 msgs=0
+== FPS 47 | emulate 8266, convert+push 9547 (us/frame) ==
+PROF n=18 win=1022 frame=56761/57368 vm=52938/53039 sys=593/608 submit=593/608 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/599 convert=948/955 cmp=2236/2250 push=0/0 idle=0/2 print=22/399 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53530, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56751/57223 vm=52936/53004 sys=591/607 submit=591/607 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=588/602 convert=948/955 cmp=2237/2249 push=0/0 idle=0/1 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53527, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56751/57234 vm=52935/53010 sys=592/603 submit=592/603 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/600 convert=948/956 cmp=2237/2250 push=0/0 idle=0/1 print=17/322 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53527, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56758/57227 vm=52942/53009 sys=593/620 submit=593/620 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/615 convert=947/955 cmp=2237/2250 push=0/0 idle=0/2 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53535, convert+push 3187 (us/frame) ==
+PROF n=32 win=1002 frame=31312/57239 vm=21184/53007 sys=594/624 submit=594/624 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/615 convert=947/955 cmp=839/2242 push=5850/9413 idle=1800/3402 print=10/323 pushed=20 bytes=0 msgs=0
+== FPS 34 | emulate 18694, convert+push 8146 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2124/2198 sys=595/624 submit=595/624 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/615 convert=948/955 cmp=1/2 push=9358/9409 idle=2857/3369 print=6/401 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2720, convert+push 10416 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2126/2201 sys=595/629 submit=595/629 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=585/620 convert=948/956 cmp=1/1 push=9357/9405 idle=2855/3336 print=6/388 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2722, convert+push 10416 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2126/2220 sys=595/631 submit=595/631 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=585/622 convert=948/956 cmp=1/2 push=9359/9409 idle=2855/3281 print=6/380 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2721, convert+push 10417 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=2125/2217 sys=596/626 submit=596/626 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/615 convert=948/996 cmp=1/2 push=9359/9410 idle=2854/3282 print=6/380 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2721, convert+push 10417 (us/frame) ==
+PROF n=39 win=1039 frame=26646/56761 vm=15380/52971 sys=595/624 submit=595/624 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/607 convert=948/955 cmp=600/2250 push=6959/9402 idle=2052/3372 print=10/390 pushed=29 bytes=0 msgs=0
+== FPS 34 | emulate 18490, convert+push 8235 (us/frame) ==
+PROF n=18 win=1021 frame=56756/57269 vm=52933/52972 sys=592/614 submit=592/614 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/604 convert=948/955 cmp=2238/2249 push=0/0 idle=0/2 print=22/399 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56749/57147 vm=52932/52972 sys=592/624 submit=592/624 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/621 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=18/330 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53526, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56749/57150 vm=52930/52971 sys=594/618 submit=594/618 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=591/615 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/321 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56755/57149 vm=52933/52972 sys=596/625 submit=596/625 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=593/622 convert=947/954 cmp=2239/2270 push=0/0 idle=0/1 print=18/329 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53530, convert+push 3188 (us/frame) ==
+PROF n=45 win=1006 frame=22346/57165 vm=11713/52973 sys=600/631 submit=600/631 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/615 convert=947/955 cmp=349/2243 push=7903/9420 idle=718/887 print=7/325 pushed=38 bytes=0 msgs=0
+== FPS 47 | emulate 10824, convert+push 9514 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4117/4194 sys=602/642 submit=602/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/626 convert=947/955 cmp=1/2 push=9359/9414 idle=855/1283 print=6/405 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 4721, convert+push 10418 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4119/4195 sys=602/632 submit=602/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=585/616 convert=947/955 cmp=1/2 push=9359/9415 idle=855/1296 print=6/383 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 4720, convert+push 10417 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4117/4175 sys=603/639 submit=603/639 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/615 convert=947/955 cmp=1/2 push=9359/9404 idle=857/1320 print=6/381 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 4720, convert+push 10418 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=4119/4265 sys=602/642 submit=602/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=586/626 convert=947/955 cmp=1/2 push=9360/9417 idle=853/1378 print=6/381 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 4722, convert+push 10418 (us/frame) ==
+PROF n=26 win=1034 frame=39801/56761 vm=32547/52971 sys=597/624 submit=597/624 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=587/601 convert=947/955 cmp=1329/2249 push=3961/9412 idle=334/1368 print=15/402 pushed=11 bytes=0 msgs=0
+== FPS 22 | emulate 38973, convert+push 5431 (us/frame) ==
+PROF n=18 win=1022 frame=56757/57367 vm=52933/53038 sys=594/633 submit=594/633 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=591/630 convert=946/955 cmp=2238/2250 push=0/0 idle=0/2 print=22/410 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53526, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56748/57220 vm=52934/53010 sys=591/608 submit=591/608 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/604 convert=947/955 cmp=2237/2242 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53525, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56752/57229 vm=52937/53008 sys=592/601 submit=592/601 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/596 convert=947/955 cmp=2237/2242 push=0/0 idle=0/2 print=18/324 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53529, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56755/57222 vm=52940/53024 sys=592/608 submit=592/608 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/604 convert=948/955 cmp=2237/2243 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53532, convert+push 3187 (us/frame) ==
+PROF n=49 win=1014 frame=20692/57219 vm=9934/53004 sys=619/652 submit=619/652 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/622 convert=946/955 cmp=92/2242 push=8971/9432 idle=0/1 print=6/318 pushed=47 bytes=0 msgs=0
+== FPS 50 | emulate 9603, convert+push 10271 (us/frame) ==
+PROF n=53 win=1015 frame=19157/19651 vm=8102/8160 sys=620/653 submit=620/653 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/624 convert=947/956 cmp=1/2 push=9352/9401 idle=0/2 print=7/385 pushed=53 bytes=0 msgs=0
+== FPS 52 | emulate 8721, convert+push 10411 (us/frame) ==
+PROF n=53 win=1015 frame=19155/19663 vm=8100/8150 sys=619/651 submit=619/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=589/622 convert=947/955 cmp=1/2 push=9352/9411 idle=0/8 print=7/376 pushed=53 bytes=0 msgs=0
+== FPS 52 | emulate 8720, convert+push 10411 (us/frame) ==
+PROF n=53 win=1016 frame=19160/19671 vm=8103/8149 sys=619/651 submit=619/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/622 convert=947/955 cmp=1/2 push=9353/9421 idle=0/2 print=7/374 pushed=53 bytes=0 msgs=0
+== FPS 52 | emulate 8724, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=53 win=1015 frame=19160/19618 vm=8103/8216 sys=621/672 submit=621/672 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=591/635 convert=947/955 cmp=1/2 push=9353/9423 idle=1/9 print=7/374 pushed=53 bytes=0 msgs=0
+== FPS 52 | emulate 8723, convert+push 10412 (us/frame) ==
+PROF n=46 win=1036 frame=22510/56689 vm=12062/52888 sys=617/653 submit=617/653 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/624 convert=947/955 cmp=217/2243 push=8539/9420 idle=0/1 print=8/401 pushed=42 bytes=0 msgs=0
+== FPS 42 | emulate 13879, convert+push 9611 (us/frame) ==
+PROF n=18 win=1021 frame=56759/57326 vm=52933/53025 sys=598/628 submit=598/628 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=595/626 convert=946/948 cmp=2238/2249 push=0/0 idle=1/2 print=21/387 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53530, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56752/57224 vm=52932/53006 sys=597/634 submit=597/634 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=594/631 convert=947/955 cmp=2237/2249 push=0/0 idle=0/2 print=18/331 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53529, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56752/57220 vm=52933/53006 sys=596/632 submit=596/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=594/629 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/323 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53529, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56756/57220 vm=52935/53021 sys=597/619 submit=597/619 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=594/617 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=18/331 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53534, convert+push 3186 (us/frame) ==
+PROF n=23 win=1010 frame=43894/57221 vm=36912/53006 sys=619/661 submit=619/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=592/609 convert=948/955 cmp=1265/2249 push=4069/9419 idle=0/2 print=13/320 pushed=10 bytes=0 msgs=0
+== FPS 23 | emulate 35129, convert+push 6806 (us/frame) ==
+PROF n=37 win=1005 frame=27167/27724 vm=16073/16156 sys=649/697 submit=649/697 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=593/629 convert=946/948 cmp=1/2 push=9356/9419 idle=0/2 print=10/393 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16723, convert+push 10414 (us/frame) ==
+PROF n=37 win=1005 frame=27166/27632 vm=16073/16135 sys=652/689 submit=652/689 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=595/630 convert=947/955 cmp=1/1 push=9353/9399 idle=0/2 print=10/380 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16723, convert+push 10412 (us/frame) ==
+PROF n=37 win=1005 frame=27156/27635 vm=16066/16142 sys=648/671 submit=648/671 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=592/607 convert=948/955 cmp=1/9 push=9352/9412 idle=0/2 print=10/372 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16718, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=37 win=1005 frame=27166/27644 vm=16074/16225 sys=650/703 submit=650/703 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=593/639 convert=947/948 cmp=1/2 push=9354/9405 idle=0/2 print=10/377 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16720, convert+push 10413 (us/frame) ==
+PROF n=37 win=1005 frame=27165/27653 vm=16071/16146 sys=652/687 submit=652/687 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=595/632 convert=947/955 cmp=1/1 push=9353/9415 idle=0/1 print=10/392 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16726, convert+push 10411 (us/frame) ==
+PROF n=37 win=1005 frame=27163/27700 vm=16068/16175 sys=652/691 submit=652/691 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=595/628 convert=948/955 cmp=1/2 push=9353/9407 idle=0/2 print=10/374 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16721, convert+push 10413 (us/frame) ==
+PROF n=37 win=1005 frame=27156/27616 vm=16066/16130 sys=647/663 submit=647/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=592/603 convert=947/956 cmp=1/2 push=9355/9406 idle=0/1 print=10/376 pushed=37 bytes=0 msgs=0
+== FPS 36 | emulate 16714, convert+push 10414 (us/frame) ==
+PROF n=35 win=1035 frame=29584/56678 vm=19085/52881 sys=645/695 submit=645/695 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=593/636 convert=947/955 cmp=221/2250 push=8553/9405 idle=0/2 print=10/376 pushed=32 bytes=0 msgs=0
+== FPS 32 | emulate 20900, convert+push 9591 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56760/57252 vm=52937/53025 sys=593/624 submit=593/624 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/622 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=22/396 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53530, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56749/57130 vm=52933/52979 sys=593/626 submit=593/626 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/623 convert=947/954 cmp=2237/2242 push=0/0 idle=0/1 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53526, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56747/57135 vm=52932/52979 sys=591/598 submit=591/598 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=588/595 convert=947/954 cmp=2237/2242 push=0/0 idle=0/1 print=17/322 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53524, convert+push 3187 (us/frame) ==
+PROF n=18 win=1021 frame=56747/57139 vm=52932/52975 sys=591/605 submit=591/605 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=588/602 convert=947/956 cmp=2237/2250 push=0/0 idle=0/1 print=18/325 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53523, convert+push 3187 (us/frame) ==
+PROF n=27 win=1004 frame=37152/57182 vm=27538/52976 sys=613/689 submit=613/689 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=610/682 convert=947/955 cmp=1160/2249 push=4505/9422 idle=2303/5055 print=13/370 pushed=13 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 29 | emulate 23662, convert+push 7288 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=172/267 sys=639/722 submit=639/722 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/719 convert=947/955 cmp=1/2 push=9356/9412 idle=4766/5234 print=6/408 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 811, convert+push 10414 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=171/213 sys=638/714 submit=638/714 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/711 convert=947/955 cmp=1/2 push=9355/9418 idle=4770/5307 print=6/392 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 810, convert+push 10413 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=173/248 sys=638/703 submit=638/703 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/700 convert=947/955 cmp=1/2 push=9354/9410 idle=4770/5265 print=6/384 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 812, convert+push 10413 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=172/240 sys=638/713 submit=638/713 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/710 convert=947/955 cmp=1/2 push=9355/9418 idle=4770/5208 print=6/384 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 810, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=44 win=1038 frame=23597/56912 vm=10013/53065 sys=639/709 submit=639/709 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/698 convert=947/955 cmp=430/2249 push=7655/9415 idle=3795/5208 print=8/384 pushed=36 bytes=0 msgs=0
+== FPS 39 | emulate 12661, convert+push 8851 (us/frame) ==
+PROF n=18 win=1022 frame=56790/57311 vm=52934/53028 sys=632/668 submit=632/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/663 convert=946/948 cmp=2237/2251 push=0/0 idle=1/2 print=18/334 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56790/57249 vm=52938/53008 sys=628/646 submit=628/646 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/641 convert=948/955 cmp=2237/2250 push=0/0 idle=1/9 print=16/300 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53566, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56786/57259 vm=52931/53005 sys=631/660 submit=631/660 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/657 convert=947/948 cmp=2237/2250 push=0/0 idle=1/1 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53563, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56787/57257 vm=52932/53006 sys=631/662 submit=631/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/659 convert=947/955 cmp=2237/2249 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=40 win=1008 frame=25198/57252 vm=12044/53005 sys=646/690 submit=646/690 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/683 convert=947/955 cmp=504/2249 push=7252/9420 idle=3693/5232 print=7/304 pushed=31 bytes=0 msgs=0
+== FPS 42 | emulate 10635, convert+push 9073 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=172/220 sys=650/725 submit=650/725 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/710 convert=947/955 cmp=1/2 push=9355/9414 idle=4758/5267 print=6/397 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 821, convert+push 10414 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=172/231 sys=649/707 submit=649/707 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/701 convert=948/955 cmp=1/2 push=9355/9410 idle=4757/5235 print=6/378 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 823, convert+push 10415 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=172/258 sys=649/717 submit=649/717 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/714 convert=947/955 cmp=1/2 push=9356/9414 idle=4758/5280 print=5/377 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 822, convert+push 10415 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=171/221 sys=651/706 submit=651/706 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/700 convert=947/955 cmp=1/2 push=9355/9413 idle=4757/5223 print=6/379 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 823, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=31 win=1034 frame=33358/56913 vm=22650/53080 sys=644/708 submit=644/708 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/692 convert=947/955 cmp=970/2250 push=5435/9410 idle=2613/5295 print=12/377 pushed=18 bytes=0 msgs=0
+== FPS 27 | emulate 27583, convert+push 6837 (us/frame) ==
+PROF n=18 win=1022 frame=56790/57234 vm=52936/52970 sys=629/648 submit=629/648 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/640 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=19/342 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53563, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56786/57169 vm=52932/52973 sys=632/662 submit=632/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/659 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=16/304 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56786/57165 vm=52932/52971 sys=631/662 submit=631/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/659 convert=947/955 cmp=2237/2249 push=0/0 idle=0/1 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56784/57168 vm=52933/52971 sys=628/644 submit=628/644 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/638 convert=948/955 cmp=2237/2250 push=0/0 idle=0/2 print=16/303 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53563, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=53 win=1013 frame=19098/57192 vm=4152/52919 sys=621/674 submit=621/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/671 convert=947/955 cmp=169/2242 push=8650/9428 idle=4435/5489 print=5/310 pushed=49 bytes=0 msgs=0
+== FPS 55 | emulate 3669, convert+push 10022 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=171/201 sys=619/666 submit=619/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=615/663 convert=947/955 cmp=1/2 push=9355/9408 idle=4790/5263 print=6/404 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 791, convert+push 10413 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=173/249 sys=619/662 submit=619/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=616/651 convert=947/955 cmp=1/1 push=9355/9414 idle=4787/5264 print=6/382 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 793, convert+push 10413 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=173/238 sys=619/677 submit=619/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=616/674 convert=947/955 cmp=1/2 push=9355/9411 idle=4788/5278 print=6/382 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 792, convert+push 10413 (us/frame) ==
+PROF n=63 win=1015 frame=16126/22974 vm=342/10920 sys=618/651 submit=618/649 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=614/631 convert=947/955 cmp=16/981 push=9354/9404 idle=4715/5321 print=6/382 pushed=63 bytes=0 msgs=0
+== FPS 59 | emulate 1832, convert+push 10309 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1023 frame=56792/57380 vm=52937/53029 sys=626/655 submit=626/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/653 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=22/398 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57253 vm=52938/53007 sys=622/643 submit=622/643 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/635 convert=948/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/318 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56776/57247 vm=52932/53006 sys=622/636 submit=622/636 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/631 convert=946/948 cmp=2237/2249 push=0/0 idle=1/2 print=17/321 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53554, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56780/57244 vm=52933/53005 sys=624/655 submit=624/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=947/948 cmp=2237/2250 push=0/0 idle=0/2 print=17/319 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3186 (us/frame) ==
+PROF n=20 win=1016 frame=50780/57246 vm=45096/53008 sys=624/637 submit=624/637 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=620/632 convert=947/955 cmp=1901/2242 push=1406/9432 idle=753/5355 print=15/319 pushed=3 bytes=0 msgs=0
+== FPS 21 | emulate 39293, convert+push 5163 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=59 win=1002 frame=16983/17005 vm=589/671 sys=627/656 submit=627/656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=948/955 cmp=1/2 push=9354/9402 idle=5330/5373 print=6/405 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 1216, convert+push 10414 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=587/671 sys=628/665 submit=628/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/661 convert=948/956 cmp=1/2 push=9354/9425 idle=5333/5374 print=6/387 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 1215, convert+push 10412 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=589/670 sys=626/656 submit=626/656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=948/955 cmp=1/1 push=9352/9404 idle=5333/5374 print=6/379 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 1216, convert+push 10412 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=587/671 sys=627/656 submit=627/656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/652 convert=947/954 cmp=1/2 push=9354/9413 idle=5333/5373 print=6/378 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 1215, convert+push 10412 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=587/692 sys=627/657 submit=627/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/653 convert=947/955 cmp=1/1 push=9353/9404 idle=5333/5374 print=6/379 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 1392, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=20 win=1020 frame=51006/56852 vm=45602/53032 sys=628/661 submit=628/661 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/658 convert=946/948 cmp=1903/2250 push=1407/9412 idle=458/5330 print=19/388 pushed=3 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57288 vm=52937/53017 sys=623/638 submit=623/638 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=620/633 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=18/334 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56777/57245 vm=52932/53008 sys=621/636 submit=621/636 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/632 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53554, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56779/57232 vm=52932/53004 sys=625/654 submit=625/654 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=947/948 cmp=2238/2250 push=0/0 idle=0/1 print=16/298 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56779/57240 vm=52932/53008 sys=624/655 submit=624/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/652 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=16/300 pushed=0 bytes=0 msgs=0
+== FPS 19 | emulate 45921, convert+push 4276 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1009 frame=16010/16684 vm=2018/2150 sys=624/661 submit=624/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=616/653 convert=947/954 cmp=1/2 push=9351/9445 idle=2931/3098 print=4/311 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2643, convert+push 10416 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2018/2108 sys=623/653 submit=623/653 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=614/645 convert=947/955 cmp=1/2 push=9351/9419 idle=2936/3350 print=6/392 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2641, convert+push 10415 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2015/2108 sys=625/676 submit=625/676 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=615/663 convert=947/955 cmp=1/2 push=9350/9407 idle=2939/3437 print=6/380 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2639, convert+push 10415 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=2015/2106 sys=624/662 submit=624/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=615/653 convert=947/955 cmp=1/1 push=9350/9417 idle=2939/3454 print=6/378 pushed=63 bytes=0 msgs=0
+== FPS 62 | emulate 2640, convert+push 10415 (us/frame) ==
+PROF n=53 win=1018 frame=19210/56793 vm=6028/52971 sys=626/670 submit=626/670 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=617/659 convert=947/955 cmp=169/2243 push=8645/9421 idle=2662/3454 print=7/380 pushed=49 bytes=0 msgs=0
+== FPS 49 | emulate 7810, convert+push 9705 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56797/57288 vm=52943/53017 sys=625/642 submit=625/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/636 convert=947/955 cmp=2237/2251 push=0/0 idle=1/9 print=22/400 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56781/57164 vm=52932/52973 sys=626/642 submit=626/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/640 convert=946/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57183 vm=52932/52971 sys=628/671 submit=628/671 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/667 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/319 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56780/57243 vm=52932/53007 sys=624/632 submit=624/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/629 convert=948/955 cmp=2238/2250 push=0/0 idle=0/2 print=18/327 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53556, convert+push 3187 (us/frame) ==
+PROF n=27 win=1001 frame=37070/57236 vm=29466/53001 sys=640/672 submit=640/672 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/656 convert=947/955 cmp=1078/2249 push=4851/9419 idle=0/1 print=12/325 pushed=14 bytes=0 msgs=0
+== FPS 28 | emulate 27046, convert+push 7426 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=54 win=1014 frame=18774/19296 vm=7681/7736 sys=652/695 submit=652/695 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/656 convert=947/955 cmp=1/2 push=9356/9408 idle=0/1 print=7/400 pushed=54 bytes=0 msgs=0
+== FPS 53 | emulate 8331, convert+push 10416 (us/frame) ==
+PROF n=54 win=1014 frame=18770/19233 vm=7681/7737 sys=650/685 submit=650/685 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/659 convert=947/956 cmp=1/2 push=9354/9418 idle=0/8 print=7/407 pushed=54 bytes=0 msgs=0
+== FPS 53 | emulate 8334, convert+push 10413 (us/frame) ==
+PROF n=54 win=1013 frame=18769/19220 vm=7681/7714 sys=652/694 submit=652/694 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/664 convert=947/956 cmp=1/1 push=9353/9405 idle=1/8 print=6/376 pushed=54 bytes=0 msgs=0
+== FPS 53 | emulate 8333, convert+push 10411 (us/frame) ==
+PROF n=54 win=1014 frame=18769/19294 vm=7681/7738 sys=651/683 submit=651/683 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/657 convert=947/955 cmp=1/2 push=9353/9419 idle=0/1 print=6/375 pushed=54 bytes=0 msgs=0
+== FPS 53 | emulate 8332, convert+push 10412 (us/frame) ==
+PROF n=54 win=1013 frame=18769/19283 vm=7683/7736 sys=650/679 submit=650/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/653 convert=947/955 cmp=1/2 push=9353/9416 idle=0/8 print=6/376 pushed=54 bytes=0 msgs=0
+== FPS 53 | emulate 8333, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1004 frame=34627/56792 vm=26525/52973 sys=641/674 submit=641/674 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/639 convert=947/956 cmp=926/2242 push=5487/9417 idle=0/2 print=13/383 pushed=17 bytes=0 msgs=0
+== FPS 26 | emulate 30239, convert+push 6936 (us/frame) ==
+PROF n=18 win=1023 frame=56791/57386 vm=52934/53034 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/655 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=22/410 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56779/57249 vm=52932/53006 sys=625/643 submit=625/643 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/636 convert=946/954 cmp=2238/2250 push=0/0 idle=1/2 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53557, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57251 vm=52931/53009 sys=629/669 submit=629/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=627/666 convert=947/948 cmp=2237/2250 push=0/0 idle=0/1 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57251 vm=52932/53007 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/656 convert=948/955 cmp=2237/2251 push=0/0 idle=0/1 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=48 win=1015 frame=21137/57253 vm=6993/53025 sys=743/805 submit=743/805 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=737/799 convert=947/955 cmp=234/2242 push=8377/9412 idle=3722/4200 print=6/320 pushed=43 bytes=0 msgs=0
+== FPS 49 | emulate 6498, convert+push 9833 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=1643/1719 sys=754/791 submit=754/791 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=747/785 convert=947/955 cmp=1/5 push=9352/9403 idle=4150/4213 print=6/404 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 2399, convert+push 10411 (us/frame) ==
+PROF n=59 win=1001 frame=16966/17001 vm=1647/1747 sys=753/790 submit=753/790 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=747/784 convert=947/955 cmp=1/5 push=9353/9405 idle=4131/4212 print=6/385 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 2400, convert+push 10412 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=1644/1721 sys=754/800 submit=754/800 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=748/788 convert=947/956 cmp=1/5 push=9352/9398 idle=4150/4210 print=6/387 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 2400, convert+push 10411 (us/frame) ==
+PROF n=59 win=1001 frame=16966/17001 vm=1645/1721 sys=753/784 submit=753/784 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=747/778 convert=947/956 cmp=1/5 push=9352/9408 idle=4133/4212 print=6/387 pushed=59 bytes=0 msgs=0
+== FPS 58 | emulate 2397, convert+push 10411 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=33 win=1001 frame=30348/56796 vm=19028/52970 sys=709/780 submit=709/780 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=703/763 convert=947/955 cmp=746/2242 push=6242/9406 idle=2568/4202 print=11/387 pushed=22 bytes=0 msgs=0
+== FPS 30 | emulate 22511, convert+push 7619 (us/frame) ==
+PROF n=18 win=1022 frame=56796/57408 vm=52934/53038 sys=633/662 submit=633/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/659 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=22/413 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57260 vm=52932/53008 sys=627/637 submit=627/637 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/632 convert=947/954 cmp=2238/2249 push=0/0 idle=0/1 print=18/327 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56787/57263 vm=52931/53011 sys=632/669 submit=632/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/666 convert=947/948 cmp=2238/2250 push=0/0 idle=0/1 print=18/328 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56790/57255 vm=52938/53010 sys=629/645 submit=629/645 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/642 convert=948/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=44 win=1015 frame=23063/57255 vm=12571/53025 sys=1041/1162 submit=1041/1162 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1028/1148 convert=947/955 cmp=306/2242 push=8078/9421 idle=0/2 print=7/320 pushed=38 bytes=0 msgs=0
+== FPS 45 | emulate 12331, convert+push 9629 (us/frame) ==
+PROF n=57 win=1011 frame=17734/18165 vm=6196/6271 sys=1101/1161 submit=1101/1161 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1087/1147 convert=947/955 cmp=1/5 push=9353/9410 idle=0/2 print=7/400 pushed=57 bytes=0 msgs=0
+== FPS 56 | emulate 7297, convert+push 10413 (us/frame) ==
+PROF n=57 win=1010 frame=17732/18156 vm=6196/6271 sys=1100/1150 submit=1100/1150 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1085/1136 convert=947/956 cmp=1/5 push=9352/9401 idle=0/2 print=6/378 pushed=57 bytes=0 msgs=0
+== FPS 56 | emulate 7297, convert+push 10412 (us/frame) ==
+PROF n=57 win=1011 frame=17732/18168 vm=6195/6272 sys=1101/1161 submit=1101/1161 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1087/1145 convert=947/955 cmp=1/9 push=9352/9404 idle=0/2 print=6/387 pushed=57 bytes=0 msgs=0
+== FPS 56 | emulate 7299, convert+push 10412 (us/frame) ==
+PROF n=57 win=1011 frame=17733/18211 vm=6195/6272 sys=1102/1169 submit=1102/1169 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1088/1152 convert=947/956 cmp=1/3 push=9352/9399 idle=0/1 print=6/380 pushed=57 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 56 | emulate 7298, convert+push 10412 (us/frame) ==
+PROF n=42 win=1023 frame=24354/56796 vm=14102/52972 sys=1015/1140 submit=1015/1140 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1002/1125 convert=947/955 cmp=374/2242 push=7795/9407 idle=0/2 print=9/380 pushed=35 bytes=0 msgs=0
+== FPS 38 | emulate 16664, convert+push 8966 (us/frame) ==
+PROF n=18 win=1022 frame=56797/57411 vm=52935/53034 sys=633/666 submit=633/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/663 convert=946/948 cmp=2238/2243 push=0/0 idle=0/2 print=21/386 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56787/57253 vm=52935/53005 sys=630/650 submit=630/650 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=627/647 convert=947/955 cmp=2236/2242 push=0/0 idle=0/1 print=16/299 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57261 vm=52931/53005 sys=627/635 submit=627/635 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/630 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3188 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1023 frame=56791/57263 vm=52936/53021 sys=631/661 submit=631/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/659 convert=948/955 cmp=2237/2243 push=0/0 idle=0/1 print=17/306 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3187 (us/frame) ==
+PROF n=28 win=1005 frame=35908/57284 vm=26792/53013 sys=1255/1647 submit=1255/1647 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1237/1622 convert=946/955 cmp=800/2249 push=6013/9420 idle=0/2 print=11/322 pushed=18 bytes=0 msgs=0
+== FPS 29 | emulate 25776, convert+push 8247 (us/frame) ==
+PROF n=42 win=1021 frame=24304/24809 vm=12260/12335 sys=1602/1652 submit=1602/1652 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1576/1625 convert=947/955 cmp=1/3 push=9354/9411 idle=0/1 print=9/400 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13862, convert+push 10414 (us/frame) ==
+PROF n=42 win=1020 frame=24301/24815 vm=12255/12321 sys=1604/1656 submit=1604/1656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1578/1631 convert=947/955 cmp=1/5 push=9353/9423 idle=0/2 print=9/385 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13860, convert+push 10412 (us/frame) ==
+PROF n=42 win=1021 frame=24300/24789 vm=12255/12323 sys=1604/1658 submit=1604/1658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1578/1633 convert=947/956 cmp=1/5 push=9353/9400 idle=1/8 print=9/390 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13860, convert+push 10412 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=42 win=1021 frame=24304/24803 vm=12255/12289 sys=1605/1657 submit=1605/1657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1579/1632 convert=947/955 cmp=1/3 push=9356/9427 idle=0/2 print=9/385 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13861, convert+push 10415 (us/frame) ==
+PROF n=42 win=1020 frame=24298/24817 vm=12254/12297 sys=1604/1656 submit=1604/1656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1578/1631 convert=947/955 cmp=1/5 push=9354/9421 idle=0/2 print=9/395 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13859, convert+push 10413 (us/frame) ==
+PROF n=42 win=1021 frame=24298/24888 vm=12256/12377 sys=1602/1655 submit=1602/1655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1576/1631 convert=947/955 cmp=1/5 push=9352/9414 idle=0/2 print=9/388 pushed=42 bytes=0 msgs=0
+== FPS 41 | emulate 13860, convert+push 10413 (us/frame) ==
+PROF n=36 win=1035 frame=28748/56790 vm=17866/52972 sys=1442/1670 submit=1442/1670 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1419/1636 convert=947/955 cmp=311/2242 push=8055/9420 idle=0/2 print=10/385 pushed=31 bytes=0 msgs=0
+== FPS 33 | emulate 20792, convert+push 9135 (us/frame) ==
+PROF n=18 win=1022 frame=56788/57353 vm=52934/52983 sys=621/650 submit=621/650 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/639 convert=947/954 cmp=2238/2249 push=0/0 idle=1/2 print=24/445 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53554, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56783/57154 vm=52935/53019 sys=625/655 submit=625/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/653 convert=947/954 cmp=2237/2250 push=0/0 idle=0/2 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56784/57174 vm=52938/52973 sys=622/641 submit=622/641 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/635 convert=948/955 cmp=2237/2250 push=0/0 idle=0/2 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56776/57155 vm=52930/52971 sys=621/632 submit=621/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/628 convert=948/955 cmp=2238/2250 push=0/0 idle=1/2 print=17/318 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53552, convert+push 3187 (us/frame) ==
+PROF n=31 win=1004 frame=32360/57164 vm=22227/52971 sys=623/654 submit=623/654 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/652 convert=947/955 cmp=2236/2251 push=0/0 idle=6297/10371 print=10/318 pushed=0 bytes=0 msgs=0
+== FPS 33 | emulate 19667, convert+push 3187 (us/frame) ==
+PROF n=59 win=1003 frame=17000/17000 vm=2831/2900 sys=624/655 submit=624/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=948/970 cmp=2236/2243 push=0/0 idle=10338/10372 print=5/317 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 3457, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=59 win=1002 frame=16983/17001 vm=2833/2944 sys=625/664 submit=625/664 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/660 convert=947/955 cmp=2236/2257 push=0/0 idle=10318/10372 print=5/310 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 3457, convert+push 3186 (us/frame) ==
+PROF n=59 win=1003 frame=17000/17001 vm=2829/2899 sys=626/655 submit=626/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/652 convert=948/970 cmp=2236/2243 push=0/0 idle=10339/10372 print=5/319 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 3455, convert+push 3186 (us/frame) ==
+PROF n=59 win=1003 frame=17000/17001 vm=2829/2900 sys=625/655 submit=625/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/653 convert=948/971 cmp=2236/2243 push=0/0 idle=10339/10372 print=5/307 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 3456, convert+push 3186 (us/frame) ==
+PROF n=50 win=1015 frame=20305/56803 vm=7004/52973 sys=625/655 submit=625/655 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/652 convert=948/970 cmp=2211/2243 push=188/9419 idle=9303/10372 print=6/307 pushed=1 bytes=0 msgs=0
+== FPS 46 | emulate 8964, convert+push 3361 (us/frame) ==
+PROF n=18 win=1022 frame=56792/57406 vm=52934/53035 sys=629/659 submit=629/659 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/654 convert=947/955 cmp=2236/2242 push=0/0 idle=0/2 print=21/395 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56785/57264 vm=52936/53023 sys=625/642 submit=625/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/637 convert=947/954 cmp=2238/2250 push=0/0 idle=1/2 print=17/313 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57274 vm=52933/53008 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/655 convert=946/948 cmp=2238/2250 push=0/0 idle=1/2 print=18/327 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57267 vm=52937/53010 sys=624/634 submit=624/634 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/629 convert=947/955 cmp=2237/2249 push=0/0 idle=0/1 print=17/319 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=30 win=1012 frame=33700/57261 vm=26104/53006 sys=627/657 submit=627/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/654 convert=947/954 cmp=2237/2243 push=0/0 idle=3757/7217 print=10/316 pushed=0 bytes=0 msgs=0
+== FPS 32 | emulate 23432, convert+push 3186 (us/frame) ==
+PROF n=63 win=1010 frame=16031/17000 vm=5584/5632 sys=628/657 submit=628/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/655 convert=947/958 cmp=2236/2243 push=0/0 idle=6614/7452 print=5/315 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6212, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1010 frame=16031/17000 vm=5584/5633 sys=628/660 submit=628/660 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/657 convert=947/979 cmp=2236/2243 push=0/0 idle=6614/7453 print=4/308 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6213, convert+push 3186 (us/frame) ==
+PROF n=63 win=1010 frame=16031/17000 vm=5585/5632 sys=628/668 submit=628/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/666 convert=947/955 cmp=2236/2243 push=0/0 idle=6614/7450 print=5/319 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6213, convert+push 3185 (us/frame) ==
+PROF n=63 win=1010 frame=16031/17000 vm=5585/5632 sys=628/662 submit=628/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/660 convert=947/956 cmp=2236/2243 push=0/0 idle=6614/7452 print=4/309 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6213, convert+push 3185 (us/frame) ==
+PROF n=41 win=1031 frame=25169/56796 vm=16110/52970 sys=629/666 submit=629/666 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/664 convert=947/955 cmp=2206/2250 push=229/9417 idle=5018/7451 print=7/309 pushed=1 bytes=0 msgs=0
+== FPS 36 | emulate 18817, convert+push 3404 (us/frame) ==
+PROF n=18 win=1023 frame=56790/57417 vm=52934/53039 sys=624/651 submit=624/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/641 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=22/405 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53557, convert+push 3188 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56787/57252 vm=52935/53026 sys=629/667 submit=629/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/664 convert=946/948 cmp=2238/2250 push=0/0 idle=0/1 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57263 vm=52935/53007 sys=627/648 submit=627/648 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/645 convert=947/956 cmp=2237/2250 push=0/0 idle=0/2 print=17/313 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56781/57249 vm=52933/53006 sys=624/637 submit=624/637 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/635 convert=948/955 cmp=2237/2250 push=0/0 idle=0/2 print=17/308 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3187 (us/frame) ==
+PROF n=41 win=1015 frame=24742/57247 vm=19260/53004 sys=623/661 submit=623/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=620/659 convert=947/956 cmp=2237/2242 push=0/0 idle=1651/2142 print=7/308 pushed=0 bytes=0 msgs=0
+== FPS 42 | emulate 18528, convert+push 3186 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=11096/11123 sys=621/650 submit=621/650 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/648 convert=947/955 cmp=2236/2243 push=0/0 idle=2060/2141 print=5/313 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 11719, convert+push 3185 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=59 win=1001 frame=16966/17001 vm=11098/11150 sys=621/657 submit=621/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/654 convert=947/955 cmp=2236/2243 push=0/0 idle=2041/2141 print=5/308 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 11720, convert+push 3185 (us/frame) ==
+PROF n=59 win=1001 frame=16966/17001 vm=11096/11124 sys=622/661 submit=622/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/658 convert=947/955 cmp=2236/2243 push=0/0 idle=2043/2142 print=5/317 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 11717, convert+push 3186 (us/frame) ==
+PROF n=59 win=1001 frame=16966/17001 vm=11095/11121 sys=621/654 submit=621/654 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=618/651 convert=948/956 cmp=2236/2243 push=0/0 idle=2044/2142 print=5/307 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 11717, convert+push 3185 (us/frame) ==
+PROF n=40 win=1002 frame=25053/56794 vm=19460/52972 sys=623/655 submit=623/655 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/652 convert=948/955 cmp=2205/2243 push=235/9427 idle=1554/2142 print=7/307 pushed=1 bytes=0 msgs=0
+== FPS 37 | emulate 21626, convert+push 3404 (us/frame) ==
+PROF n=18 win=1022 frame=56792/57407 vm=52933/53036 sys=629/667 submit=629/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/663 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=21/392 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56786/57262 vm=52936/53025 sys=626/641 submit=626/641 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/637 convert=946/954 cmp=2238/2243 push=0/0 idle=0/2 print=17/311 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57274 vm=52933/53009 sys=629/663 submit=629/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/661 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57254 vm=52931/53006 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/656 convert=947/955 cmp=2238/2243 push=0/0 idle=1/2 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3186 (us/frame) ==
+PROF n=33 win=1002 frame=30352/57262 vm=26513/53006 sys=625/658 submit=625/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/655 convert=947/955 cmp=2238/2251 push=0/0 idle=0/2 print=9/314 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25536, convert+push 3187 (us/frame) ==
+PROF n=49 win=1002 frame=20442/20844 vm=16607/16690 sys=626/666 submit=626/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/664 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=6/305 pushed=0 bytes=0 msgs=0
+== FPS 48 | emulate 17233, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=49 win=1001 frame=20445/20750 vm=16610/16711 sys=626/663 submit=626/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/660 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=6/301 pushed=0 bytes=0 msgs=0
+== FPS 48 | emulate 17233, convert+push 3187 (us/frame) ==
+PROF n=49 win=1002 frame=20442/20808 vm=16608/16672 sys=625/681 submit=625/681 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/674 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=6/319 pushed=0 bytes=0 msgs=0
+== FPS 48 | emulate 17236, convert+push 3187 (us/frame) ==
+PROF n=49 win=1002 frame=20443/20838 vm=16609/16692 sys=625/651 submit=625/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/648 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=6/302 pushed=0 bytes=0 msgs=0
+== FPS 48 | emulate 17235, convert+push 3187 (us/frame) ==
+PROF n=49 win=1002 frame=20444/20750 vm=16610/16664 sys=625/658 submit=625/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/655 convert=947/955 cmp=2238/2251 push=0/0 idle=0/1 print=6/302 pushed=0 bytes=0 msgs=0
+== FPS 48 | emulate 17233, convert+push 3187 (us/frame) ==
+PROF n=39 win=1054 frame=27035/56802 vm=22985/52975 sys=627/661 submit=627/661 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/657 convert=947/955 cmp=2205/2250 push=241/9410 idle=0/1 print=7/302 pushed=1 bytes=0 msgs=0
+== FPS 35 | emulate 24940, convert+push 3410 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56799/57308 vm=52944/53020 sys=626/653 submit=626/653 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/642 convert=947/955 cmp=2238/2243 push=0/0 idle=1/2 print=21/384 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56782/57190 vm=52932/52971 sys=625/638 submit=625/638 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/632 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=17/321 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56785/57180 vm=52934/52973 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/656 convert=947/955 cmp=2237/2251 push=0/0 idle=0/1 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57169 vm=52934/52973 sys=625/632 submit=625/632 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/629 convert=946/955 cmp=2239/2243 push=0/0 idle=1/9 print=17/308 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3187 (us/frame) ==
+PROF n=26 win=1027 frame=39506/57168 vm=35665/52971 sys=625/644 submit=625/644 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/642 convert=947/956 cmp=2237/2250 push=0/0 idle=0/1 print=11/308 pushed=0 bytes=0 msgs=0
+== FPS 26 | emulate 34853, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=35 win=1005 frame=28709/29077 vm=24870/24944 sys=627/665 submit=627/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/661 convert=947/955 cmp=2237/2249 push=0/0 idle=0/2 print=8/308 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25499, convert+push 3186 (us/frame) ==
+PROF n=35 win=1004 frame=28704/29059 vm=24865/24945 sys=626/658 submit=626/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/655 convert=947/955 cmp=2237/2249 push=0/0 idle=0/1 print=8/312 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25491, convert+push 3186 (us/frame) ==
+PROF n=35 win=1005 frame=28708/29124 vm=24870/24980 sys=626/651 submit=626/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/648 convert=947/955 cmp=2237/2250 push=0/0 idle=0/2 print=8/309 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25497, convert+push 3186 (us/frame) ==
+PROF n=35 win=1005 frame=28709/29036 vm=24871/24948 sys=626/658 submit=626/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/655 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=8/301 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25495, convert+push 3186 (us/frame) ==
+PROF n=35 win=1005 frame=28706/29037 vm=24868/24953 sys=626/658 submit=626/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/655 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=8/302 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25494, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=35 win=1004 frame=28707/29042 vm=24869/24942 sys=626/657 submit=626/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/655 convert=947/956 cmp=2237/2249 push=0/0 idle=0/2 print=8/301 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25495, convert+push 3187 (us/frame) ==
+PROF n=35 win=1005 frame=28708/29052 vm=24869/24944 sys=626/658 submit=626/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/654 convert=947/956 cmp=2237/2250 push=0/0 idle=0/2 print=9/319 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25496, convert+push 3186 (us/frame) ==
+PROF n=35 win=1005 frame=28707/29041 vm=24868/24943 sys=626/658 submit=626/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/656 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=8/309 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 25495, convert+push 3187 (us/frame) ==
+PROF n=21 win=1047 frame=49839/56796 vm=45598/52973 sys=627/652 submit=627/650 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/637 convert=947/955 cmp=2178/2242 push=448/9414 idle=0/2 print=14/302 pushed=1 bytes=0 msgs=0
+== FPS 19 | emulate 48666, convert+push 3600 (us/frame) ==
+PROF n=18 win=1022 frame=56791/57316 vm=52934/52972 sys=629/668 submit=629/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/666 convert=946/948 cmp=2238/2249 push=0/0 idle=0/2 print=21/384 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 17 | emulate 53565, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56788/57245 vm=52938/52973 sys=628/677 submit=628/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/671 convert=947/955 cmp=2236/2250 push=0/0 idle=0/2 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56782/57263 vm=52932/53008 sys=625/646 submit=625/646 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/638 convert=948/955 cmp=2238/2250 push=0/0 idle=0/2 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53557, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57257 vm=52933/53006 sys=628/670 submit=628/670 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/665 convert=948/955 cmp=2236/2250 push=0/0 idle=0/2 print=17/319 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=57 win=1003 frame=17592/57267 vm=6352/53006 sys=932/1039 submit=932/1039 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=926/1032 convert=947/955 cmp=40/2243 push=9189/9410 idle=0/2 print=5/321 pushed=56 bytes=0 msgs=0
+== FPS 59 | emulate 6457, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=60 win=1014 frame=16893/17363 vm=5519/5595 sys=935/1008 submit=935/1008 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=927/1001 convert=947/957 cmp=1/2 push=9355/9408 idle=0/8 print=6/397 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 6456, convert+push 10414 (us/frame) ==
+PROF n=60 win=1013 frame=16891/17289 vm=5520/5586 sys=934/1015 submit=934/1015 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=927/1007 convert=947/956 cmp=1/2 push=9354/9412 idle=0/2 print=6/386 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 6456, convert+push 10413 (us/frame) ==
+PROF n=60 win=1014 frame=16894/17412 vm=5519/5596 sys=936/1027 submit=936/1027 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=929/1020 convert=947/955 cmp=1/2 push=9355/9432 idle=0/8 print=6/390 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 6455, convert+push 10414 (us/frame) ==
+PROF n=60 win=1013 frame=16890/17389 vm=5519/5596 sys=935/1006 submit=935/1006 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=928/1000 convert=947/956 cmp=1/2 push=9353/9427 idle=0/2 print=6/379 pushed=60 bytes=0 msgs=0
+== FPS 59 | emulate 6453, convert+push 10412 (us/frame) ==
+PROF n=22 win=1055 frame=47940/56760 vm=42407/52972 sys=656/981 submit=656/981 dma=0/0 upload=0/5 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=651/968 convert=948/955 cmp=1729/2243 push=2132/9436 idle=0/2 print=17/386 pushed=5 bytes=0 msgs=0
+== FPS 18 | emulate 51329, convert+push 3569 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56765/57346 vm=52939/53022 sys=597/662 submit=597/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=593/658 convert=947/955 cmp=2236/2250 push=0/0 idle=0/1 print=21/382 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53534, convert+push 3186 (us/frame) ==
+PROF n=18 win=1021 frame=56754/57226 vm=52937/52984 sys=594/616 submit=594/616 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=591/614 convert=947/955 cmp=2237/2243 push=0/0 idle=1/2 print=18/324 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53531, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56753/57230 vm=52937/53008 sys=593/624 submit=593/624 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=590/621 convert=947/955 cmp=2236/2243 push=0/0 idle=0/1 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53531, convert+push 3185 (us/frame) ==
+PROF n=18 win=1022 frame=56752/57226 vm=52934/53007 sys=594/616 submit=594/616 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=591/614 convert=947/955 cmp=2238/2242 push=0/0 idle=0/2 print=17/310 pushed=0 bytes=0 msgs=0
+== FPS 18 | emulate 49397, convert+push 3951 (us/frame) ==
+PROF n=41 win=1011 frame=24679/25178 vm=12772/12956 sys=1466/1515 submit=1466/1515 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1453/1501 convert=947/955 cmp=1/2 push=9354/9421 idle=0/1 print=7/308 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14238, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=41 win=1012 frame=24677/25207 vm=12767/12846 sys=1466/1568 submit=1466/1568 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1452/1552 convert=947/955 cmp=1/2 push=9357/9418 idle=0/2 print=9/375 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14232, convert+push 10415 (us/frame) ==
+PROF n=41 win=1012 frame=24679/25213 vm=12772/12858 sys=1467/1565 submit=1467/1565 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1454/1553 convert=946/955 cmp=1/2 push=9354/9411 idle=0/1 print=9/401 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14236, convert+push 10412 (us/frame) ==
+PROF n=41 win=1012 frame=24680/25145 vm=12772/12857 sys=1465/1553 submit=1465/1553 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1453/1541 convert=947/955 cmp=1/1 push=9355/9414 idle=0/1 print=9/386 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14240, convert+push 10414 (us/frame) ==
+PROF n=41 win=1011 frame=24672/25103 vm=12770/12854 sys=1460/1550 submit=1460/1550 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1447/1528 convert=947/955 cmp=1/8 push=9354/9425 idle=0/2 print=9/383 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14233, convert+push 10414 (us/frame) ==
+PROF n=41 win=1012 frame=24675/25226 vm=12767/12850 sys=1466/1549 submit=1466/1549 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1453/1537 convert=948/956 cmp=1/2 push=9355/9419 idle=0/2 print=9/392 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14232, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=41 win=1012 frame=24679/25262 vm=12766/12852 sys=1468/1557 submit=1468/1557 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1455/1537 convert=948/955 cmp=1/2 push=9356/9429 idle=0/2 print=9/396 pushed=41 bytes=0 msgs=0
+== FPS 40 | emulate 14231, convert+push 10415 (us/frame) ==
+PROF n=26 win=1025 frame=39407/56796 vm=31241/52973 sys=1045/1542 submit=1045/1542 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=1036/1523 convert=947/955 cmp=1033/2250 push=5041/9415 idle=0/1 print=16/419 pushed=14 bytes=0 msgs=0
+== FPS 24 | emulate 34585, convert+push 6657 (us/frame) ==
+PROF n=18 win=1022 frame=56791/57312 vm=52933/52972 sys=629/658 submit=629/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/656 convert=945/948 cmp=2238/2250 push=0/0 idle=1/9 print=22/402 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56787/57177 vm=52939/52971 sys=624/640 submit=624/640 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/636 convert=947/958 cmp=2238/2250 push=0/0 idle=1/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53563, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56780/57170 vm=52933/52977 sys=624/641 submit=624/641 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/636 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=18 win=1022 frame=56787/57195 vm=52936/52972 sys=628/673 submit=628/673 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/668 convert=948/955 cmp=2237/2250 push=0/0 idle=0/2 print=17/316 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3187 (us/frame) ==
+PROF n=21 win=1041 frame=49538/57254 vm=38386/53003 sys=2425/3046 submit=2425/3046 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2396/3010 convert=947/955 cmp=534/2250 push=7127/9420 idle=0/2 print=15/323 pushed=16 bytes=0 msgs=0
+== FPS 20 | emulate 40013, convert+push 9039 (us/frame) ==
+PROF n=22 win=1040 frame=47284/47888 vm=33838/33869 sys=2992/3054 submit=2992/3054 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2954/3018 convert=947/954 cmp=1/2 push=9355/9395 idle=0/2 print=18/400 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36833, convert+push 10415 (us/frame) ==
+PROF n=22 win=1040 frame=47284/47962 vm=33844/33905 sys=2987/3063 submit=2987/3063 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2949/3025 convert=947/955 cmp=1/2 push=9355/9411 idle=0/2 print=17/388 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36832, convert+push 10413 (us/frame) ==
+PROF n=22 win=1040 frame=47281/47959 vm=33843/33909 sys=2984/3071 submit=2984/3071 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2947/3035 convert=948/955 cmp=1/2 push=9354/9404 idle=0/2 print=17/387 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36830, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=22 win=1041 frame=47304/48012 vm=33848/33918 sys=2998/3069 submit=2998/3069 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2959/3025 convert=946/955 cmp=1/2 push=9361/9405 idle=0/2 print=17/393 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36843, convert+push 10419 (us/frame) ==
+PROF n=22 win=1040 frame=47284/47965 vm=33846/33905 sys=2985/3040 submit=2985/3040 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2948/3004 convert=947/954 cmp=1/2 push=9354/9412 idle=1/8 print=17/390 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36831, convert+push 10413 (us/frame) ==
+PROF n=22 win=1040 frame=47283/47965 vm=33845/33909 sys=2984/3058 submit=2984/3058 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2947/3022 convert=946/955 cmp=1/2 push=9356/9407 idle=0/2 print=18/397 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36831, convert+push 10414 (us/frame) ==
+PROF n=22 win=1041 frame=47293/48003 vm=33849/33919 sys=2990/3050 submit=2990/3050 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2953/3014 convert=947/955 cmp=1/1 push=9356/9411 idle=0/2 print=18/398 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36838, convert+push 10414 (us/frame) ==
+PROF n=22 win=1040 frame=47280/47964 vm=33844/33905 sys=2983/3039 submit=2983/3039 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2946/3002 convert=947/955 cmp=1/2 push=9354/9406 idle=0/1 print=17/393 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36829, convert+push 10414 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=22 win=1041 frame=47297/48021 vm=33850/33939 sys=2988/3052 submit=2988/3052 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2951/3009 convert=948/956 cmp=1/2 push=9358/9415 idle=0/2 print=17/391 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36837, convert+push 10418 (us/frame) ==
+PROF n=22 win=1040 frame=47290/47968 vm=33840/33904 sys=2995/3059 submit=2995/3059 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2957/3023 convert=947/955 cmp=1/1 push=9356/9399 idle=0/2 print=18/401 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36835, convert+push 10416 (us/frame) ==
+PROF n=22 win=1040 frame=47279/47958 vm=33844/33895 sys=2979/3035 submit=2979/3035 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2942/2999 convert=947/954 cmp=1/1 push=9357/9407 idle=0/2 print=17/394 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36823, convert+push 10417 (us/frame) ==
+PROF n=22 win=1041 frame=47293/47972 vm=33842/33891 sys=2996/3049 submit=2996/3049 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2958/3013 convert=947/955 cmp=1/2 push=9355/9416 idle=1/8 print=18/399 pushed=22 bytes=0 msgs=0
+== FPS 21 | emulate 36839, convert+push 10414 (us/frame) ==
+PROF n=22 win=1024 frame=46578/56790 vm=33677/52971 sys=2775/3074 submit=2775/3074 dma=0/0 upload=0/1 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=2739/3038 convert=946/955 cmp=102/2235 push=8930/9397 idle=0/1 print=17/395 pushed=21 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 21 | emulate 37217, convert+push 9755 (us/frame) ==
+PROF n=18 win=1023 frame=56797/57462 vm=52938/53090 sys=627/656 submit=627/656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/644 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=22/413 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56787/57256 vm=52931/53005 sys=632/667 submit=632/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/663 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56787/57259 vm=52934/53007 sys=631/651 submit=631/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/648 convert=947/956 cmp=2237/2249 push=0/0 idle=1/2 print=17/306 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56784/57258 vm=52933/53006 sys=628/645 submit=628/645 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/640 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=16/305 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=19 win=1014 frame=53377/57256 vm=44608/53007 sys=5537/31753 submit=640/680 dma=0/0 upload=0/0 load=4897/31073 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/658 convert=948/955 cmp=2238/2246 push=0/0 idle=0/2 print=16/305 pushed=0 bytes=0 msgs=0
+== FPS 19 | emulate 48135, convert+push 3190 (us/frame) ==
+PROF n=29 win=1015 frame=34973/35754 vm=178/218 sys=31501/31729 submit=675/707 dma=0/0 upload=0/0 load=30826/31047 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=655/684 convert=952/960 cmp=2238/2245 push=0/0 idle=1/2 print=18/546 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31681, convert+push 3196 (us/frame) ==
+PROF n=29 win=1013 frame=34962/35700 vm=173/198 sys=31494/31702 submit=665/687 dma=0/0 upload=0/0 load=30829/31031 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/656 convert=951/953 cmp=2240/2245 push=0/0 idle=1/2 print=18/544 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31667, convert+push 3196 (us/frame) ==
+PROF n=29 win=1014 frame=34959/35735 vm=176/204 sys=31483/31726 submit=665/680 dma=0/0 upload=0/0 load=30818/31046 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/656 convert=951/953 cmp=2246/2253 push=0/0 idle=1/9 print=18/537 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31658, convert+push 3203 (us/frame) ==
+PROF n=29 win=1015 frame=34974/35681 vm=180/224 sys=31502/31666 submit=670/716 dma=0/0 upload=0/0 load=30832/30986 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=651/694 convert=952/960 cmp=2239/2245 push=0/0 idle=1/2 print=18/538 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31683, convert+push 3196 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1014 frame=34979/35652 vm=174/207 sys=31511/31831 submit=667/681 dma=0/0 upload=0/0 load=30844/31156 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/655 convert=952/953 cmp=2239/2245 push=0/0 idle=1/2 print=18/541 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31686, convert+push 3197 (us/frame) ==
+PROF n=29 win=1014 frame=34968/35725 vm=173/206 sys=31495/31707 submit=666/678 dma=0/0 upload=0/0 load=30828/31037 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/655 convert=955/960 cmp=2244/2253 push=0/0 idle=1/2 print=18/524 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31669, convert+push 3203 (us/frame) ==
+PROF n=29 win=1014 frame=34958/35718 vm=176/251 sys=31489/31673 submit=667/689 dma=0/0 upload=0/0 load=30822/30993 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/662 convert=952/953 cmp=2239/2246 push=0/0 idle=1/2 print=18/537 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31668, convert+push 3196 (us/frame) ==
+PROF n=29 win=1013 frame=34945/35682 vm=172/203 sys=31480/31730 submit=666/677 dma=0/0 upload=0/0 load=30814/31053 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/655 convert=952/953 cmp=2239/2246 push=0/0 idle=1/9 print=18/527 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31651, convert+push 3196 (us/frame) ==
+PROF n=29 win=1014 frame=34967/35684 vm=172/206 sys=31497/31682 submit=668/681 dma=0/0 upload=0/0 load=30828/31001 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=649/658 convert=954/961 cmp=2244/2253 push=0/0 idle=1/2 print=18/539 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31670, convert+push 3203 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1015 frame=34988/35702 vm=174/206 sys=31523/31875 submit=670/712 dma=0/0 upload=0/0 load=30852/31199 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=652/690 convert=952/953 cmp=2238/2245 push=0/0 idle=1/2 print=18/532 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31702, convert+push 3195 (us/frame) ==
+PROF n=21 win=1007 frame=47952/56800 vm=33356/52976 sys=10936/31777 submit=640/677 dma=0/0 upload=0/9 load=10295/31100 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/655 convert=948/955 cmp=2177/2250 push=450/9467 idle=1/2 print=25/534 pushed=1 bytes=0 msgs=0
+== FPS 20 | emulate 46362, convert+push 3584 (us/frame) ==
+PROF n=18 win=1022 frame=56801/57404 vm=52935/52972 sys=628/687 submit=628/687 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/669 convert=948/955 cmp=2236/2242 push=0/0 idle=0/1 print=30/554 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53563, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56781/57164 vm=52932/53007 sys=624/636 submit=624/636 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/632 convert=947/955 cmp=2238/2249 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56784/57166 vm=52932/53009 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/655 convert=947/948 cmp=2238/2242 push=0/0 idle=0/1 print=16/301 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56788/57160 vm=52936/53010 sys=627/651 submit=627/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=624/648 convert=947/955 cmp=2238/2267 push=0/0 idle=0/1 print=16/301 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53567, convert+push 3187 (us/frame) ==
+PROF n=27 win=1031 frame=38173/57179 vm=7991/53006 sys=26910/31679 submit=669/700 dma=0/0 upload=0/0 load=26241/31017 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=652/682 convert=955/961 cmp=2239/2246 push=0/0 idle=1/2 print=11/318 pushed=0 bytes=0 msgs=0
+== FPS 27 | emulate 33230, convert+push 3199 (us/frame) ==
+PROF n=29 win=1014 frame=34979/35719 vm=172/211 sys=31513/31687 submit=663/678 dma=0/0 upload=0/0 load=30849/31009 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/654 convert=952/956 cmp=2239/2245 push=0/0 idle=1/2 print=18/546 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31680, convert+push 3197 (us/frame) ==
+PROF n=29 win=1014 frame=34954/35722 vm=172/206 sys=31485/31709 submit=662/676 dma=0/0 upload=0/0 load=30822/31041 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/655 convert=952/957 cmp=2242/2253 push=0/0 idle=1/2 print=18/533 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31661, convert+push 3199 (us/frame) ==
+PROF n=29 win=1013 frame=34956/35720 vm=174/220 sys=31485/31715 submit=675/704 dma=0/0 upload=0/0 load=30810/31030 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=656/686 convert=955/961 cmp=2240/2252 push=0/0 idle=1/2 print=18/534 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31663, convert+push 3200 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=29 win=1015 frame=34997/35740 vm=173/208 sys=31530/31884 submit=662/675 dma=0/0 upload=0/0 load=30867/31213 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/652 convert=952/953 cmp=2240/2246 push=0/0 idle=1/2 print=18/537 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31694, convert+push 3198 (us/frame) ==
+PROF n=29 win=1014 frame=34946/35651 vm=171/202 sys=31478/31639 submit=663/679 dma=0/0 upload=0/0 load=30815/30963 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/652 convert=952/953 cmp=2242/2253 push=0/0 idle=1/2 print=18/542 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31659, convert+push 3200 (us/frame) ==
+PROF n=29 win=1014 frame=34962/35764 vm=177/212 sys=31490/31757 submit=672/704 dma=0/0 upload=0/0 load=30817/31092 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=653/685 convert=953/960 cmp=2240/2246 push=0/0 idle=1/2 print=18/528 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31667, convert+push 3198 (us/frame) ==
+PROF n=29 win=1014 frame=34975/35779 vm=171/198 sys=31511/31776 submit=663/673 dma=0/0 upload=0/0 load=30848/31103 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/649 convert=952/953 cmp=2239/2246 push=0/0 idle=1/2 print=18/537 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31675, convert+push 3196 (us/frame) ==
+PROF n=29 win=1013 frame=34942/35658 vm=173/208 sys=31473/31647 submit=662/677 dma=0/0 upload=0/0 load=30811/30982 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/652 convert=952/953 cmp=2242/2254 push=0/0 idle=1/2 print=18/526 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31652, convert+push 3200 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1015 frame=34982/35662 vm=178/229 sys=31508/31812 submit=668/700 dma=0/0 upload=0/0 load=30840/31112 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=649/678 convert=954/960 cmp=2240/2246 push=0/0 idle=1/2 print=18/536 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31684, convert+push 3199 (us/frame) ==
+PROF n=25 win=1037 frame=41488/56805 vm=17489/52975 sys=20390/31657 submit=651/675 dma=0/0 upload=0/8 load=19739/30982 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/649 convert=950/955 cmp=2188/2250 push=377/9448 idle=1/2 print=21/534 pushed=1 bytes=0 msgs=0
+== FPS 22 | emulate 39961, convert+push 3538 (us/frame) ==
+PROF n=18 win=1022 frame=56803/57462 vm=52935/53038 sys=628/651 submit=628/651 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/648 convert=947/948 cmp=2237/2243 push=0/0 idle=0/1 print=30/554 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56788/57162 vm=52939/53006 sys=625/636 submit=625/636 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/633 convert=947/954 cmp=2238/2243 push=0/0 idle=0/1 print=17/310 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56781/57153 vm=52933/53004 sys=625/642 submit=625/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/638 convert=946/956 cmp=2239/2243 push=0/0 idle=0/1 print=16/303 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56788/57156 vm=52936/53008 sys=629/658 submit=629/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/656 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=16/303 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53565, convert+push 3186 (us/frame) ==
+PROF n=23 win=1006 frame=43738/57172 vm=20824/52993 sys=19657/32024 submit=652/696 dma=0/0 upload=0/0 load=19005/31349 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/677 convert=950/960 cmp=2240/2253 push=0/0 idle=1/2 print=14/326 pushed=0 bytes=0 msgs=0
+== FPS 24 | emulate 38094, convert+push 3195 (us/frame) ==
+PROF n=29 win=1025 frame=35365/36202 vm=175/200 sys=31895/32179 submit=665/697 dma=0/0 upload=0/0 load=31230/31502 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/679 convert=953/961 cmp=2240/2255 push=0/0 idle=1/2 print=19/556 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32072, convert+push 3200 (us/frame) ==
+PROF n=29 win=1026 frame=35364/36097 vm=176/219 sys=31893/32052 submit=666/711 dma=0/0 upload=0/0 load=31227/31366 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/684 convert=953/960 cmp=2241/2253 push=0/0 idle=1/2 print=19/559 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32069, convert+push 3197 (us/frame) ==
+PROF n=29 win=1026 frame=35364/36083 vm=173/200 sys=31896/32080 submit=664/698 dma=0/0 upload=0/0 load=31232/31403 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/680 convert=952/960 cmp=2241/2253 push=0/0 idle=1/2 print=18/539 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32068, convert+push 3198 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1026 frame=35376/36097 vm=175/202 sys=31906/32198 submit=665/713 dma=0/0 upload=0/0 load=31241/31525 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/687 convert=952/960 cmp=2241/2246 push=0/0 idle=1/2 print=18/540 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32081, convert+push 3199 (us/frame) ==
+PROF n=29 win=1025 frame=35354/36072 vm=174/206 sys=31885/32063 submit=666/714 dma=0/0 upload=0/0 load=31218/31357 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/681 convert=953/961 cmp=2241/2253 push=0/0 idle=1/2 print=18/548 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32063, convert+push 3198 (us/frame) ==
+PROF n=29 win=1025 frame=35358/36078 vm=174/200 sys=31890/32083 submit=664/698 dma=0/0 upload=0/0 load=31226/31404 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/680 convert=952/961 cmp=2240/2253 push=0/0 idle=1/2 print=18/530 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32061, convert+push 3198 (us/frame) ==
+PROF n=29 win=1026 frame=35365/36134 vm=175/200 sys=31895/32129 submit=664/689 dma=0/0 upload=0/0 load=31231/31451 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/671 convert=952/961 cmp=2240/2253 push=0/0 idle=1/2 print=18/538 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32069, convert+push 3198 (us/frame) ==
+PROF n=29 win=1025 frame=35355/36077 vm=175/210 sys=31883/32042 submit=665/704 dma=0/0 upload=0/0 load=31218/31338 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/683 convert=952/960 cmp=2241/2254 push=0/0 idle=1/2 print=20/596 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32062, convert+push 3197 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=29 win=1026 frame=35371/36079 vm=173/198 sys=31903/32255 submit=665/697 dma=0/0 upload=0/0 load=31237/31581 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/679 convert=953/960 cmp=2239/2246 push=0/0 idle=1/2 print=18/540 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32076, convert+push 3198 (us/frame) ==
+PROF n=28 win=1021 frame=36466/56801 vm=4333/52974 sys=28546/32078 submit=661/698 dma=0/0 upload=0/9 load=27884/31401 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/679 convert=952/960 cmp=2195/2253 push=337/9463 idle=1/2 print=19/546 pushed=1 bytes=0 msgs=0
+== FPS 25 | emulate 35297, convert+push 3503 (us/frame) ==
+PROF n=18 win=1022 frame=56808/57479 vm=52938/53057 sys=630/658 submit=630/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/647 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=30/553 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53566, convert+push 3188 (us/frame) ==
+PROF n=18 win=1023 frame=56788/57169 vm=52932/53007 sys=631/668 submit=631/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/664 convert=947/948 cmp=2238/2249 push=0/0 idle=0/2 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56788/57159 vm=52933/53004 sys=631/668 submit=631/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/663 convert=947/955 cmp=2237/2250 push=0/0 idle=1/2 print=16/305 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 17 | emulate 53569, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56787/57158 vm=52935/53033 sys=628/645 submit=628/645 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/640 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=16/305 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=20 win=1027 frame=51337/57176 vm=39748/53007 sys=8353/31688 submit=641/668 dma=7712/31021 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/659 convert=950/958 cmp=2237/2243 push=0/0 idle=0/2 print=15/315 pushed=0 bytes=0 msgs=0
+== FPS 21 | emulate 43625, convert+push 3191 (us/frame) ==
+PROF n=29 win=1014 frame=34971/35705 vm=173/225 sys=31505/31747 submit=664/712 dma=30841/31069 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/685 convert=949/951 cmp=2239/2246 push=0/0 idle=1/2 print=19/552 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31682, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34961/35744 vm=169/195 sys=31499/31727 submit=662/679 dma=30836/31054 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/655 convert=950/951 cmp=2239/2246 push=0/0 idle=1/2 print=18/546 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31661, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34969/35668 vm=171/201 sys=31500/31654 submit=665/706 dma=30835/30981 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=650/692 convert=953/958 cmp=2242/2253 push=0/0 idle=1/2 print=18/542 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 28 | emulate 31694, convert+push 3199 (us/frame) ==
+PROF n=29 win=1014 frame=34974/35664 vm=171/216 sys=31511/31863 submit=664/680 dma=30847/31184 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=649/656 convert=949/951 cmp=2239/2246 push=0/0 idle=1/2 print=18/549 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31667, convert+push 3194 (us/frame) ==
+PROF n=29 win=1014 frame=34954/35719 vm=169/195 sys=31493/31710 submit=663/682 dma=30829/31028 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/656 convert=950/951 cmp=2239/2246 push=0/0 idle=1/2 print=18/549 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31653, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34963/35685 vm=170/207 sys=31496/31667 submit=667/705 dma=30828/30995 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=652/691 convert=953/959 cmp=2242/2253 push=0/0 idle=1/2 print=19/564 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31675, convert+push 3199 (us/frame) ==
+PROF n=29 win=1014 frame=34968/35697 vm=171/206 sys=31506/31716 submit=663/681 dma=30843/31035 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/656 convert=949/951 cmp=2239/2245 push=0/0 idle=1/2 print=18/541 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31680, convert+push 3194 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1014 frame=34974/35735 vm=170/194 sys=31511/31828 submit=663/685 dma=30847/31149 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=648/661 convert=949/951 cmp=2239/2246 push=0/0 idle=1/2 print=19/551 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31677, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34965/35667 vm=172/212 sys=31500/31710 submit=673/706 dma=30826/31031 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=658/692 convert=952/958 cmp=2241/2253 push=0/0 idle=1/2 print=17/521 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31683, convert+push 3197 (us/frame) ==
+PROF n=29 win=1015 frame=34992/35763 vm=170/196 sys=31531/31749 submit=665/688 dma=30866/31068 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=650/664 convert=950/952 cmp=2238/2245 push=0/0 idle=1/2 print=18/549 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31687, convert+push 3193 (us/frame) ==
+PROF n=21 win=1050 frame=50019/56827 vm=38382/52988 sys=7980/31616 submit=635/675 dma=7344/30941 upload=0/13 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=627/655 convert=948/955 cmp=2178/2245 push=450/9461 idle=1/2 print=26/547 pushed=1 bytes=0 msgs=0
+== FPS 18 | emulate 51357, convert+push 3625 (us/frame) ==
+PROF n=18 win=1023 frame=56794/57224 vm=52933/52982 sys=629/657 submit=629/657 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/655 convert=947/948 cmp=2237/2243 push=0/0 idle=0/2 print=23/417 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=18 win=1022 frame=56793/57075 vm=52943/53039 sys=626/642 submit=626/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/639 convert=948/955 cmp=2237/2243 push=0/0 idle=0/2 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53570, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57100 vm=52932/52973 sys=625/644 submit=625/644 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/637 convert=947/954 cmp=2238/2250 push=0/0 idle=0/1 print=18/327 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57099 vm=52933/52972 sys=629/674 submit=629/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/669 convert=946/948 cmp=2237/2243 push=0/0 idle=0/1 print=16/302 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 52366, convert+push 3186 (us/frame) ==
+PROF n=28 win=1023 frame=36533/57153 vm=3946/53008 sys=29309/31664 submit=660/704 dma=28648/30998 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/680 convert=950/958 cmp=2239/2245 push=0/0 idle=1/2 print=10/301 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31689, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34968/35726 vm=169/196 sys=31506/31734 submit=659/678 dma=30847/31058 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/652 convert=949/951 cmp=2240/2245 push=0/0 idle=1/2 print=19/560 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31677, convert+push 3194 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1015 frame=34994/35769 vm=172/199 sys=31525/31843 submit=665/698 dma=30860/31179 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=649/684 convert=951/959 cmp=2243/2253 push=0/0 idle=1/2 print=19/556 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31699, convert+push 3199 (us/frame) ==
+PROF n=29 win=1014 frame=34983/35702 vm=168/201 sys=31522/31720 submit=658/675 dma=30863/31045 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/652 convert=950/951 cmp=2240/2246 push=0/0 idle=1/2 print=18/542 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31688, convert+push 3194 (us/frame) ==
+PROF n=29 win=1014 frame=34960/35731 vm=169/201 sys=31498/31719 submit=660/676 dma=30838/31043 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/651 convert=949/951 cmp=2240/2254 push=0/0 idle=1/4 print=19/553 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31669, convert+push 3195 (us/frame) ==
+PROF n=29 win=1014 frame=34971/35707 vm=172/201 sys=31506/31686 submit=669/695 dma=30836/31010 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=654/681 convert=953/959 cmp=2240/2246 push=0/0 idle=1/4 print=18/550 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31685, convert+push 3197 (us/frame) ==
+PROF n=29 win=1015 frame=34996/35814 vm=167/193 sys=31537/31802 submit=659/683 dma=30877/31119 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/658 convert=949/951 cmp=2240/2246 push=0/0 idle=1/2 print=19/553 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31693, convert+push 3195 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1015 frame=34989/35688 vm=169/199 sys=31525/31760 submit=662/684 dma=30862/31090 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/660 convert=950/951 cmp=2243/2254 push=0/0 idle=1/3 print=18/547 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31697, convert+push 3199 (us/frame) ==
+PROF n=29 win=1015 frame=34988/35723 vm=172/244 sys=31524/31699 submit=664/697 dma=30860/31023 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=649/682 convert=950/958 cmp=2239/2246 push=0/0 idle=1/2 print=19/554 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31706, convert+push 3194 (us/frame) ==
+PROF n=29 win=1014 frame=34985/35752 vm=171/204 sys=31523/31741 submit=658/676 dma=30864/31072 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/651 convert=949/951 cmp=2239/2245 push=0/0 idle=1/2 print=18/540 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 31684, convert+push 3195 (us/frame) ==
+PROF n=24 win=1047 frame=43604/56793 vm=22606/52970 sys=17375/31695 submit=647/679 dma=16727/31017 upload=0/4 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/654 convert=950/959 cmp=2188/2249 push=393/9454 idle=1/2 print=25/614 pushed=1 bytes=0 msgs=0
+== FPS 21 | emulate 42717, convert+push 3570 (us/frame) ==
+PROF n=18 win=1022 frame=56803/57389 vm=52935/52983 sys=629/658 submit=629/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/655 convert=947/948 cmp=2237/2243 push=0/0 idle=0/1 print=31/558 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1023 frame=56791/57082 vm=52941/52973 sys=625/635 submit=625/635 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/630 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53566, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57094 vm=52932/52971 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/656 convert=947/948 cmp=2238/2249 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56785/57084 vm=52933/52972 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/655 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3187 (us/frame) ==
+PROF n=25 win=1035 frame=41398/57080 vm=14944/52971 sys=23193/32208 submit=651/686 dma=22541/31536 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/672 convert=949/958 cmp=2241/2252 push=0/0 idle=1/2 print=12/309 pushed=0 bytes=0 msgs=0
+== FPS 25 | emulate 36270, convert+push 3194 (us/frame) ==
+PROF n=29 win=1027 frame=35436/36219 vm=169/201 sys=31973/32197 submit=660/693 dma=31312/31519 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/679 convert=950/959 cmp=2241/2254 push=0/0 idle=1/2 print=19/559 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32142, convert+push 3197 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=29 win=1029 frame=35452/36234 vm=171/198 sys=31986/32289 submit=662/709 dma=31323/31628 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/685 convert=950/959 cmp=2241/2253 push=0/0 idle=1/2 print=20/598 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32158, convert+push 3196 (us/frame) ==
+PROF n=29 win=1027 frame=35426/36172 vm=169/206 sys=31963/32152 submit=660/693 dma=31303/31480 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/679 convert=950/958 cmp=2241/2252 push=0/0 idle=1/2 print=19/552 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32134, convert+push 3197 (us/frame) ==
+PROF n=29 win=1028 frame=35436/36220 vm=169/209 sys=31973/32200 submit=661/685 dma=31312/31524 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/671 convert=951/958 cmp=2241/2253 push=0/0 idle=1/2 print=18/546 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32144, convert+push 3196 (us/frame) ==
+PROF n=29 win=1027 frame=35430/36256 vm=170/204 sys=31966/32233 submit=661/694 dma=31305/31554 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/680 convert=950/958 cmp=2240/2253 push=0/0 idle=1/2 print=19/560 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32133, convert+push 3196 (us/frame) ==
+PROF n=29 win=1028 frame=35430/36211 vm=169/203 sys=31967/32192 submit=660/686 dma=31307/31515 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/672 convert=950/961 cmp=2240/2253 push=0/0 idle=1/2 print=19/551 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32140, convert+push 3196 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=29 win=1027 frame=35445/36243 vm=172/209 sys=31981/32302 submit=661/695 dma=31320/31635 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=645/681 convert=949/958 cmp=2240/2253 push=0/0 idle=1/2 print=19/557 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32150, convert+push 3195 (us/frame) ==
+PROF n=29 win=1028 frame=35428/36255 vm=169/200 sys=31966/32216 submit=662/688 dma=31304/31544 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/674 convert=950/958 cmp=2240/2253 push=0/0 idle=1/3 print=18/548 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32134, convert+push 3195 (us/frame) ==
+PROF n=29 win=1027 frame=35421/36177 vm=171/213 sys=31958/32146 submit=661/694 dma=31296/31471 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/680 convert=950/958 cmp=2241/2253 push=0/0 idle=1/2 print=19/553 pushed=0 bytes=0 msgs=0
+== FPS 28 | emulate 32131, convert+push 3197 (us/frame) ==
+PROF n=27 win=1052 frame=38945/56792 vm=10341/52972 sys=25014/32176 submit=653/695 dma=24359/31495 upload=0/5 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/681 convert=949/958 cmp=2193/2250 push=350/9454 idle=1/2 print=20/547 pushed=1 bytes=0 msgs=0
+== FPS 24 | emulate 36462, convert+push 3525 (us/frame) ==
+PROF n=18 win=1022 frame=56800/57575 vm=52934/53034 sys=627/663 submit=627/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=623/647 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=31/564 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53559, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56784/57251 vm=52936/53007 sys=625/654 submit=625/654 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/650 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56778/57252 vm=52932/53004 sys=622/646 submit=622/646 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=619/637 convert=948/955 cmp=2237/2251 push=0/0 idle=0/2 print=17/311 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53554, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56781/57249 vm=52933/53006 sys=625/650 submit=625/650 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=622/647 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/316 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53558, convert+push 3186 (us/frame) ==
+PROF n=32 win=1002 frame=31289/57248 vm=22530/53007 sys=619/647 submit=619/647 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=617/645 convert=947/955 cmp=2240/2250 push=0/0 idle=4924/7936 print=10/322 pushed=0 bytes=0 msgs=0
+== FPS 34 | emulate 20192, convert+push 3190 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=4276/4333 sys=618/650 submit=618/650 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=616/646 convert=947/955 cmp=2243/2250 push=0/0 idle=7894/7936 print=5/322 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4895, convert+push 3192 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1008 frame=16000/16000 vm=4279/4338 sys=617/655 submit=617/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=615/653 convert=948/978 cmp=2243/2250 push=0/0 idle=7891/7936 print=4/307 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4897, convert+push 3193 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4278/4342 sys=617/647 submit=617/647 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=615/645 convert=947/955 cmp=2243/2251 push=0/0 idle=7908/8498 print=4/314 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4896, convert+push 3192 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16002 vm=4279/4340 sys=617/652 submit=617/652 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=614/650 convert=947/955 cmp=2243/2250 push=0/0 idle=7892/7936 print=4/306 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4895, convert+push 3192 (us/frame) ==
+PROF n=39 win=1039 frame=26640/56804 vm=16930/52973 sys=625/678 submit=625/678 dma=0/0 upload=0/4 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/674 convert=947/954 cmp=2209/2249 push=241/9422 idle=5659/7936 print=7/306 pushed=1 bytes=0 msgs=0
+== FPS 34 | emulate 19965, convert+push 3420 (us/frame) ==
+PROF n=18 win=1022 frame=56805/57436 vm=52939/53032 sys=634/671 submit=634/671 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/653 convert=948/955 cmp=2238/2242 push=0/0 idle=0/2 print=22/410 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 17 | emulate 53569, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56795/57224 vm=52936/52982 sys=636/666 submit=636/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/664 convert=946/948 cmp=2238/2249 push=0/0 idle=0/1 print=17/313 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53570, convert+push 3186 (us/frame) ==
+PROF n=18 win=1023 frame=56792/57194 vm=52935/52973 sys=632/648 submit=632/648 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/639 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/314 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56792/57175 vm=52932/52972 sys=636/669 submit=636/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/667 convert=946/948 cmp=2237/2250 push=0/0 idle=0/2 print=17/311 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53569, convert+push 3186 (us/frame) ==
+PROF n=43 win=1009 frame=23457/57190 vm=13510/52971 sys=637/676 submit=637/676 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/674 convert=947/955 cmp=2236/2243 push=0/0 idle=6102/7375 print=7/313 pushed=0 bytes=0 msgs=0
+== FPS 45 | emulate 12625, convert+push 3185 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=59 win=1003 frame=17000/17003 vm=5841/5911 sys=637/677 submit=637/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/675 convert=947/955 cmp=2236/2243 push=0/0 idle=7316/7378 print=5/318 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 6479, convert+push 3186 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=5840/5907 sys=636/677 submit=636/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/669 convert=947/955 cmp=2236/2243 push=0/0 idle=7301/7375 print=5/322 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 6476, convert+push 3185 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=5841/5898 sys=636/665 submit=636/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/663 convert=947/955 cmp=2236/2246 push=0/0 idle=7300/7375 print=5/312 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 6478, convert+push 3185 (us/frame) ==
+PROF n=59 win=1003 frame=17000/17001 vm=5840/5910 sys=636/666 submit=636/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/663 convert=947/955 cmp=2236/2243 push=0/0 idle=7317/7375 print=5/312 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 6477, convert+push 3185 (us/frame) ==
+PROF n=38 win=1009 frame=26561/56805 vm=17137/52971 sys=638/670 submit=638/670 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/666 convert=947/955 cmp=2203/2243 push=248/9427 idle=5358/7375 print=8/312 pushed=1 bytes=0 msgs=0
+== FPS 34 | emulate 20091, convert+push 3422 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56804/57388 vm=52934/53026 sys=637/688 submit=637/688 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/669 convert=947/955 cmp=2238/2249 push=0/0 idle=0/2 print=22/405 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53572, convert+push 3188 (us/frame) ==
+PROF n=18 win=1023 frame=56795/57287 vm=52932/53008 sys=638/668 submit=638/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/665 convert=946/955 cmp=2238/2250 push=0/0 idle=1/2 print=18/325 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53571, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56792/57262 vm=52933/53005 sys=635/652 submit=635/652 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/647 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56794/57261 vm=52933/53005 sys=638/668 submit=638/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/666 convert=946/955 cmp=2237/2243 push=0/0 idle=1/2 print=17/308 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53571, convert+push 3186 (us/frame) ==
+PROF n=43 win=1015 frame=23588/57259 vm=13272/53003 sys=632/661 submit=632/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/658 convert=948/956 cmp=2242/2251 push=0/0 idle=6470/7994 print=7/315 pushed=0 bytes=0 msgs=0
+== FPS 45 | emulate 12252, convert+push 3192 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1008 frame=15999/16003 vm=4205/4261 sys=631/669 submit=631/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/666 convert=948/956 cmp=2243/2251 push=0/0 idle=7952/7994 print=4/313 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4837, convert+push 3193 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=4204/4263 sys=632/662 submit=632/662 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=629/659 convert=948/955 cmp=2243/2251 push=0/0 idle=7951/7994 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4836, convert+push 3193 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=4206/4261 sys=631/666 submit=631/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/663 convert=948/956 cmp=2243/2251 push=0/0 idle=7950/7994 print=4/307 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4836, convert+push 3193 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16000 vm=4204/4263 sys=631/661 submit=631/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/658 convert=948/956 cmp=2243/2251 push=0/0 idle=7952/7994 print=4/307 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4835, convert+push 3193 (us/frame) ==
+PROF n=28 win=1026 frame=36651/56811 vm=28824/52974 sys=637/669 submit=636/667 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/654 convert=947/956 cmp=2196/2250 push=336/9417 idle=3678/7994 print=10/307 pushed=1 bytes=0 msgs=0
+== FPS 24 | emulate 34371, convert+push 3520 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56810/57432 vm=52935/53030 sys=643/677 submit=643/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/662 convert=949/980 cmp=2237/2243 push=0/0 idle=0/2 print=22/406 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53575, convert+push 3189 (us/frame) ==
+PROF n=18 win=1023 frame=56801/57285 vm=52933/53005 sys=643/684 submit=643/684 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/681 convert=947/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/321 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53577, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56795/57260 vm=52933/53001 sys=638/652 submit=638/652 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/649 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53572, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56797/57260 vm=52932/53001 sys=643/673 submit=643/673 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/669 convert=946/955 cmp=2238/2249 push=0/0 idle=0/2 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53574, convert+push 3186 (us/frame) ==
+PROF n=55 win=1003 frame=18219/57263 vm=6971/52988 sys=637/673 submit=637/673 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/670 convert=945/955 cmp=2243/2251 push=0/0 idle=7400/7883 print=5/324 pushed=0 bytes=0 msgs=0
+== FPS 57 | emulate 6632, convert+push 3190 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1008 frame=16000/16001 vm=4314/4413 sys=638/667 submit=638/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/665 convert=945/956 cmp=2243/2251 push=0/0 idle=7837/7883 print=4/312 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4953, convert+push 3190 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16007 vm=4312/4369 sys=638/675 submit=638/675 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/672 convert=945/955 cmp=2243/2251 push=0/0 idle=7839/7882 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4952, convert+push 3190 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4314/4371 sys=637/665 submit=637/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/662 convert=945/956 cmp=2243/2251 push=0/0 idle=7855/8472 print=4/306 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 4951, convert+push 3190 (us/frame) ==
+PROF n=61 win=1025 frame=16809/56744 vm=5229/52889 sys=638/676 submit=638/674 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/666 convert=945/955 cmp=2223/2251 push=154/9419 idle=7596/8472 print=5/306 pushed=1 bytes=0 msgs=0
+== FPS 56 | emulate 6753, convert+push 3333 (us/frame) ==
+PROF n=18 win=1023 frame=56818/57359 vm=52940/52973 sys=647/685 submit=647/685 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/667 convert=948/955 cmp=2237/2243 push=0/0 idle=0/2 print=22/404 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53585, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56810/57199 vm=52938/52972 sys=649/678 submit=649/678 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/676 convert=946/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/311 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53587, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56806/57212 vm=52933/52972 sys=649/677 submit=649/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/673 convert=946/955 cmp=2238/2243 push=0/0 idle=1/2 print=17/323 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53584, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56802/57219 vm=52932/52972 sys=647/687 submit=647/687 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/683 convert=946/948 cmp=2238/2243 push=0/0 idle=1/2 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53582, convert+push 3187 (us/frame) ==
+PROF n=22 win=1010 frame=45878/57272 vm=39562/53005 sys=649/684 submit=649/684 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/681 convert=948/955 cmp=2236/2249 push=0/0 idle=2449/9280 print=13/307 pushed=0 bytes=0 msgs=0
+== FPS 24 | emulate 33971, convert+push 3187 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=3905/3966 sys=650/688 submit=650/688 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/686 convert=948/970 cmp=2236/2250 push=0/0 idle=9222/9280 print=5/313 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 4554, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=59 win=1002 frame=16983/17004 vm=3909/4018 sys=648/679 submit=648/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/677 convert=948/970 cmp=2236/2243 push=0/0 idle=9220/9280 print=5/306 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 4558, convert+push 3186 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17000 vm=3906/3973 sys=649/680 submit=649/680 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/678 convert=948/970 cmp=2236/2243 push=0/0 idle=9222/9280 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 4556, convert+push 3185 (us/frame) ==
+PROF n=59 win=1002 frame=16983/17001 vm=3906/3968 sys=649/679 submit=649/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/677 convert=947/955 cmp=2236/2250 push=0/0 idle=9221/9280 print=5/307 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 4557, convert+push 3185 (us/frame) ==
+PROF n=59 win=1008 frame=17096/23666 vm=4037/11525 sys=649/679 submit=649/679 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/677 convert=948/970 cmp=2214/2243 push=159/9416 idle=9064/9280 print=5/307 pushed=1 bytes=0 msgs=0
+== FPS 55 | emulate 5570, convert+push 3333 (us/frame) ==
+PROF n=18 win=1023 frame=56815/57449 vm=52936/53037 sys=648/673 submit=648/673 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/669 convert=947/955 cmp=2237/2250 push=0/0 idle=1/2 print=22/409 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53582, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56810/57283 vm=52938/53029 sys=647/663 submit=647/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/659 convert=948/955 cmp=2238/2243 push=0/0 idle=1/2 print=17/314 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53585, convert+push 3188 (us/frame) ==
+PROF n=18 win=1023 frame=56808/57300 vm=52933/53007 sys=649/680 submit=649/680 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/677 convert=948/956 cmp=2237/2250 push=0/0 idle=0/2 print=18/327 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56806/57276 vm=52933/53005 sys=650/675 submit=650/675 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/672 convert=946/948 cmp=2238/2243 push=0/0 idle=0/2 print=17/312 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3186 (us/frame) ==
+PROF n=20 win=1014 frame=50700/57286 vm=45652/53008 sys=645/656 submit=645/656 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/651 convert=947/955 cmp=2238/2249 push=0/0 idle=1180/8041 print=15/310 pushed=0 bytes=0 msgs=0
+== FPS 22 | emulate 38796, convert+push 3188 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4363/4438 sys=645/679 submit=645/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/677 convert=947/954 cmp=2240/2250 push=0/0 idle=7798/8488 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 5010, convert+push 3189 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=4364/4424 sys=646/688 submit=646/688 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/686 convert=947/954 cmp=2240/2276 push=0/0 idle=7796/8495 print=4/308 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 5010, convert+push 3189 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4362/4419 sys=646/689 submit=646/689 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/687 convert=947/954 cmp=2240/2250 push=0/0 idle=7799/8481 print=5/319 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 5009, convert+push 3189 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=4363/4422 sys=645/679 submit=645/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/677 convert=947/954 cmp=2240/2250 push=0/0 idle=7798/8414 print=4/310 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 5009, convert+push 3189 (us/frame) ==
+PROF n=51 win=1028 frame=20170/56817 vm=9268/52972 sys=646/679 submit=646/679 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/677 convert=947/955 cmp=2215/2250 push=184/9414 idle=6884/8414 print=6/309 pushed=1 bytes=0 msgs=0
+== FPS 46 | emulate 11234, convert+push 3361 (us/frame) ==
+PROF n=18 win=1023 frame=56815/57442 vm=52935/53030 sys=650/678 submit=650/678 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=647/676 convert=946/948 cmp=2238/2243 push=0/0 idle=0/2 print=22/407 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56805/57272 vm=52935/53022 sys=647/663 submit=647/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/659 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53582, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56807/57289 vm=52933/53004 sys=649/679 submit=649/679 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/677 convert=947/956 cmp=2238/2250 push=0/0 idle=0/2 print=17/321 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56806/57268 vm=52933/53004 sys=649/677 submit=649/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=646/675 convert=947/955 cmp=2237/2242 push=0/0 idle=1/2 print=17/308 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53582, convert+push 3187 (us/frame) ==
+PROF n=32 win=1002 frame=31283/57274 vm=21904/53003 sys=644/672 submit=644/672 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=641/669 convert=947/955 cmp=2242/2250 push=0/0 idle=5519/8903 print=9/315 pushed=0 bytes=0 msgs=0
+== FPS 35 | emulate 19096, convert+push 3191 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=3278/3350 sys=642/681 submit=642/681 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/678 convert=947/966 cmp=2243/2250 push=0/0 idle=8867/8903 print=5/338 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 3921, convert+push 3192 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=3279/3351 sys=643/705 submit=643/705 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/700 convert=947/955 cmp=2243/2250 push=0/0 idle=8881/9490 print=4/307 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 3924, convert+push 3192 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=3280/3349 sys=642/676 submit=642/676 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/674 convert=947/955 cmp=2243/2250 push=0/0 idle=8881/9469 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 3921, convert+push 3193 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16008 vm=3278/3343 sys=642/681 submit=642/681 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=639/678 convert=948/970 cmp=2243/2250 push=0/0 idle=8867/8903 print=4/306 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 3922, convert+push 3193 (us/frame) ==
+PROF n=39 win=1039 frame=26644/56806 vm=16217/52973 sys=641/666 submit=641/664 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=638/658 convert=947/970 cmp=2209/2249 push=241/9423 idle=6359/8903 print=7/306 pushed=1 bytes=0 msgs=0
+== FPS 34 | emulate 19758, convert+push 3426 (us/frame) ==
+PROF n=18 win=1022 frame=56808/57435 vm=52940/53033 sys=637/674 submit=637/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/655 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=22/406 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53569, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1023 frame=56800/57183 vm=52936/53029 sys=639/669 submit=639/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/666 convert=947/955 cmp=2237/2250 push=0/0 idle=0/1 print=17/318 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53577, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56794/57200 vm=52933/52972 sys=636/659 submit=636/659 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/645 convert=947/955 cmp=2238/2250 push=0/0 idle=1/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53569, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56795/57187 vm=52933/52972 sys=639/661 submit=639/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/659 convert=947/954 cmp=2237/2243 push=0/0 idle=1/2 print=17/309 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53572, convert+push 3186 (us/frame) ==
+PROF n=45 win=1007 frame=22362/57184 vm=12864/52971 sys=640/681 submit=640/681 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/677 convert=947/955 cmp=2236/2243 push=0/0 idle=5650/7070 print=7/315 pushed=0 bytes=0 msgs=0
+== FPS 47 | emulate 12055, convert+push 3185 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=5480/5533 sys=640/677 submit=640/677 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/674 convert=948/956 cmp=2236/2243 push=0/0 idle=6690/7305 print=4/311 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6120, convert+push 3185 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1009 frame=16015/17000 vm=5482/5576 sys=639/669 submit=639/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/666 convert=948/955 cmp=2236/2243 push=0/0 idle=6690/7310 print=4/306 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6123, convert+push 3186 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=5482/5534 sys=639/680 submit=639/680 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/677 convert=948/955 cmp=2236/2243 push=0/0 idle=6689/7297 print=5/316 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6120, convert+push 3186 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17000 vm=5481/5531 sys=640/675 submit=640/675 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/672 convert=948/956 cmp=2236/2244 push=0/0 idle=6690/7317 print=4/307 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 6122, convert+push 3186 (us/frame) ==
+PROF n=26 win=1035 frame=39835/56800 vm=33074/52972 sys=637/669 submit=637/669 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/667 convert=947/948 cmp=2189/2242 push=363/9439 idle=2589/7316 print=11/307 pushed=1 bytes=0 msgs=0
+== FPS 22 | emulate 39374, convert+push 3547 (us/frame) ==
+PROF n=18 win=1023 frame=56798/57432 vm=52934/53032 sys=632/663 submit=632/663 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/645 convert=947/955 cmp=2239/2250 push=0/0 idle=1/1 print=22/410 pushed=0 bytes=0 msgs=0
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 17 | emulate 53566, convert+push 3188 (us/frame) ==
+PROF n=18 win=1022 frame=56794/57299 vm=52936/53044 sys=635/665 submit=635/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/662 convert=947/955 cmp=2237/2243 push=0/0 idle=0/2 print=17/307 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53569, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56788/57262 vm=52932/52999 sys=631/655 submit=631/655 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/647 convert=947/955 cmp=2238/2250 push=0/0 idle=1/2 print=17/311 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53564, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56791/57269 vm=52933/53006 sys=635/665 submit=635/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/662 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/310 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3186 (us/frame) ==
+PROF n=56 win=1002 frame=17878/57274 vm=7345/53005 sys=635/664 submit=635/664 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/662 convert=947/955 cmp=2235/2243 push=0/0 idle=6692/7498 print=5/318 pushed=0 bytes=0 msgs=0
+== FPS 58 | emulate 7092, convert+push 3185 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=61 win=1005 frame=16475/17001 vm=5654/5724 sys=636/665 submit=636/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/662 convert=947/955 cmp=2236/2243 push=0/0 idle=6979/7503 print=5/314 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 6292, convert+push 3185 (us/frame) ==
+PROF n=61 win=1005 frame=16475/17004 vm=5657/5720 sys=635/664 submit=635/664 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/661 convert=947/955 cmp=2236/2245 push=0/0 idle=6977/7475 print=5/320 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 6292, convert+push 3185 (us/frame) ==
+PROF n=61 win=1002 frame=16426/17001 vm=5653/5729 sys=635/665 submit=635/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/662 convert=947/955 cmp=2236/2243 push=0/0 idle=6932/7471 print=5/309 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 6289, convert+push 3185 (us/frame) ==
+PROF n=61 win=1001 frame=16409/17001 vm=5653/5717 sys=635/665 submit=635/665 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/662 convert=947/955 cmp=2236/2243 push=0/0 idle=6915/7471 print=5/310 pushed=0 bytes=0 msgs=0
+== FPS 57 | emulate 7160, convert+push 3321 (us/frame) ==
+PROF n=20 win=1022 frame=51101/56989 vm=46132/52993 sys=647/676 submit=647/676 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=642/666 convert=947/955 cmp=2175/2243 push=470/9418 idle=683/7134 print=15/309 pushed=1 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1022 frame=56812/57230 vm=52938/53023 sys=647/678 submit=647/678 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=643/675 convert=947/954 cmp=2238/2250 push=0/0 idle=1/2 print=18/339 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53583, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56804/57159 vm=52936/52984 sys=642/658 submit=642/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=640/654 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53575, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56805/57082 vm=52938/52980 sys=644/668 submit=644/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=641/665 convert=947/955 cmp=2237/2242 push=0/0 idle=1/2 print=17/306 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53577, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56803/57083 vm=52932/52978 sys=647/686 submit=647/686 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=644/684 convert=947/948 cmp=2238/2251 push=0/0 idle=0/2 print=17/306 pushed=0 bytes=0 msgs=0
+== FPS 22 | emulate 41104, convert+push 3189 (us/frame) ==
+PROF n=62 win=1009 frame=16272/17000 vm=7183/7223 sys=640/669 submit=640/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/667 convert=947/955 cmp=2241/2266 push=0/0 idle=5239/6034 print=4/306 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 7822, convert+push 3190 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=62 win=1011 frame=16306/17000 vm=7182/7241 sys=639/674 submit=639/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/671 convert=947/956 cmp=2241/2283 push=0/0 idle=5274/6038 print=4/309 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 7822, convert+push 3191 (us/frame) ==
+PROF n=62 win=1010 frame=16290/17000 vm=7182/7243 sys=639/669 submit=639/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/666 convert=947/955 cmp=2240/2255 push=0/0 idle=5258/6031 print=5/312 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 7822, convert+push 3190 (us/frame) ==
+PROF n=62 win=1008 frame=16258/17000 vm=7181/7241 sys=640/676 submit=640/676 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=638/674 convert=947/955 cmp=2241/2254 push=0/0 idle=5226/6031 print=4/309 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 7822, convert+push 3190 (us/frame) ==
+PROF n=56 win=1040 frame=18586/56814 vm=9707/52975 sys=640/683 submit=640/683 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/678 convert=947/955 cmp=2218/2247 push=168/9420 idle=4879/6036 print=6/356 pushed=1 bytes=0 msgs=0
+== FPS 50 | emulate 11494, convert+push 3352 (us/frame) ==
+PROF n=18 win=1023 frame=56801/57423 vm=52934/53028 sys=636/666 submit=636/666 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/647 convert=947/955 cmp=2238/2250 push=0/0 idle=0/1 print=22/413 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53568, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=18 win=1022 frame=56799/57273 vm=52936/53004 sys=639/667 submit=639/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/665 convert=947/955 cmp=2237/2242 push=0/0 idle=0/2 print=18/325 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53575, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56793/57249 vm=52933/53003 sys=638/661 submit=638/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/659 convert=946/948 cmp=2238/2243 push=0/0 idle=0/1 print=17/306 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53570, convert+push 3187 (us/frame) ==
+PROF n=18 win=1023 frame=56796/57266 vm=52935/53002 sys=637/659 submit=637/659 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/656 convert=948/955 cmp=2238/2243 push=0/0 idle=0/2 print=18/328 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53573, convert+push 3187 (us/frame) ==
+PROF n=27 win=1003 frame=37159/57259 vm=33305/53003 sys=639/671 submit=639/671 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=637/669 convert=946/948 cmp=2237/2249 push=0/0 idle=0/1 print=11/319 pushed=0 bytes=0 msgs=0
+== FPS 29 | emulate 30468, convert+push 3185 (us/frame) ==
+PROF n=60 win=1001 frame=16674/17017 vm=12152/12233 sys=631/661 submit=631/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=628/658 convert=947/955 cmp=2238/2250 push=0/0 idle=684/1041 print=5/319 pushed=0 bytes=0 msgs=0
+== FPS 59 | emulate 12783, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=62 win=1006 frame=16225/17014 vm=12151/12237 sys=634/668 submit=634/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=631/666 convert=947/955 cmp=2239/2250 push=0/0 idle=232/1032 print=5/310 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 12786, convert+push 3188 (us/frame) ==
+PROF n=62 win=1008 frame=16258/17009 vm=12151/12233 sys=634/668 submit=634/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=631/665 convert=946/955 cmp=2239/2251 push=0/0 idle=265/1032 print=5/310 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 12787, convert+push 3187 (us/frame) ==
+PROF n=62 win=1008 frame=16258/17010 vm=12151/12254 sys=635/674 submit=635/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=632/672 convert=947/955 cmp=2238/2251 push=0/0 idle=265/1032 print=5/311 pushed=0 bytes=0 msgs=0
+== FPS 61 | emulate 12785, convert+push 3187 (us/frame) ==
+PROF n=48 win=1020 frame=21252/56806 vm=17233/52973 sys=637/671 submit=637/671 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/669 convert=947/956 cmp=2212/2250 push=196/9435 idle=0/2 print=6/309 pushed=1 bytes=0 msgs=0
+== FPS 44 | emulate 19116, convert+push 3371 (us/frame) ==
+PROF n=18 win=1022 frame=56804/57411 vm=52936/53031 sys=638/674 submit=638/674 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/656 convert=947/955 cmp=2237/2243 push=0/0 idle=0/1 print=21/384 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53572, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=18 win=1023 frame=56800/57280 vm=52938/53036 sys=639/661 submit=639/661 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/659 convert=946/955 cmp=2237/2242 push=0/0 idle=0/2 print=17/320 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53576, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56795/57266 vm=52933/53006 sys=639/678 submit=639/678 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=636/675 convert=946/948 cmp=2238/2250 push=0/0 idle=0/2 print=17/313 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53572, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56794/57270 vm=52934/53005 sys=635/653 submit=635/653 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/648 convert=947/955 cmp=2238/2250 push=0/0 idle=0/2 print=17/315 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53570, convert+push 3187 (us/frame) ==
+PROF n=34 win=1006 frame=29578/57261 vm=25728/53003 sys=638/675 submit=638/675 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=635/672 convert=947/954 cmp=2237/2250 push=0/0 idle=0/1 print=9/311 pushed=0 bytes=0 msgs=0
+== FPS 36 | emulate 24224, convert+push 3187 (us/frame) ==
+PROF n=61 win=1010 frame=16557/16903 vm=12713/12797 sys=636/667 submit=636/667 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/664 convert=947/955 cmp=2237/2250 push=0/0 idle=0/2 print=5/310 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 13350, convert+push 3187 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=61 win=1010 frame=16557/16892 vm=12713/12797 sys=636/669 submit=636/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=634/666 convert=947/956 cmp=2238/2275 push=0/0 idle=0/1 print=4/301 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 13350, convert+push 3187 (us/frame) ==
+PROF n=61 win=1010 frame=16557/16893 vm=12713/12797 sys=636/668 submit=636/668 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/666 convert=947/955 cmp=2237/2249 push=0/0 idle=0/2 print=4/303 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 13350, convert+push 3187 (us/frame) ==
+PROF n=61 win=1010 frame=16557/16892 vm=12714/12798 sys=636/669 submit=636/669 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=633/666 convert=947/956 cmp=2237/2250 push=0/0 idle=1/9 print=4/304 pushed=0 bytes=0 msgs=0
+== FPS 60 | emulate 13350, convert+push 3186 (us/frame) ==
+PROF n=42 win=1024 frame=24375/56793 vm=20334/52975 sys=634/669 submit=634/669 dma=0/0 upload=0/2 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=630/667 convert=947/955 cmp=2207/2250 push=224/9420 idle=0/2 print=7/303 pushed=1 bytes=0 msgs=0
+== FPS 38 | emulate 22586, convert+push 3399 (us/frame) ==
+PROF n=18 win=1022 frame=56791/57382 vm=52933/53021 sys=629/664 submit=629/664 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=626/655 convert=947/955 cmp=2237/2250 push=0/0 idle=1/2 print=21/385 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+PROF n=18 win=1022 frame=56786/57261 vm=52937/53030 sys=624/642 submit=624/642 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=621/638 convert=948/955 cmp=2237/2250 push=0/0 idle=1/2 print=17/317 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53562, convert+push 3187 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57242 vm=52933/53005 sys=628/659 submit=628/659 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/656 convert=947/948 cmp=2237/2250 push=0/0 idle=0/1 print=16/305 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53561, convert+push 3186 (us/frame) ==
+PROF n=18 win=1022 frame=56783/57249 vm=52933/53003 sys=628/658 submit=628/658 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=625/655 convert=947/955 cmp=2237/2249 push=0/0 idle=1/2 print=17/314 pushed=0 bytes=0 msgs=0
+== FPS 17 | emulate 53560, convert+push 3186 (us/frame) ==
+PROF n=40 win=1007 frame=25157/57247 vm=11912/53003 sys=140/634 submit=140/634 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=139/630 convert=942/955 cmp=2242/2250 push=0/0 idle=9896/12805 print=8/320 pushed=0 bytes=0 msgs=0
+== FPS 42 | emulate 9964, convert+push 3186 (us/frame) ==
+PROF n=63 win=1009 frame=16015/17001 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12811/13478 print=5/318 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1008 frame=16000/16003 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12805 print=4/266 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12805 print=4/262 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16000 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12804 print=4/262 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3185 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16002 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/956 cmp=2243/2250 push=0/0 idle=12796/12806 print=4/262 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16000 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12804 print=4/262 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+PROF n=63 win=1008 frame=16000/16001 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12805 print=4/262 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16000 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/949 cmp=2243/2250 push=0/0 idle=12796/12804 print=4/263 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==
+PROF n=63 win=1008 frame=16000/16001 vm=1/3 sys=0/0 submit=0/0 dma=0/0 upload=0/0 load=0/0 wait=0/0 xfer=0/0 recv=0/0 write=0/0 compose=0/0 convert=940/948 cmp=2243/2251 push=0/0 idle=12796/12805 print=4/263 pushed=0 bytes=0 msgs=0
+== FPS 62 | emulate 1, convert+push 3186 (us/frame) ==

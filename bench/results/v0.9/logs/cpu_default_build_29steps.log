@@ -1,0 +1,655 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x41c
+load:0x403c9700,len:0x9a8
+load:0x403cc700,len:0x28ac
+entry 0x403c98b8
+wire: ROLE = CPU (SPI master), transport ready
+  SCLK=12 MOSI=11 MISO=10 CS=9  READY(in)=8  @ 40000000 Hz
+build_rom_list: 4 ROM(s) found in LittleFS
+Game loading: /menu.rom
+ROM size: 36188 bytes
+[  3211][E][vfs_api.cpp:105] open(): /littlefs/menu.pak does not exist, no permits for creation
+Game loaded successfully!
+== FPS 64 | emulate 578 us/frame ==
+== FPS 62 | emulate 106 us/frame ==
+== FPS 62 | emulate 151 us/frame ==
+== FPS 62 | emulate 151 us/frame ==
+APU task alive on core 0: 111360 frames in 5005 ms (~22249 Hz), dropped=0
+== FPS 62 | emulate 106 us/frame ==
+== FPS 62 | emulate 151 us/frame ==
+== FPS 62 | emulate 106 us/frame ==
+Game loading: /bench.rom
+ROM size: 38356 bytes
+[ 10679][E][vfs_api.cpp:105] open(): /littlefs/bench.pak does not exist, no permits for creation
+Game loaded successfully!
+== FPS 32 | emulate 18917 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110080 frames in 5003 ms (~22002 Hz), dropped=0
+== FPS 18 | emulate 52968 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 58 | emulate 2174 us/frame ==
+== FPS 62 | emulate 104 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 105 us/frame ==
+== FPS 62 | emulate 104 us/frame ==
+== FPS 56 | emulate 2148 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52967 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 37 | emulate 16740 us/frame ==
+== FPS 62 | emulate 1446 us/frame ==
+== FPS 61 | emulate 1447 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1447 us/frame ==
+== FPS 62 | emulate 1445 us/frame ==
+== FPS 36 | emulate 17453 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 56 | emulate 4746 us/frame ==
+== FPS 59 | emulate 2772 us/frame ==
+== FPS 59 | emulate 2770 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 59 | emulate 2774 us/frame ==
+== FPS 59 | emulate 2770 us/frame ==
+== FPS 22 | emulate 40233 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 28 | emulate 30271 us/frame ==
+== FPS 61 | emulate 5436 us/frame ==
+== FPS 61 | emulate 5434 us/frame ==
+== FPS 62 | emulate 5433 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 5433 us/frame ==
+== FPS 43 | emulate 13853 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 51 | emulate 12467 us/frame ==
+== FPS 62 | emulate 8097 us/frame ==
+== FPS 62 | emulate 8100 us/frame ==
+== FPS 62 | emulate 8097 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 8099 us/frame ==
+== FPS 20 | emulate 49039 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 31 | emulate 27909 us/frame ==
+== FPS 58 | emulate 10758 us/frame ==
+== FPS 58 | emulate 10755 us/frame ==
+== FPS 58 | emulate 10756 us/frame ==
+== FPS 58 | emulate 10756 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 48 | emulate 15026 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 44 | emulate 10127 us/frame ==
+== FPS 62 | emulate 427 us/frame ==
+== FPS 62 | emulate 423 us/frame ==
+== FPS 62 | emulate 425 us/frame ==
+== FPS 62 | emulate 425 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 26 | emulate 30008 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+== FPS 24 | emulate 36991 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1170 us/frame ==
+== FPS 62 | emulate 1170 us/frame ==
+== FPS 62 | emulate 1169 us/frame ==
+== FPS 62 | emulate 1170 us/frame ==
+== FPS 46 | emulate 8929 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 49 | emulate 8514 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 2177 us/frame ==
+== FPS 62 | emulate 2180 us/frame ==
+== FPS 62 | emulate 2175 us/frame ==
+== FPS 62 | emulate 2180 us/frame ==
+== FPS 21 | emulate 42309 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 30 | emulate 26512 us/frame ==
+== FPS 62 | emulate 4195 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 4196 us/frame ==
+== FPS 62 | emulate 4197 us/frame ==
+== FPS 62 | emulate 4194 us/frame ==
+== FPS 41 | emulate 15070 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+== FPS 53 | emulate 11599 us/frame ==
+== FPS 62 | emulate 8232 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 8232 us/frame ==
+== FPS 62 | emulate 8230 us/frame ==
+== FPS 59 | emulate 9038 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52957 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 34 | emulate 28876 us/frame ==
+== FPS 61 | emulate 16304 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 61 | emulate 16305 us/frame ==
+== FPS 61 | emulate 16305 us/frame ==
+== FPS 61 | emulate 16304 us/frame ==
+== FPS 39 | emulate 25616 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52967 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 56 | emulate 3276 us/frame ==
+== FPS 62 | emulate 198 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 198 us/frame ==
+== FPS 62 | emulate 199 us/frame ==
+== FPS 57 | emulate 2137 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52957 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 38 | emulate 15546 us/frame ==
+== FPS 62 | emulate 199 us/frame ==
+== FPS 62 | emulate 197 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 199 us/frame ==
+== FPS 62 | emulate 198 us/frame ==
+== FPS 32 | emulate 20693 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 63 | emulate 480 us/frame ==
+== FPS 62 | emulate 199 us/frame ==
+== FPS 62 | emulate 197 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 199 us/frame ==
+== FPS 50 | emulate 5378 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 43 | emulate 10529 us/frame ==
+== FPS 58 | emulate 628 us/frame ==
+== FPS 58 | emulate 630 us/frame ==
+== FPS 58 | emulate 629 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 58 | emulate 629 us/frame ==
+== FPS 37 | emulate 14315 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 56 | emulate 4977 us/frame ==
+== FPS 62 | emulate 2067 us/frame ==
+== FPS 62 | emulate 2064 us/frame ==
+== FPS 62 | emulate 2062 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 57 | emulate 3914 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 37 | emulate 21318 us/frame ==
+== FPS 61 | emulate 7802 us/frame ==
+== FPS 61 | emulate 7804 us/frame ==
+== FPS 61 | emulate 7802 us/frame ==
+== FPS 61 | emulate 7803 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 36 | emulate 21032 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 55 | emulate 3778 us/frame ==
+== FPS 58 | emulate 1695 us/frame ==
+== FPS 58 | emulate 1695 us/frame ==
+== FPS 58 | emulate 1695 us/frame ==
+== FPS 58 | emulate 1696 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 25 | emulate 32426 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52961 us/frame ==
+== FPS 26 | emulate 34134 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 6320 us/frame ==
+== FPS 62 | emulate 6317 us/frame ==
+== FPS 62 | emulate 6317 us/frame ==
+== FPS 62 | emulate 6318 us/frame ==
+== FPS 44 | emulate 14571 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 18 | emulate 52967 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 51 | emulate 16371 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 61 | emulate 12481 us/frame ==
+== FPS 62 | emulate 12481 us/frame ==
+== FPS 62 | emulate 12476 us/frame ==
+== FPS 62 | emulate 12479 us/frame ==
+== FPS 21 | emulate 45915 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 30 | emulate 25840 us/frame ==
+== FPS 62 | emulate 2853 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 2854 us/frame ==
+== FPS 62 | emulate 2853 us/frame ==
+== FPS 62 | emulate 2854 us/frame ==
+== FPS 40 | emulate 14054 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52960 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 51 | emulate 9365 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 58 | emulate 5606 us/frame ==
+== FPS 58 | emulate 5604 us/frame ==
+== FPS 58 | emulate 5606 us/frame ==
+== FPS 58 | emulate 5606 us/frame ==
+== FPS 29 | emulate 27166 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52961 us/frame ==
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 21 | emulate 45357 us/frame ==
+== FPS 62 | emulate 11118 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 11118 us/frame ==
+== FPS 62 | emulate 11119 us/frame ==
+== FPS 62 | emulate 11117 us/frame ==
+== FPS 48 | emulate 16157 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 44 | emulate 22282 us/frame ==
+== FPS 60 | emulate 16631 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 60 | emulate 16630 us/frame ==
+== FPS 60 | emulate 16631 us/frame ==
+== FPS 60 | emulate 16629 us/frame ==
+== FPS 31 | emulate 31557 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52962 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 40 | emulate 24891 us/frame ==
+== FPS 40 | emulate 24889 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 40 | emulate 24891 us/frame ==
+== FPS 40 | emulate 24890 us/frame ==
+== FPS 40 | emulate 24888 us/frame ==
+== FPS 40 | emulate 24889 us/frame ==
+== FPS 40 | emulate 24889 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 26 | emulate 38300 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+== FPS 18 | emulate 52964 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 59 | emulate 5678 us/frame ==
+== FPS 58 | emulate 5571 us/frame ==
+== FPS 58 | emulate 5573 us/frame ==
+== FPS 58 | emulate 5571 us/frame ==
+== FPS 58 | emulate 5572 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 21 | emulate 42904 us/frame ==
+== FPS 18 | emulate 52958 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 30 | emulate 30979 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 12868 us/frame ==
+== FPS 62 | emulate 12868 us/frame ==
+== FPS 62 | emulate 12867 us/frame ==
+== FPS 62 | emulate 12866 us/frame ==
+== FPS 40 | emulate 22575 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52965 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 27 | emulate 36146 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 29 | emulate 34130 us/frame ==
+== FPS 29 | emulate 34125 us/frame ==
+== FPS 29 | emulate 34126 us/frame ==
+== FPS 29 | emulate 34126 us/frame ==
+== FPS 29 | emulate 34125 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 29 | emulate 34132 us/frame ==
+== FPS 29 | emulate 34130 us/frame ==
+== FPS 29 | emulate 34124 us/frame ==
+== FPS 29 | emulate 34126 us/frame ==
+== FPS 21 | emulate 47365 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 18 | emulate 52966 us/frame ==
+== FPS 18 | emulate 52959 us/frame ==
+== FPS 18 | emulate 52963 us/frame ==
+== FPS 26 | emulate 31386 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 0 us/frame ==
+== FPS 62 | emulate 0 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 0 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 0 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 0 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 0 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5003 ms (~22053 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+APU task alive on core 0: 110336 frames in 5004 ms (~22049 Hz), dropped=0
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
+== FPS 62 | emulate 1 us/frame ==
