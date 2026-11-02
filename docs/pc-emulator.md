@@ -19,10 +19,16 @@ g++ -std=c++17 -O2 -static -DEMU_COUNT_INSTRUCTIONS \
 the production WASM path omit it for zero overhead; the simulator's WASM build re-enables it
 separately since it's also a dev tool (see [simulator.md](simulator.md#build)).
 
+Adding `-DEMU_OPCODE_HIST` also counts every executed opcode and every consecutive opcode pair, and
+writes them to `<output-dir>/ophist.txt` at exit (`op <opcode> <count>` and
+`pair <first> <second> <count>` lines, nonzero entries only). The benchmark builds this variant as
+`pc_emu_hist.exe` to find which instructions and instruction pairs dominate a workload
+([bench/README.md](../bench/README.md)).
+
 ## CLI
 
 ```
-pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input N] [--help]
+pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input N] [--virtual-clock] [--help]
 ```
 
 | Flag | Default | Meaning |
@@ -32,6 +38,7 @@ pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold
 | `--frames <count>` | 1 | Run this many display frames before stopping. |
 | `--menu` | off | Register the ROM-listing/loading syscall cases (1-3) against `build/roms/*.rom`, mimicking the firmware's boot-menu behavior. Without it, cases 1-3 are no-ops (empty list) — fine for a single-ROM headless test, not for exercising `examples/menu.txt` itself. |
 | `--hold-input N` | none | Force the guest `INPUT` byte to `N` (accepts `0x`-prefixed hex) every frame — a headless stand-in for holding a button, e.g. `--hold-input 4` = RIGHT held, useful for proving a camera scrolls without a real input device. |
+| `--virtual-clock` | off | Make the `TIME` syscall return completed frames × 1000/60 ms instead of wall-clock time since start. ROMs that read the clock (animation timing, random seeds) then run identically on every invocation; the benchmark uses it so its game measurements are reproducible. |
 | `--help` / `-h` | | Print usage and exit. |
 
 The syscall handler (`pc_syscall_handler` in `pc_emulator_main.cpp`) is registered **unconditionally**

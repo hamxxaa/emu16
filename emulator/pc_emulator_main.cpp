@@ -145,6 +145,10 @@ static std::string hex64(uint64_t value)
 static std::vector<fs::path> g_pc_rom_list;
 static std::string g_pc_pending_rom;
 static const auto g_pc_start_time = std::chrono::steady_clock::now();
+// --virtual-clock: TIME reports completed frames x 1000/60 ms instead of wall time, so ROMs that read
+// the clock (animation timing, seeds) run identically on every invocation -- used for measurements.
+static bool g_pc_virtual_clock = false;
+static int g_pc_frames_done = 0;
 
 // Basename (no extension) of the loaded ROM + the dir it came from. Used to namespace saves
 // (saves/<rom>.<slot>) and to find the asset pack (<rom-dir>/<rom>.pak), mirroring the firmware's
@@ -265,8 +269,10 @@ static void pc_syscall_handler(uint16_t num)
     }
     case SYSCALL_TIME: // TIME: R0 = milliseconds since pc_emu start (low 16 bits)
     {
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(
-                      std::chrono::steady_clock::now() - g_pc_start_time).count();
+        long long ms = g_pc_virtual_clock
+            ? (long long)g_pc_frames_done * 1000 / 60
+            : std::chrono::duration_cast<std::chrono::milliseconds>(
+                  std::chrono::steady_clock::now() - g_pc_start_time).count();
         cpu_instance.registers[0].word = static_cast<uint16_t>(ms & 0xFFFF);
         break;
     }
@@ -378,7 +384,7 @@ static void pc_syscall_handler(uint16_t num)
 
 static void print_usage(const char *program_name)
 {
-    std::cerr << "Usage: " << program_name << " --rom <path> [--output-dir <dir>] [--frames <count>] [--menu]\n";
+    std::cerr << "Usage: " << program_name << " --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input <byte>] [--virtual-clock]\n";
 }
 
 int main(int argc, char **argv)
@@ -411,6 +417,10 @@ int main(int argc, char **argv)
         else if (argument == "--hold-input" && i + 1 < argc)
         {
             hold_input = std::stoi(argv[++i], nullptr, 0);   // e.g. 4 = RIGHT held (camera scrolls)
+        }
+        else if (argument == "--virtual-clock")
+        {
+            g_pc_virtual_clock = true;
         }
         else if (argument == "--help" || argument == "-h")
         {
@@ -493,6 +503,7 @@ int main(int argc, char **argv)
         ++instruction_batches;
         present_frame(framebuffer);
         ++completed_frames;
+        g_pc_frames_done = completed_frames;
 
         int n = apu_base;
         apu_carry += apu_rem;
@@ -521,6 +532,20 @@ int main(int argc, char **argv)
         std::cerr << "Failed to write audio: " << wav_path.string() << "\n";
         return 1;
     }
+
+#ifdef EMU_OPCODE_HIST
+    {
+        // "op <opcode> <count>" and "pair <first> <second> <count>" lines, nonzero entries only.
+        std::ofstream hist(output_dir / "ophist.txt");
+        const uint32_t *ops = emu_opcode_hist();
+        const uint32_t *pairs = emu_opcode_pair_hist();
+        for (int a = 0; a < 32; ++a)
+            if (ops[a]) hist << "op " << a << ' ' << ops[a] << '\n';
+        for (int a = 0; a < 32; ++a)
+            for (int b = 0; b < 32; ++b)
+                if (pairs[a * 32 + b]) hist << "pair " << a << ' ' << b << ' ' << pairs[a * 32 + b] << '\n';
+    }
+#endif
 
     if (!g_pc_pending_rom.empty())
         std::cout << "SYSCALL LOAD_ROM: " << g_pc_pending_rom << '\n';

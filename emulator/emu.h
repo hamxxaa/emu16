@@ -31,3 +31,8 @@ void emu_request_present();   // yield the frame from a syscall handler (e.g. sy
 // Executed-instruction counter (no-op / returns 0 unless built with -DEMU_COUNT_INSTRUCTIONS).
 void emu_reset_instruction_count();
 uint32_t emu_instruction_count();
+#ifdef EMU_OPCODE_HIST
+// Executed counts per opcode [32] and per consecutive opcode pair [first * 32 + second].
+const uint32_t *emu_opcode_hist();
+const uint32_t *emu_opcode_pair_hist();
+#endif

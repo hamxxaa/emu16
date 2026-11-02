@@ -30,6 +30,21 @@ void emu_reset_instruction_count() {}
 uint32_t emu_instruction_count() { return 0; }
 #endif
 
+// Executed-opcode and opcode-pair histogram, for choosing ISA/VM optimizations by frequency. Like the
+// counter above, only pc_emu builds it (-DEMU_OPCODE_HIST); other hosts compile it away.
+#ifdef EMU_OPCODE_HIST
+static uint32_t g_op_hist[32];
+static uint32_t g_pair_hist[32 * 32];
+static int g_prev_op = -1;
+#define EMU_OPCODE_TICK(op) do { ++g_op_hist[op]; \
+    if (g_prev_op >= 0) ++g_pair_hist[g_prev_op * 32 + (op)]; \
+    g_prev_op = (op); } while (0)
+const uint32_t *emu_opcode_hist() { return g_op_hist; }
+const uint32_t *emu_opcode_pair_hist() { return g_pair_hist; }
+#else
+#define EMU_OPCODE_TICK(op) ((void)0)
+#endif
+
 cpu cpu_instance;
 
 void set_flags(uint32_t result)
@@ -303,6 +318,7 @@ void decode_and_execute(uint16_t instruction)
      */
     EMU_INSTR_TICK();
     uint16_t opcode = (instruction >> 11) & 0x1F;   // Extract the opcode (higher 5 bits)
+    EMU_OPCODE_TICK(opcode);
     uint16_t register1 = (instruction >> 8) & 0x07; // Extract the first register (bits 8-10)
     uint16_t register2 = (instruction >> 5) & 0x07; // Extract the second register (bits 5-7)
     uint16_t size_flag = (instruction >> 4) & 0x1;  // Extract the size flag (bit 4)
