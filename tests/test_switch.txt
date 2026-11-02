@@ -1,4 +1,4 @@
-// switch -> O(1) jump table (Phase 0). Exercises: dense cases, a const-valued case, both
+// switch -> O(1) jump table. Exercises: dense cases, a const-valued case, both
 // boundaries (min/max), an interior hole and out-of-range (both -> default), and a no-default
 // switch where an unmatched value falls through unchanged.
 //   classify: 1->10 2->20 3->30 6->60 else->99   (min=1, max=6; 4,5 are holes)

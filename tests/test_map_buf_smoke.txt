@@ -1,6 +1,6 @@
 include "../lib/io.lib";
 
-// Phase-3 smoke test for the map system (plans/swapping-worldmaps-kojima.md): proves the exact
+// Smoke test for the map system: proves the exact
 // mechanic map_load() will lean on -- reading small "header" fields out of a byte array by constant
 // index, using them to build up a running offset, and re-deriving `&buf + off` at each step to reach
 // a later section, then reading THAT section's bytes via a computed (non-constant) address. This

@@ -276,7 +276,7 @@ class TACGenerator:
         self.create_instruction("label", result=end_label)
 
     def visit_SwitchNode(self, node):
-        # O(1) jump-table dispatch (see the plan): bounds-check -> index a table of case-body
+        # O(1) jump-table dispatch: bounds-check -> index a table of case-body
         # addresses -> indirect jump. Constant work regardless of case count.
         idx = self.generate(node.expr)
         values = node.case_values                       # folded ints, aligned with node.cases
@@ -418,7 +418,7 @@ class TACGenerator:
                     )
             return Const(value, type=node.type)
 
-    # ── M2: Arrays ──────────────────────────────────────────────────────────
+    # ── Arrays ──────────────────────────────────────────────────────────────
     def visit_ArrayDefinerNode(self, node):
         """Reserve data-section storage for an array; no runtime code emitted."""
         arr_var = Var(node.name, type=node.elem_type + "[]",
@@ -521,7 +521,7 @@ class TACGenerator:
         self.create_instruction("store_ptr", arg1=val_temp, arg2=addr_temp,
                                  extra=node.elem_type)
 
-    # ── M2: Pointers ─────────────────────────────────────────────────────────
+    # ── Pointers ─────────────────────────────────────────────────────────────
     def visit_AddrOfNode(self, node):
         """&x — address of a named variable."""
         # Reconstruct the Var the same way it was created during DefinerNode emit.

@@ -66,10 +66,10 @@ Offset  Size    Field
 
 - Sprite blobs are **byte-per-pixel palette indices** (`length = w·h·frame_count`; index 0 =
   transparent). Palette blobs are 512 bytes of RGB565. Text blobs are NUL-terminated. **Tilemap**
-  blobs (`type=2`) are, since the map system, the [headered map blob](#3-map-blobs-a-tilemap-asset)
+  blobs (`type=2`) are the [headered map blob](#3-map-blobs-a-tilemap-asset)
   below, not raw tile bytes.
-- **Read at runtime:** on ROM load the host parses the small TOC into RAM (firmware caches it + keeps
-  the file handle; PC reads the whole pak into memory; the browser holds it in a heap buffer). Then:
+- **Read at runtime:** on ROM load the host parses the small TOC into RAM (firmware caches it and reopens
+  the pak file for every load; PC reads the whole pak into memory; the browser holds it in a heap buffer). Then:
   - `sys_asset_info(id, dest)` → writes `{type, w, h, _, len_lo, len_hi}` and returns the length, so
     the game can size a buffer first.
   - `sys_asset_load(id, dest, max)` → seeks to `offset` and copies `length` bytes into guest memory
@@ -84,7 +84,7 @@ Offset  Size    Field
 
 ## 3. Map blobs (a tilemap asset)
 
-Since the map system (`plans/swapping-worldmaps-kojima.md`), a `.pak` tilemap asset (`type=2`) is not
+A `.pak` tilemap asset (`type=2`) is not
 raw tile bytes but a **headered blob**: everything one map needs to become the resident world —
 dimensions, its own tileset/palette references, spawns, warps, entry points, and the tile grid
 itself — in one `sys_asset_load`. Built by [`tools/map_set.py`](../tools/map_set.py) (see

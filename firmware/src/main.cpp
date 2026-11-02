@@ -100,7 +100,7 @@ static int write_guest_str(uint16_t dest, const String &s)
     return n;
 }
 
-// ---- per-ROM save namespacing + asset pack (Pieces A/B) ----
+// ---- per-ROM save namespacing + asset pack ----
 static char g_current_rom[40] = {0};   // basename of the loaded ROM, no dir / no ".rom"
 
 struct TocEntry { uint8_t type, w, h; uint32_t offset, length; };
@@ -397,7 +397,7 @@ void load_rom_from_flash(const char *filename)
 
     rom_file.close();
 
-    // Namespace saves to this ROM and cache its asset-pack TOC (Pieces A/B).
+    // Namespace saves to this ROM and cache its asset-pack TOC .
     set_current_rom(filename);
     load_asset_toc();
 

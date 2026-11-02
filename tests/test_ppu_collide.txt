@@ -1,4 +1,4 @@
-// Phase 3: CPU-side tile collision (map_solid_at). Pure CPU logic (no PPU readback), so it runs on
+// CPU-side tile collision (map_solid_at). Pure CPU logic (no PPU readback), so it runs on
 // both hosts. A 4x4 collision map + a tile-flag table; probe five world-pixel positions.
 //   map (row-major, 1 = solid tile id):   flags: tile0=open, tile1=solid(b0)
 //     0 0 1 0

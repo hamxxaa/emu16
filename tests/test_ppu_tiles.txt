@@ -1,4 +1,4 @@
-// Phase 1: PPU bulk upload into graphics RAM + scroll encoding. Runs on both hosts (no pak), so it
+// PPU bulk upload into graphics RAM + scroll encoding. Runs on both hosts (no pak), so it
 // checks sys_ppu_upload's return count (bytes written, bounds-checked) and that ppu_scroll lays out
 // the SET_REG bytes correctly. The actual composited pixels (compose_bg) are verified separately via
 // the pc_emu framebuffer checksum (the CPU can't read PPU RAM — invariant I1).

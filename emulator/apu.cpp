@@ -290,7 +290,7 @@ static void load_macro(Macro &m, const uint8_t *b, int &i, uint8_t mask)
     i += decl;
 }
 
-// ── Command decoder — the full wire protocol (fixed from Phase 0, same spirit as ppu.cpp) ────────
+// ── Command decoder — the full wire protocol (same scheme as ppu.cpp) ──────────────────────────
 // Ops: 0x00 NOP, 0x01 NOTE_ON(raw), 0x02 NOTE_OFF, 0x03 SET_VOL, 0x04 SET_DUTY, 0x05 SET_MASTER,
 // 0x10 DEF_INST_VOL, 0x11 NOTE_ON_INST, 0x12 DEF_INST_DUTY, 0x13 DEF_INST_ARP, 0x14 DEF_INST_VIB,
 // 0x15 SLIDE_TO, 0x16 DEF_INST_NOISE. Unlike the PPU there is no PRESENT terminator — every command

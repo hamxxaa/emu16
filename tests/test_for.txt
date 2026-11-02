@@ -1,4 +1,4 @@
-// Piece D5: for loop with a `var` init scoped to the loop, and continue that still runs the post.
+// For loop with a `var` init scoped to the loop, and continue that still runs the post.
 // sum(0..9) = 45, minus 4 (skipped via continue) = 41. Expected return: 41.
 {
     int main() {

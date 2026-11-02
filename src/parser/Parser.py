@@ -76,7 +76,7 @@ from .parserNodes import (
     TermNode,
     FactorNode,
     AsmNode,
-    # M2
+    # arrays, pointers, structs
     ArrayDefinerNode,
     IndexNode,
     IndexAssignNode,

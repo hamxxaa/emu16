@@ -3,8 +3,7 @@
  * streaming pipeline. Runs on the browser's
  * dedicated, high-priority audio thread, separate from the main thread that runs the emulator.
  *
- * PULL MODEL (this is the v2 rewrite — see the plan's "Bug #3" for why the old push model was
- * scrapped). This processor OWNS the buffer and decides when to refill it:
+ * PULL MODEL: this processor OWNS the buffer and decides when to refill it:
  *   - process() drains its queue to the output; an empty queue outputs silence and counts an
  *     underrun (the glitch signal the CPU-budget stress test watches).
  *   - after draining, if the queue has fallen below `targetSamples` and no refill is already in

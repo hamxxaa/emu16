@@ -39,7 +39,7 @@ static uint8_t wasm_name_len(const char *s)
     return n;
 }
 
-// ---- save/load + asset state (Pieces A/B) ----
+// ---- save/load + asset state ----
 // Saves go to localStorage keyed by "emu16:<rom>.<slot>"; the asset pack is fetched by JS into a
 // heap buffer (emu_set_asset_pack) and streamed from there. Guards make the KV calls no-ops under
 // node (verify_wasm.js) where localStorage doesn't exist.
@@ -338,7 +338,7 @@ EMSCRIPTEN_KEEPALIVE void  emu_set_rom_count(int n) { g_rom_count = (n < 16) ? n
 EMSCRIPTEN_KEEPALIVE int   emu_pending_rom()        { int p = g_pending; g_pending = -1; return p; }
 EMSCRIPTEN_KEEPALIVE int   emu_target_fps()         { return g_target_fps; }
 
-// ---- save/asset bridges (Pieces A/B) ----
+// ---- save/asset bridges ----
 // On each ROM load JS sets the current name (for save namespacing) and, if the game has a pack,
 // copies the pack bytes into emu_asset_buf() (max emu_asset_capacity()) then calls
 // emu_commit_asset_pack(n). A fixed buffer avoids depending on _malloc being exported.

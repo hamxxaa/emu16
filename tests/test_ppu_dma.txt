@@ -1,4 +1,4 @@
-// Phase 1: PPU DMA — the DMA unit streams a pak asset straight into PPU RAM (like a cartridge).
+// PPU DMA — the DMA unit streams a pak asset straight into PPU RAM (like a cartridge).
 // The companion test_ppu_dma.manifest packs one 16-byte blob (grad16.bin) into the ROM's pak; here
 // we DMA it into the PPU tilemap region and check the byte count. pc_emu-only (verify_wasm.js does
 // not load paks), mirroring the ASSET_* tests. The bytes land in PPU RAM, which the CPU can't read

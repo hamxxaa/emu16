@@ -774,8 +774,8 @@ flags solid=0 dig=2 ore=4
 ```
 
 Nothing in the _tool_ knows what "ore" means; it just ORs bit 4 (`ore=4`) into that tile's flag byte
-(`tile_flags[7] = 21`). The **code** decides what the bit does the same meaning-agnostic split you set up
-in Phase 0. So this chapter adds no art and no map work just the meaning. Name the bit:
+(`tile_flags[7] = 21`). The **code** decides what the bit does the same meaning-agnostic split `tile_flags`
+has had since Chapter 1. So this chapter adds no art and no map work just the meaning. Name the bit:
 
 ```c
     const T_ORE = 7;
@@ -911,8 +911,8 @@ Health is two globals the hit points and an invincibility countdown:
     var int hp = 3;   var int inv = 0;
 ```
 
-**Lava** is the easy hit: sample the tile under his feet with `plat_flag_at` the generic tile-property
-probe from Phase 0 and if the hazard bit is set, he's burning.
+**Lava** is the easy hit: sample the tile under his feet with `plat_flag_at` `platform.lib`'s generic
+tile-property probe and if the hazard bit is set, he's burning.
 
 **Fall damage** looks easy too, and there's a tempting trap. `platform.lib` even hands you `plat_impact`,
 the speed he hit the ground at this frame, so `if plat_impact > threshold` seems obvious. But it _doesn't

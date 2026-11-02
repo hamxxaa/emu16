@@ -22,21 +22,21 @@ const TESTS = [
     // Font rendering: proves the font ships in the ROM (no host load) and renders on WASM.
     // M7d: the browser syscall handler now implements echo (0x7F), so the interrupt path verifies on WASM.
     ['test_syscall_echo', 42],
-    // Phase 0: the O(1) switch jump table exercises JMP register-mode (the one shared-core ISA change).
+    // The O(1) switch jump table exercises JMP register-mode (the one shared-core ISA change).
     ['test_switch', 427],
-    // PPU reboot Phase 0: the command-buffer seam (SYSCALL_PPU_SUBMIT -> PPU decode) runs on WASM too.
+    // PPU: the command-buffer seam (SYSCALL_PPU_SUBMIT -> PPU decode) runs on WASM too.
     ['test_ppu_backdrop', 1565],
-    // Phase 1: bulk upload into PPU RAM + scroll encoding (test_ppu_dma is pc_emu-only — needs a pak).
+    // PPU: bulk upload into PPU RAM + scroll encoding (test_ppu_dma is pc_emu-only — needs a pak).
     ['test_ppu_tiles', 264],
-    // Phase 2: OAM sprite encoding.
+    // PPU: OAM sprite encoding.
     ['test_ppu_sprites', 4178],
-    // Phase 3: text-plane/palette encoding + CPU-side tile collision.
+    // PPU: text-plane/palette encoding + CPU-side tile collision.
     ['test_ppu_text', 4786],
     ['test_ppu_collide', 31],
     // Event foundation (guest libs; deterministic — test_flags uses save/load so it's pc_emu-only).
-    // Map system (swapping-worldmaps-kojima.md) Phase 3: byte-array + &arr+offset pointer math smoke test.
+    // Map system: byte-array + &arr+offset pointer math smoke test.
     ['test_map_buf_smoke', 234],
-    // Map system Phase 6: map_load end-to-end on a real 2-map pak (needs test_map_load.pak,
+    // Map system: map_load end-to-end on a real 2-map pak (needs test_map_load.pak,
     // auto-loaded below like the browser sim does — see the pak-loading block in the runner).
     ['test_map_load', 2576],
     // APU / music engine: apu.lib's command-stream encoding + music.lib's sequencer/SFX arbiter.

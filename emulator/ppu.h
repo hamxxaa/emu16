@@ -3,8 +3,7 @@
 // memory[] (invariant I1) — the host/bus copies command bytes IN, the PPU only reads its own
 // state. On one chip this is a function call; on two chips the same bytes cross SPI.
 //
-// Phase 0 = the seam: the module, the full wire protocol (decoder), and a backdrop-only compose.
-// compose_bg / compose_sprites / compose_text land in phases 1-3; the wire format is fixed now.
+// ppu_receive decodes the full wire protocol; PRESENT composes backdrop, tiles, sprites and text.
 #pragma once
 #include <cstdint>
 

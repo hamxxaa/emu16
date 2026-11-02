@@ -185,7 +185,7 @@ static void ppu_compose()
 
 // ── Command decoder — the full wire protocol (little-endian, terminated by PRESENT) ──────────────
 // Ops: 0x01 SET_REG, 0x02 OAM, 0x03 TM_EDIT, 0x04 TEXT, 0x05 PAL, 0x06 PRESENT. All six are decoded
-// here so the wire format is fixed from Phase 0; later phases only add COMPOSE logic, never decode.
+// here.
 static bool ppu_execute(const uint8_t* b, int len)
 {
     for (int i = 0; i < len;)

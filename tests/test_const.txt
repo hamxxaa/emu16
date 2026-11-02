@@ -1,4 +1,4 @@
-// Piece D1: compile-time `const` — as an array size, in expressions, referencing another const,
+// Compile-time `const` — as an array size, in expressions, referencing another const,
 // and inside an array initializer. Expected return: 35.
 //   sum(a[0..4]) = 0+1+2+3+4 = 10;  M = 10;  b[0]=N=5;  b[1]=M=10  ->  10+10+5+10 = 35.
 {

@@ -1,4 +1,4 @@
-// Phase 3: text-plane + palette command encoding (both hosts; compose verified via checksum).
+// Text-plane + palette command encoding (both hosts; compose verified via checksum).
 //   tile_text(2,1,"HI",5) -> 04 02 01 02 01  (40 05 FF)(41 05 FF)   ['H'=72->40, 'I'=73->41,
 //                            fg=5, bg=255=PPU_NO_BG (transparent -- tile_text always emits NO_BG)]
 //   ppu_pal1(3,0x1234)    -> 05 03 01 34 12

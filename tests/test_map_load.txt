@@ -1,4 +1,4 @@
-// Regression test for map_load (lib/map.lib -- plans/swapping-worldmaps-kojima.md Phase 6).
+// Regression test for map_load (lib/map.lib).
 // The companion test_map_load.manifest packs two REAL maps into build/roms/test_map_load.pak:
 //   id 0 = "arena"  (tests/assets/map_arena.map,  32x32 -- the actual arena.txt map)
 //   id 1 = "forest" (tests/assets/map_forest.map, 50x50 -- a second, larger map)

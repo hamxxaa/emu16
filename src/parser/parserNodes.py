@@ -181,7 +181,7 @@ class AsmNode:
         return f"AsmNode({len(self.lines)} lines)"
 
 
-# ── M2: Arrays ──────────────────────────────────────────────────────────────
+# ── Arrays ──────────────────────────────────────────────────────────────────
 
 class ArrayDefinerNode:
     """var int arr[N];  or  var byte arr[N];  or  var byte arr[N] = { c0, c1, ... };"""
@@ -220,7 +220,7 @@ class IndexAssignNode:
         self.scope_id = None    # set by sema
 
 
-# ── M2: Pointers ─────────────────────────────────────────────────────────────
+# ── Pointers ─────────────────────────────────────────────────────────────────
 
 class AddrOfNode:
     """&x  — address-of a named variable."""

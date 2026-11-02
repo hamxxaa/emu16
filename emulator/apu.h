@@ -9,8 +9,8 @@
 // not tied to ppu_present. On one chip this is a function call; on two chips (a second ESP32 as
 // an APU co-processor) the same bytes cross a wire.
 //
-// Phase 0 = the synth core only: voice state + command decode + integer/fixed-point render. No
-// host wiring yet (that's sys_apu_submit / emu_apu_render in phases 1-2).
+// The synth core: voice state + command decode + integer/fixed-point render. Hosts queue command
+// streams (SYSCALL_APU_SUBMIT) and pull samples with apu_render.
 #pragma once
 #include <cstdint>
 

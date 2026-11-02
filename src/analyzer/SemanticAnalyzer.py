@@ -54,7 +54,7 @@ class SemanticAnalyzer:
         # 3) analyze function bodies.
         self.current_scope = SymbolTable(parent=None)
 
-        # Phase 0: fold compile-time constants + collect struct layouts, then strip both.
+        # First pass: fold compile-time constants + collect struct layouts, then strip both.
         self._collect_consts(node)
         self._collect_structs(node)
 
@@ -295,7 +295,7 @@ class SemanticAnalyzer:
             raise Exception(f"Unknown operator '{node.operator}' in term.")
 
     def visit_FactorNode(self, node):
-        # A bare identifier that names a const folds to its literal value (Piece D1).
+        # A bare identifier that names a const folds to its literal value.
         if node.is_variable and node.value in self.consts:
             node.is_variable = False
             node.value = str(self.consts[node.value])
@@ -340,7 +340,7 @@ class SemanticAnalyzer:
         return isinstance(value, bool)
 
     def _is_numeric(self, t):
-        # In M1, `byte` is an alias for `int` (word-stored); both are numeric.
+        # A scalar `byte` is word-stored like `int`; both are numeric.
         return t in ("int", "byte")
 
     def _assignable(self, target, value):
@@ -453,7 +453,7 @@ class SemanticAnalyzer:
         if len(main_info["param_types"]) != 0:
             raise Exception("Semantic Error: Function 'main' must not take parameters.")
 
-    # ── M2: Arrays ──────────────────────────────────────────────────────────
+    # ── Arrays ──────────────────────────────────────────────────────────────
     def visit_ArrayDefinerNode(self, node):
         if node.elem_type == "void":
             raise Exception(
@@ -507,7 +507,7 @@ class SemanticAnalyzer:
                 f"Semantic Error: array '{arr_name}' initializer elements must be constant integer expressions."
             )
 
-    # ── const folding (Piece D1) ─────────────────────────────────────────────
+    # ── const folding ───────────────────────────────────────────────────────
     def _collect_consts(self, program):
         """Fold every `const NAME = expr;` to an int, strip the ConstDefNodes, and resolve any
         const-named array sizes. Consts may live in included libs, so this runs on the merged AST.
@@ -569,7 +569,7 @@ class SemanticAnalyzer:
         q = abs(a) // abs(b)
         return -q if (a < 0) != (b < 0) else q
 
-    # ── structs (Piece D6) ───────────────────────────────────────────────────
+    # ── structs ─────────────────────────────────────────────────────────────
     def _collect_structs(self, program):
         """Compute byte-packed field offsets + sizeof for each struct, then strip the defs."""
         kept = []
@@ -701,7 +701,7 @@ class SemanticAnalyzer:
         node.storage = storage
         node.scope_id = scope_id
 
-    # ── M2: Pointers ─────────────────────────────────────────────────────────
+    # ── Pointers ─────────────────────────────────────────────────────────────
     def visit_AddrOfNode(self, node):
         var_type, storage, scope_id = self.current_scope.lookup(node.name)
         if var_type is None:

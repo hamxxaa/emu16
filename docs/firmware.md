@@ -42,11 +42,11 @@ This is the `single` (one-board) path; `cpu`/`ppu` builds branch to their own se
 and for `ppu` the receive loop) — see [Two chips](#one-or-two-chips-the-build-configs).
 
 1. `Serial.begin(115200)`, 3 s delay (lets a serial monitor attach before the first log line).
+   If a self-test is selected (`DIAG` in `selftest.h`, see [Self-tests](#self-tests-selftesth)), it
+   runs instead of everything below.
 2. Configure button pins.
 3. Init audio I2S (before the display, so I2S claims its DMA channel cleanly).
-4. Init the TFT (or, if `ENABLE_FRAMEBUFFER_TEST` is set, run a solid-green panel self-test and
-   return early — bypasses the emulator entirely, useful for isolating "is it the display or the ROM"
-   when the screen stays black).
+4. Init the TFT.
 5. `initialize_cpu()` — resets CPU/PPU/APU state. The **font is not host-loaded** — it ships inside every
    ROM (`io.lib`'s `font8x8` array, part of DATA), so there's no load-order dependency between "font
    present" and "ROM present." The host seeds no default palette either, so a ROM that boots standalone
@@ -174,19 +174,26 @@ as well as initialize the SD bus.
 
 ## Toggles (`main.cpp`)
 
-Compile-time `constexpr bool`s at the top of `main.cpp`, all defaulting off except logging. Each
-bypasses the emulator to exercise one piece of hardware in isolation — the way to tell a wiring fault
-from a software one on the display, the amp, or the wire:
+Compile-time `constexpr bool`s at the top of `main.cpp`:
 
 - `ENABLE_DEBUG_LOGS` (`true`) — serial output: ROM load messages, `build_rom_list` count, the live
   FPS/timing line.
-- `ENABLE_FRAMEBUFFER_TEST` — fills the screen solid green every loop; isolates display wiring.
-- `ENABLE_AUDIO` (`true`) — the whole I2S audio path + task; `false` = exactly the pre-audio firmware.
-- `ENABLE_AUDIO_TEST` — a raw 440 Hz I2S tone, no APU (proves the amp/speaker before the synth).
-- `ENABLE_APU_TEST_NOTE` — a hardcoded APU blip at boot, no ROM/syscall (proves the synth path).
-- On a `ppu` build, `PPU_TFT_SELFTEST` runs a standalone color-bar test (proves the panel before any
-  command crosses the wire); on a `cpu` build, `CPU_WIRE_LOOPBACK` / `CPU_TESTPATTERN` run the SPI
-  loopback / a hand-built test frame instead of the emulator.
+- `ENABLE_AUDIO` (`true`) — the whole I2S audio path + task; `false` builds the firmware without audio.
+
+## Self-tests (`selftest.h`)
+
+`constexpr Diag DIAG` in `firmware/src/selftest.h` selects one on-device self-test, which replaces the
+firmware and exercises one piece of hardware in isolation, so a wiring fault reads differently from a
+software one. `Diag::None` (the default) runs the firmware normally.
+
+| `DIAG` | What it does | Build |
+|---|---|---|
+| `Framebuffer` | fills the TFT solid green | single |
+| `AudioTone` | a raw 440 Hz I2S tone, APU bypassed (proves the amp/speaker) | single, cpu |
+| `ApuBlip` | the real APU plays a repeating blip (proves the synth path) | single, cpu |
+| `WireLoopback` | byte-perfect check of the inter-chip SPI; prints sent/matched/mismatched counts | cpu and ppu (flash both) |
+| `TestPattern` | sends a bouncing sprite over the wire | cpu |
+| `TftBars` | color-bar test on the display chip, before any command crosses the wire | ppu |
 
 ## Build & flash
 
@@ -212,7 +219,7 @@ Each config has a measurement twin (`single_prof`, `cpu_prof`, `ppu_prof`; `PROF
 `EMU_PROFILE`, which times every phase of a frame ([`src/profile.h`](../firmware/src/profile.h)):
 VM, syscalls by kind, compose, convert, the changed-frame check, push and idle on the emulator
 boards; READY wait and SPI transfer on the `cpu` board; message wait, command execution, compose,
-convert and push on the `ppu` board. Once per second every board prints a
+convert and push on the `ppu` board. Every 250 ms every board prints a
 `PROF n=... frame=avg/max vm=avg/max ...` line with each phase's per-frame mean and worst frame.
 Without `EMU_PROFILE` the timers compile away. The benchmark ([`bench/README.md`](../bench/README.md))
 parses these lines into per-step phase tables.

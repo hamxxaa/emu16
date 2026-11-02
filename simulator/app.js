@@ -127,7 +127,7 @@ class App {
         reader.onload = (e) => {
             const bytes = new Uint8Array(e.target.result);
             // A .pak is an asset pack for the same-named ROM, not a ROM itself: stash it by basename
-            // so the next boot of that ROM feeds it to the core (Piece B asset streaming).
+            // so the next boot of that ROM feeds it to the core (asset streaming).
             if (file.name.toLowerCase().endsWith('.pak')) {
                 this.assetPacks = this.assetPacks || {};
                 const base = file.name.replace(/\.pak$/i, '');
@@ -177,7 +177,7 @@ class App {
         this.cpu.memory.set(entry.bytes, 0);                   // load ROM at address 0
         this.audio.reset();   // drop any queued audio from whatever ROM was running before
 
-        // Pieces A/B: namespace saves to this game, and feed its asset pack if one was dropped.
+        // Namespace saves to this game, and feed its asset pack if one was dropped.
         const base = entry.name.replace(/\.rom$/i, '');
         this.cpu.setCurrentRom(base);
         this.assetPacks = this.assetPacks || {};
@@ -447,7 +447,7 @@ class App {
         set('stat-ips', this._fmt(this.ips) + '/s');
         set('stat-ipf', this._fmt(this.ipf) + '/f');
         set('stat-budget', this._fmt(this.instructionsPerFrame) + '/f');
-        // Audio (Phase 2 prototype): buffer depth (the real worklet queue, in ms) is the latency
+        // Audio: buffer depth (the real worklet queue, in ms) is the latency
         // knob's effect; underruns is the glitch counter. Watch both while dragging the CPU-budget
         // slider down to stress-test streaming; lower app.audio.setTargetMs(N) to reduce latency.
         set('stat-audio-buffer', this.audio.ready ? `${this.audio.bufferMs}ms` : 'off');

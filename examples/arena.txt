@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 // arena (PPU + pak-loaded, multi-map worlds) — the combat arena, now split across TWO maps
-// ("arena" and "grove") loaded at runtime from the .pak via map_load (lib/map.lib -- see
-// plans/swapping-worldmaps-kojima.md). Each map is painted with tools/pixel_map.py's PNG+legend
+// ("arena" and "grove") loaded at runtime from the .pak via map_load (lib/map.lib).
+// Each map is painted with tools/pixel_map.py's PNG+legend
 // convention, one pixel = one tile, and authored (entries/spawns/warps) via tools/map_set.py.
 // Objects (player, slimes, NPC) are placed from each map's own spawn/entry data -- no compiled-in
 // world[] anymore, no hardcoded spawn coordinates. The two maps connect via one warp: the arena's

@@ -50,7 +50,7 @@ class EmuCore {
         this._romNamesPtr = module.cwrap('emu_rom_names',     'number', []);
         this._pendingRom  = module.cwrap('emu_pending_rom',   'number', []);
         this._targetFps   = module.cwrap('emu_target_fps',    'number', []);
-        // Pieces A/B: save namespacing + asset pack
+        // Save namespacing + asset pack
         this._setCurrentRom = module.cwrap('emu_set_current_rom',   null,     ['string']);
         this._assetBuf      = module.cwrap('emu_asset_buf',         'number', []);
         this._assetCap      = module.cwrap('emu_asset_capacity',    'number', []);

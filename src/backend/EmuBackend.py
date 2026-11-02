@@ -914,7 +914,7 @@ class EmuBackend:
             self.current_instr_index += 1
             return
 
-        # ── M2: Arrays ────────────────────────────────────────────────────────
+        # ── Arrays ────────────────────────────────────────────────────────────
         if op == "def_arr":
             # Reserve data-section space for an array.  No runtime code emitted;
             # the ROM is zero-initialised in the data region.

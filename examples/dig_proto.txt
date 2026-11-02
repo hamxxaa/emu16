@@ -1,6 +1,6 @@
-// examples/dig_proto.txt — Phase 0 THROWAWAY prototype for the "Deeper" digger walkthrough.
+// examples/dig_proto.txt — a throwaway prototype for the "Deeper" digger walkthrough.
 // NOT the tutorial's final source: it exists only to prove the side-view movement FEELS right and
-// that a runtime dig updates render + collision for free. Delete or refactor once Phase 0 closes.
+// that a runtime dig updates render + collision for free.
 //
 // Controls: LEFT/RIGHT walk · A jump · B dig (in the held d-pad direction, or straight down).
 // HUD shows the player's tile row (a depth proxy) and grounded flag for feel-tuning.

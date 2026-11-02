@@ -99,7 +99,7 @@ void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
     while (digitalRead(WIRE_READY) == LOW) {
         if (millis() - t0 > WIRE_TIMEOUT_MS) {
             Serial.println("wire: WARNING READY stuck low (PPU link down?) — sending anyway");
-            break;   // B3 will turn this into a real recovery path
+            break;   // no resync yet: a PPU that boots late misses earlier uploads
         }
     }
     PROF_ADD(P_WAIT, t_wait);

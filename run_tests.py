@@ -11,27 +11,27 @@ ROM_DIR = os.path.join(ROOT, "build", "roms")
 
 TESTS = [
     # (source_file, rom_name, expected_return)
-    # ── M1 regression ──────────────────────────────────────────────────────
+    # ── core language ──────────────────────────────────────────────────────
     ("tests/test_mul.txt",       "test_mul",       42),
     ("tests/test_div.txt",       "test_div",       6),
     ("tests/test_byte.txt",      "test_byte",      300),
     ("tests/test_asm.txt",       "test_asm",       42),
     ("tests/test_asm_loop.txt",  "test_asm_loop",  15),
     ("tests/test_include.txt",   "test_include",   42),
-    # ── M2 new tests ────────────────────────────────────────────────────────
+    # ── arrays, pointers, calls ──────────────────────────────────────────────────
     ("tests/test_hex.txt",       "test_hex",       255),
     ("tests/test_array_int.txt", "test_array_int", 42),
     ("tests/test_array_byte.txt","test_array_byte",7),
     ("tests/test_pointer.txt",   "test_pointer",   99),
     ("tests/test_deref_write.txt","test_deref_write",77),
-    # ── M3 bitwise operators ───────────────────────────────────────────────
+    # ── bitwise operators ──────────────────────────────────────────────────
     ("tests/test_bitand.txt",    "test_bitand",    11),
     ("tests/test_bitor.txt",     "test_bitor",     255),
     ("tests/test_bitxor.txt",    "test_bitxor",    240),
     ("tests/test_bitnot.txt",    "test_bitnot",    255),
     ("tests/test_shift.txt",     "test_shift",     36),
     ("tests/test_logical.txt",   "test_logical",   3),
-    # ── M4 else / else-if + drop do ───────────────────────────────────────────
+    # ── else / else-if ──────────── ───────────────────────────────────────────
     ("tests/test_else.txt",      "test_else",      2),
     ("tests/test_elseif.txt",    "test_elseif",    30),
     # ── Operand-aware codegen regressions (clobber bug class) ──────────────────
@@ -41,38 +41,38 @@ TESTS = [
     ("tests/test_copy_chain.txt",    "test_copy_chain",    114),
     ("tests/test_ptr_3param.txt",    "test_ptr_3param",    56),
     ("tests/test_addr_param.txt",    "test_addr_param",    42),
-    # ── Phase 2: fusion / call-site / DSE ──────────────────────────────────────
+    # ── codegen: fusion / call-site / DSE ──────────────────────────────────────
     ("tests/test_fusion_loop.txt",   "test_fusion_loop",   10),
     ("tests/test_call_perm.txt",     "test_call_perm",      7),
     ("tests/test_dead_store_alias.txt", "test_dead_store_alias", 7),
     ("tests/test_constprop_order.txt", "test_constprop_order", 7),
-    # ── M8: array literals (initialized data baked into the ROM image) ─────────
+    # ── array literals (initialized data baked into the ROM image) ─────────
     ("tests/test_arr_lit_byte.txt",   "test_arr_lit_byte",    3),
     ("tests/test_arr_lit_int.txt",    "test_arr_lit_int",  8738),
     ("tests/test_arr_lit_partial.txt","test_arr_lit_partial", 9),
     ("tests/test_arr_lit_global.txt", "test_arr_lit_global", 13),
     ("tests/test_byte_arr_store_width.txt", "test_byte_arr_store_width", 99),
     ("tests/test_byte_local.txt",     "test_byte_local",     5300),  # byte-array elem -> int local
-    # ── M7: host syscall / interrupt regression (needs --menu so the dev handler is live) ──
+    # ── host syscall / interrupt regression (needs --menu so the dev handler is live) ──
     ("tests/test_syscall_echo.txt",   "test_syscall_echo",   42, ["--menu"]),
-    # ── Piece A/B: save-load + asset-streaming syscalls (handler is always registered now) ──
+    # ── save-load + asset-streaming syscalls (handler is always registered now) ──
     ("tests/test_save_load.txt",      "test_save_load",      396),
     ("tests/test_asset_load.txt",     "test_asset_load",     200),  # auto-packs tests/test_asset_load.manifest
-    # ── Pieces C/D: language features (const, unary minus, %, break/continue, for, strings, structs) ──
+    # ── language features (const, unary minus, %, break/continue, for, strings, structs) ──
     ("tests/test_const.txt",          "test_const",          35),
     ("tests/test_neg.txt",            "test_neg",            3),
     ("tests/test_mod.txt",            "test_mod",            2),
     ("tests/test_break.txt",          "test_break",          18),
     ("tests/test_for.txt",            "test_for",            41),
     ("tests/test_switch.txt",         "test_switch",         427),
-    # ── PPU reboot Phase 0: the command-buffer seam (ppu.lib -> SYSCALL_PPU_SUBMIT -> PPU decode) ──
+    # ── PPU: the command-buffer seam (ppu.lib -> SYSCALL_PPU_SUBMIT -> PPU decode) ──
     ("tests/test_ppu_backdrop.txt",   "test_ppu_backdrop",   1565),
-    # ── PPU reboot Phase 1: bulk upload/DMA into PPU RAM + scroll encoding ──
+    # ── PPU: bulk upload/DMA into PPU RAM + scroll encoding ──
     ("tests/test_ppu_tiles.txt",      "test_ppu_tiles",      264),
     ("tests/test_ppu_dma.txt",        "test_ppu_dma",        16),   # auto-packs tests/test_ppu_dma.manifest
-    # ── PPU reboot Phase 2: OAM sprite encoding ──
+    # ── PPU: OAM sprite encoding ──
     ("tests/test_ppu_sprites.txt",    "test_ppu_sprites",    4178),
-    # ── PPU reboot Phase 3: text-plane/palette encoding + CPU-side tile collision ──
+    # ── PPU: text-plane/palette encoding + CPU-side tile collision ──
     ("tests/test_ppu_text.txt",       "test_ppu_text",       4786),
     ("tests/test_ppu_collide.txt",    "test_ppu_collide",    31),
     # ── event foundation (event.lib: 256 save-backed flags) ──
@@ -85,11 +85,11 @@ TESTS = [
     ("tests/test_class_self.txt",     "test_class_self",     25),
     ("tests/test_class_compose.txt",  "test_class_compose",  303),
     ("tests/test_class_init.txt",     "test_class_init",     43),
-    # ── sprite-lib Phase 5: per-game frame-rate cap syscall ──
+    # ── per-game frame-rate cap syscall ──
     ("tests/test_set_fps.txt",        "test_set_fps",        42),
-    # ── map system (swapping-worldmaps-kojima.md) Phase 3: smoke test for map_load's mechanic ──
+    # ── map system: smoke test for map_load's mechanic ──
     ("tests/test_map_buf_smoke.txt",  "test_map_buf_smoke",  234),
-    # ── map system Phase 6: map_load end-to-end on a real 2-map pak (arena + a 2nd larger map) ──
+    # ── map system: map_load end-to-end on a real 2-map pak (arena + a 2nd larger map) ──
     ("tests/test_map_load.txt",       "test_map_load",       2576),
     # ── APU / music engine: apu.lib's command-stream encoding (raw voices, instrument macros,
     #    vibrato, noise mode, portamento, master volume) + music.lib's sequencer and SFX arbiter ──
@@ -121,7 +121,7 @@ def compile_test(src, rom_name):
 
 def pack_if_manifest(rom_name):
     """If tests/<rom_name>.manifest exists, pack it into build/roms/<rom_name>.pak so the
-    emulator's ASSET_* syscalls can stream it (Piece B asset pipeline)."""
+    emulator's ASSET_* syscalls can stream it."""
     manifest = os.path.join(ROOT, "tests", rom_name + ".manifest")
     if not os.path.exists(manifest):
         return

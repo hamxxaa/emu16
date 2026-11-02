@@ -1,4 +1,4 @@
-// Phase 0 PPU seam: build a PAL(backdrop) command and submit it to the PPU unit, then return a
+// PPU command seam: build a PAL(backdrop) command and submit it to the PPU unit, then return a
 // checksum of the exact bytes emitted. This regression-checks the whole seam end to end on both
 // hosts: ppu.lib compiles, the byte encoder lays out the wire format correctly, the SYSCALL_PPU_SUBMIT
 // port write reaches the host handler, and the handler feeds the PPU (ppu_receive -> PAL decode).

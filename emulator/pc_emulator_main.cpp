@@ -161,7 +161,7 @@ static std::string pc_save_path(uint16_t slot)
     return "saves/" + g_pc_current_rom + "." + std::to_string(slot);
 }
 
-// ---- asset pack (Piece B): lazily load <rom-dir>/<rom>.pak and cache its TOC ----
+// ---- asset pack: lazily load <rom-dir>/<rom>.pak and cache its TOC ----
 static const int HEADER_LEN = 8;   // EPAK header size, mirrors tools/pack_assets.py
 struct PcPakEntry { uint8_t type, w, h; uint32_t offset, length; };
 static std::vector<uint8_t> g_pc_pak;

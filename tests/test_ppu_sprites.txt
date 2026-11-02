@@ -1,4 +1,4 @@
-// Phase 2: OAM shadow + OAM-command encoding. Runs on both hosts (no compose readback — I1), so it
+// OAM shadow + OAM-command encoding. Runs on both hosts (no compose readback — I1), so it
 // checks that oam_set packs each sprite as {pat, x:i16, y:i16, attr} and ppu_emit_oam frames them as
 // one OAM command. The actual compositing (compose_sprites) is verified via the pc_emu checksum.
 //
