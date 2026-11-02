@@ -14,6 +14,7 @@
 #include "storage.h"
 #include "wire.h"        // inter-chip SPI link (two-chip builds)
 #include "selftest.h"    // on-device bring-up diagnostics (DIAG)
+#include "profile.h"     // per-frame phase timing (*_prof envs only)
 
 TFT_eSPI tft = TFT_eSPI();
 
@@ -186,6 +187,7 @@ static inline void     ppu_sink_reset()                                         
 
 static void handle_syscall(uint16_t num)
 {
+    PROF_T0(t_sys);
     uint16_t r1 = cpu_instance.registers[1].word;
     uint16_t r2 = cpu_instance.registers[2].word;
     uint16_t r3 = cpu_instance.registers[3].word;
@@ -354,6 +356,7 @@ static void handle_syscall(uint16_t num)
     default:
         break;
     }
+    PROF_SYSCALL(num, t_sys);
 }
 
 void load_rom_from_flash(const char *filename)
@@ -406,6 +409,9 @@ void load_rom_from_flash(const char *filename)
 
 void setup()
 {
+#ifdef EMU_PROFILE
+    Serial.setTxBufferSize(1024);   // buffer the PROF line instead of blocking the frame on the UART
+#endif
     Serial.begin(115200);
     delay(3000);
     if (selftest_setup()) return;   // a diagnostic (selftest.h DIAG) took over
@@ -478,6 +484,7 @@ static void emu_host_loop()
     t = micros();
     run_frame_instructions();
     uint32_t us_emu = micros() - t;
+    PROF_VM(us_emu);
 
     if (!g_pending_rom.isEmpty())
     {
@@ -516,11 +523,17 @@ static void emu_host_loop()
     // last pushed frame (a pushImage is ~8ms; skipping it on a static screen is a real win).
     t = micros();
     ppu_convert_rgb565(frame_buffer);
+    PROF_ADD(P_CONVERT, t);
+    PROF_T0(t_cmp);
     bool frame_changed = !have_prev_frame ||
         memcmp(frame_buffer, prev_frame_buffer, sizeof(frame_buffer)) != 0;
+    PROF_ADD(P_CMP, t_cmp);
     if (frame_changed)
     {
+        PROF_T0(t_push);
         tft.pushImage(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, frame_buffer);
+        PROF_ADD(P_PUSH, t_push);
+        PROF_COUNT(C_PUSHED, 1);
         memcpy(prev_frame_buffer, frame_buffer, sizeof(frame_buffer));
         have_prev_frame = true;
     }
@@ -539,8 +552,11 @@ static void emu_host_loop()
 #endif
 
     int32_t frame_duration = millis() - frame_start_time;
+    PROF_T0(t_idle);
     if (frame_duration < (int32_t)g_frame_target_ms)
         delay(g_frame_target_ms - frame_duration);
+    PROF_ADD(P_IDLE, t_idle);
+    PROF_FRAME_END();
 }
 #endif  // !WIRE_ROLE_PPU
 
@@ -563,21 +579,38 @@ static void display_setup()
 static void display_loop()
 {
     uint8_t type;
+    PROF_T0(t_wait);
     int n = wire_slave_receive(&type, s_ppu_msg, sizeof(s_ppu_msg));
+    PROF_ADD(P_WAIT, t_wait);
     if (n < 0) return;   // spurious/short transaction, ignore
+    PROF_COUNT(C_MSGS, 1);
+    PROF_COUNT(C_BYTES, (uint32_t)n);
     switch (type)
     {
     case MSG_PPU_CMD:
-        if (ppu_receive(s_ppu_msg, n))   // true iff the stream ended in PRESENT
+    {
+        PROF_T0(t_recv);
+        bool present = ppu_receive(s_ppu_msg, n);   // true iff the stream ended in PRESENT
+        PROF_ADD(P_RECV, t_recv);
+        if (present)
         {
+            PROF_T0(t_conv);
             ppu_convert_rgb565(frame_buffer);
+            PROF_ADD(P_CONVERT, t_conv);
+            PROF_T0(t_push);
             tft.pushImage(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, frame_buffer);
+            PROF_ADD(P_PUSH, t_push);
+            PROF_COUNT(C_PUSHED, 1);
+            PROF_FRAME_END();
         }
         break;
+    }
     case MSG_PPU_WRITE:                  // [addr:2][bytes...] -> PPU RAM
     {
+        PROF_T0(t_write);
         uint16_t addr = (uint16_t)s_ppu_msg[0] | ((uint16_t)s_ppu_msg[1] << 8);
         if (n >= 2) ppu_write(addr, s_ppu_msg + 2, (uint32_t)(n - 2));
+        PROF_ADD(P_WRITE, t_write);
         break;
     }
     case MSG_RESET:

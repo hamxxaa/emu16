@@ -10,6 +10,12 @@
 #include "definitions.h"
 #include <cstring>
 
+#ifdef EMU_PROFILE
+// Firmware-only phase-timing hooks (firmware/src/profile.cpp); no other host defines EMU_PROFILE.
+uint32_t ppu_prof_clock();
+void ppu_prof_compose(uint32_t us);
+#endif
+
 // ── PPU graphics RAM map (one flat array; offsets in the same spirit as definitions.h) ───────────
 //  0x0000  PAT      128*256 = 32768   16x16 full-color patterns (tiles + sprites); idx 0 = backdrop/transparent
 //  0x8000  FONT     128*8   = 1024    8x8 1-bit glyphs (byte/row, MSB left)
@@ -242,7 +248,15 @@ static bool ppu_execute(const uint8_t* b, int len)
             break;
         }
         case 0x06: // PRESENT
+#ifdef EMU_PROFILE
+        {
+            uint32_t t0 = ppu_prof_clock();
             ppu_compose();
+            ppu_prof_compose(ppu_prof_clock() - t0);
+        }
+#else
+            ppu_compose();
+#endif
             return true;
         default:
             // Unknown op: its length is unknown, so we cannot safely resync — stop. With our own

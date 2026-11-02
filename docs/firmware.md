@@ -204,3 +204,15 @@ Drop a compiled `.rom` into `firmware/data/`, `make uploadfs`, and it appears in
 on next boot (or immediately, since `build_rom_list()` re-mounts and re-scans LittleFS on the
 firmware's own boot, not just at flash time). For a two-chip setup the ROMs + `.pak`s live on the
 **`cpu`** board (it owns storage); the `ppu` board holds no game data.
+
+### Measurement builds
+
+Each config has a measurement twin (`single_prof`, `cpu_prof`, `ppu_prof`; `PROFILE=1` on the
+`flash`/`uploadfs`/`flash-cpu`/`flash-ppu` targets). It is the same firmware compiled with
+`EMU_PROFILE`, which times every phase of a frame ([`src/profile.h`](../firmware/src/profile.h)):
+VM, syscalls by kind, compose, convert, the changed-frame check, push and idle on the emulator
+boards; READY wait and SPI transfer on the `cpu` board; message wait, command execution, compose,
+convert and push on the `ppu` board. Once per second every board prints a
+`PROF n=... frame=avg/max vm=avg/max ...` line with each phase's per-frame mean and worst frame.
+Without `EMU_PROFILE` the timers compile away. The benchmark ([`bench/README.md`](../bench/README.md))
+parses these lines into per-step phase tables.

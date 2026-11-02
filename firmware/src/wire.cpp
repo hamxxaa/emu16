@@ -5,6 +5,7 @@
 // and transfer lengths that are a multiple of 4 bytes; .length is in BITS.
 #include <Arduino.h>
 #include "wire.h"
+#include "profile.h"
 
 uint32_t wire_fnv1a(const uint8_t *data, size_t len)
 {
@@ -93,6 +94,7 @@ void wire_master_begin()
 void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
 {
     // Backpressure: don't send while the PPU is mid-compose/push (it holds READY low).
+    PROF_T0(t_wait);
     uint32_t t0 = millis();
     while (digitalRead(WIRE_READY) == LOW) {
         if (millis() - t0 > WIRE_TIMEOUT_MS) {
@@ -100,6 +102,8 @@ void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
             break;   // B3 will turn this into a real recovery path
         }
     }
+    PROF_ADD(P_WAIT, t_wait);
+    PROF_T0(t_xfer);
     int total  = 4 + (int)len;
     int padded = (total + 3) & ~3;                 // 4-byte multiple for SPI-DMA
     if (padded > WIRE_MAX_MSG) padded = WIRE_MAX_MSG;
@@ -116,6 +120,9 @@ void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
     t.tx_buffer = s_tx;
     t.rx_buffer = nullptr;      // fire-and-forget; no response path
     spi_device_transmit(s_dev, &t);
+    PROF_ADD(P_XFER, t_xfer);
+    PROF_COUNT(C_BYTES, (uint32_t)padded);
+    PROF_COUNT(C_MSGS, 1);
 }
 
 void wire_test_setup()
