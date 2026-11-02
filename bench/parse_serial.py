@@ -3,6 +3,7 @@
 
     python bench/parse_serial.py esp32_single.log --config single
     python bench/parse_serial.py esp32_cpu.log    --config cpu
+    python bench/parse_serial.py esp32_ppu.log    --config ppu
 
 The firmware prints one rolling-average line about once per second:
     single:  == FPS n | emulate x, convert+push y (us/frame) ==
@@ -14,6 +15,14 @@ per step plus the final DONE separator, and assigns the lines between consecutiv
 steps in schedule order. The first and last line of each step segment straddle a transition and are
 dropped; the rest are averaged. Lines before the first plateau (boot menu) and after the last (DONE,
 CPU halted) are ignored.
+
+A measurement build (*_prof env) also prints a phase breakdown about once per second, on every
+board including the ppu one (see firmware/src/profile.h):
+    PROF n=<frames> win=<ms> frame=<avg>/<max> vm=<avg>/<max> ... pushed=<n> bytes=<n> msgs=<n>
+PROF lines are segmented the same way -- separators are the plateaus of vm+sys on single/cpu, and of
+the per-frame wall time on ppu (separators run at ~18 fps there) -- and each phase's per-frame mean
+and worst single frame are added to the CSV, with derived columns (decode, PPU busy %, the part of
+the frame no phase covers, VM throughput).
 
 If bench/results/v0.9/pc_emu.csv exists, its instructions/frame are joined in and an effective
 throughput (instructions per emulate-microsecond = M instr/s) is derived per step.
@@ -34,6 +43,17 @@ import gen_schedule  # noqa: E402
 RESULTS = os.path.join(HERE, "results", "v0.9")
 RE_SINGLE = re.compile(r"== FPS (\d+) \| emulate (\d+), convert\+push (\d+) \(us/frame\) ==")
 RE_CPU = re.compile(r"== FPS (\d+) \| emulate (\d+) us/frame ==")
+RE_PROF = re.compile(r"PROF (n=.*)$")
+PHASES = ("frame", "vm", "sys", "submit", "dma", "upload", "load", "wait", "xfer",
+          "recv", "write", "compose", "convert", "cmp", "push", "idle", "print")
+COUNTERS = ("pushed", "bytes", "msgs")
+# Phases that together make up a frame. Nested ones (submit/dma/upload/load inside sys, wait/xfer
+# inside the PPU syscalls, compose inside submit or recv) are left out so nothing counts twice.
+TOP_PHASES = {
+    "single": ("vm", "sys", "convert", "cmp", "push", "idle", "print"),
+    "cpu": ("vm", "sys", "idle", "print"),
+    "ppu": ("wait", "recv", "write", "convert", "push", "print"),
+}
 
 
 def read_lines(path, config):
@@ -51,6 +71,26 @@ def read_lines(path, config):
     return out
 
 
+def read_prof(path):
+    """[{'n': int, 'win': int, '<phase>': (avg, max), '<counter>': int}] in log order."""
+    out = []
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        for raw in f:
+            m = RE_PROF.search(raw.strip())
+            if not m:
+                continue
+            rec = {}
+            for kv in m.group(1).split():
+                k, _, v = kv.partition("=")
+                try:
+                    rec[k] = tuple(int(x) for x in v.split("/")) if "/" in v else int(v)
+                except ValueError:
+                    break
+            if all(p in rec for p in PHASES) and all(c in rec for c in COUNTERS) and rec.get("n"):
+                out.append(rec)
+    return out
+
+
 def detect_config(path):
     with open(path, "r", encoding="utf-8", errors="replace") as f:
         text = f.read()
@@ -58,21 +98,30 @@ def detect_config(path):
         return "single"
     if RE_CPU.search(text):
         return "cpu"
+    if re.search(r"PROF n=", text):
+        return "ppu"
     return None
 
 
-def find_plateaus(lines, sep_frac):
+def prof_signal(rec, config):
+    """The value whose plateaus mark separators in a PROF log."""
+    if config == "ppu":
+        return rec["frame"][0]
+    return rec["vm"][0] + rec["sys"][0]
+
+
+def find_plateaus(signal, sep_frac):
     """Index runs [(start, end_exclusive)] of separator lines, and the threshold used."""
-    emus = [l[1] for l in lines]
+    emus = list(signal)
     top = max(emus)
     plateau = statistics.median([e for e in emus if e >= 0.9 * top])
     thresh = sep_frac * plateau
     runs = []
     i = 0
-    while i < len(lines):
+    while i < len(emus):
         if emus[i] >= thresh:
             j = i
-            while j < len(lines) and emus[j] >= thresh:
+            while j < len(emus) and emus[j] >= thresh:
                 j += 1
             runs.append((i, j))
             i = j
@@ -81,9 +130,9 @@ def find_plateaus(lines, sep_frac):
     return runs, thresh, plateau
 
 
-def segment(lines, sched, sep_frac):
+def segment(signal, sched, sep_frac):
     steps = sched["steps"]
-    runs, thresh, plateau = find_plateaus(lines, sep_frac)
+    runs, thresh, plateau = find_plateaus(signal, sep_frac)
     need = len(steps) + 1
     if len(runs) != need:
         raise SystemExit(
@@ -111,7 +160,7 @@ def mean(v):
 
 
 def analyse(lines, sched, config, sep_frac, pc):
-    segs, thresh, plateau = segment(lines, sched, sep_frac)
+    segs, thresh, plateau = segment([l[1] for l in lines], sched, sep_frac)
     rows = []
     for i, (s, (a, b)) in enumerate(zip(sched["steps"], segs)):
         seg = lines[a:b]
@@ -136,47 +185,107 @@ def analyse(lines, sched, config, sep_frac, pc):
     return rows, thresh, plateau
 
 
-def fields(config):
-    f = ["step", "id", "lines_total", "lines_used", "fps_mean", "fps_min", "fps_max", "emulate_us"]
-    if config == "single":
-        f += ["convert_push_us", "frame_work_us"]
-    return f + ["pc_instr_per_frame", "mips_eff"]
+def analyse_prof(recs, sched, config, sep_frac, pc):
+    """Per step: each phase's mean per-frame time and worst single frame, plus derived columns."""
+    segs, thresh, plateau = segment([prof_signal(r, config) for r in recs], sched, sep_frac)
+    rows = []
+    for i, (s, (a, b)) in enumerate(zip(sched["steps"], segs)):
+        used = recs[a:b][1:-1]
+        row = {"step": i, "id": s["id"], "prof_lines": len(used)}
+        if not used:
+            rows.append(row)
+            continue
+        frames = sum(r["n"] for r in used)
+        row["prof_fps"] = round(1000.0 * frames / sum(r["win"] for r in used), 1)
+        for p in PHASES:
+            row[f"{p}_us"] = mean([r[p][0] for r in used])
+            row[f"{p}_max_us"] = max(r[p][1] for r in used)
+        for c in COUNTERS:
+            row[f"{c}_per_frame"] = round(sum(r[c] for r in used) / frames, 2)
+        row["unaccounted_us"] = round(row["frame_us"] - sum(row[f"{p}_us"] for p in TOP_PHASES[config]), 1)
+        if config == "single":
+            row["decode_us"] = round(row["submit_us"] - row["compose_us"], 1)
+        if config == "ppu":
+            row["decode_us"] = round(row["recv_us"] - row["compose_us"], 1)
+            row["busy_pct"] = round(100.0 * (1 - row["wait_us"] / row["frame_us"]), 1) if row["frame_us"] else ""
+        else:
+            ipf = pc.get(s["id"])
+            row["mips_vm"] = round(ipf / row["vm_us"], 3) if (ipf is not None and row["vm_us"]) else ""
+        rows.append(row)
+    return rows, thresh, plateau
+
+
+def fields(config, with_fps, with_prof):
+    f = ["step", "id"]
+    if with_fps:
+        f += ["lines_total", "lines_used", "fps_mean", "fps_min", "fps_max", "emulate_us"]
+        if config == "single":
+            f += ["convert_push_us", "frame_work_us"]
+        f += ["pc_instr_per_frame", "mips_eff"]
+    if with_prof:
+        f += ["prof_lines", "prof_fps"]
+        for p in PHASES:
+            f += [f"{p}_us", f"{p}_max_us"]
+        f += [f"{c}_per_frame" for c in COUNTERS] + ["unaccounted_us"]
+        if config in ("single", "ppu"):
+            f.append("decode_us")
+        f.append("busy_pct" if config == "ppu" else "mips_vm")
+    return f
 
 
 def main():
     ap = argparse.ArgumentParser(description="Segment an ESP32 serial log of the benchmark into steps.")
     ap.add_argument("log")
-    ap.add_argument("--config", choices=["single", "cpu"], help="log format (default: auto-detect)")
+    ap.add_argument("--config", choices=["single", "cpu", "ppu"], help="log format (default: auto-detect)")
     ap.add_argument("--out", help="CSV path (default bench/results/v0.9/esp32_<config>.csv)")
     ap.add_argument("--schedule", default=gen_schedule.SCHEDULE_JSON)
     ap.add_argument("--pc-csv", default=os.path.join(RESULTS, "pc_emu.csv"))
     ap.add_argument("--sep-frac", type=float, default=0.8,
-                    help="separator threshold as a fraction of the plateau emulate time (default 0.8)")
+                    help="separator threshold as a fraction of the plateau level (default 0.8)")
     args = ap.parse_args()
 
     config = args.config or detect_config(args.log)
     if config is None:
-        sys.exit("no FPS lines found in the log")
+        sys.exit("no FPS or PROF lines found in the log")
     sched = gen_schedule.load_schedule(args.schedule)
-    lines = read_lines(args.log, config)
-    if not lines:
+    pc = load_pc(args.pc_csv)
+    lines = read_lines(args.log, config) if config != "ppu" else []
+    recs = read_prof(args.log)
+    if config != "ppu" and not lines:
         sys.exit(f"no '{config}' FPS lines found in the log")
-    rows, thresh, plateau = analyse(lines, sched, config, args.sep_frac, load_pc(args.pc_csv))
+    if config == "ppu" and not recs:
+        sys.exit("no PROF lines found in the log (flash the ppu_prof env)")
+
+    rows = [{"step": i, "id": s["id"]} for i, s in enumerate(sched["steps"])]
+    if lines:
+        rows, thresh, plateau = analyse(lines, sched, config, args.sep_frac, pc)
+        print(f"{config}: {len(lines)} FPS lines, separator plateau {plateau:.0f} us/frame "
+              f"(threshold {thresh:.0f})")
+    if recs:
+        prof_rows, thresh, plateau = analyse_prof(recs, sched, config, args.sep_frac, pc)
+        for r, pr in zip(rows, prof_rows):
+            r.update(pr)
+        print(f"{config}: {len(recs)} PROF lines, separator plateau {plateau:.0f} us "
+              f"(threshold {thresh:.0f})")
 
     out = args.out or os.path.join(RESULTS, f"esp32_{config}.csv")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields(config), lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fields(config, bool(lines), bool(recs)), lineterminator="\n",
+                           restval="")
         w.writeheader()
         w.writerows(rows)
 
-    print(f"{config}: {len(lines)} FPS lines, separator plateau {plateau:.0f} us/frame "
-          f"(threshold {thresh:.0f})")
     for r in rows:
-        warn = "  (no usable lines)" if r["lines_used"] == 0 else ""
-        extra = f" push {r['convert_push_us']:>8}" if config == "single" else ""
-        print(f"{r['step']:>2} {r['id']:<10} fps {r['fps_mean']:>5} emulate {r['emulate_us']:>8}{extra}"
-              f"  [{r['lines_used']}/{r['lines_total']} lines]{warn}")
+        txt = f"{r['step']:>2} {r['id']:<10}"
+        if lines:
+            warn = "  (no usable lines)" if r["lines_used"] == 0 else ""
+            extra = f" push {r['convert_push_us']:>8}" if config == "single" else ""
+            txt += f" fps {r['fps_mean']:>5} emulate {r['emulate_us']:>8}{extra}{warn}"
+        if recs and r.get("prof_lines"):
+            parts = [f"{p} {r[p + '_us']}" for p in TOP_PHASES[config] if r[p + "_us"]]
+            txt += "  | " + "  ".join(parts) + f"  (rest {r['unaccounted_us']})"
+        print(txt)
     print(f"wrote {out}")
 
 

@@ -85,12 +85,14 @@ $(WASM_OUT): emulator/emu.cpp emulator/ppu.cpp emulator/apu.cpp emulator/emu_was
 # `cd x && y` works in both cmd.exe and sh. Three build configs (firmware/platformio.ini):
 #   single (default) = one-board firmware · cpu / ppu = the two-chip roles.
 # flash/uploadfs/monitor default to `single`; the two-chip role targets are below.
+# PROFILE=1 picks the measurement build of each (single_prof / cpu_prof / ppu_prof).
+PROF_SFX = $(if $(PROFILE),_prof)
 
 flash:
-	cd firmware && $(PIO) run -t upload
+	cd firmware && $(PIO) run -e single$(PROF_SFX) -t upload
 
 uploadfs:
-	cd firmware && $(PIO) run -t uploadfs
+	cd firmware && $(PIO) run -e single$(PROF_SFX) -t uploadfs
 
 monitor:
 	cd firmware && $(PIO) device monitor -b 115200
@@ -98,16 +100,22 @@ monitor:
 # Two-chip roles. Connect ONE board at a time (or pass UPLOAD_PORT=COMx / MON_PORT=COMx).
 # CPU chip = the clone; PPU chip = the original ESP32-S3.
 flash-cpu:
-	cd firmware && $(PIO) run -e cpu -t upload $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
+	cd firmware && $(PIO) run -e cpu$(PROF_SFX) -t upload $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
 
 flash-ppu:
-	cd firmware && $(PIO) run -e ppu -t upload $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
+	cd firmware && $(PIO) run -e ppu$(PROF_SFX) -t upload $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
 
 mon-cpu:
 	cd firmware && $(PIO) device monitor -e cpu -b 115200 $(if $(MON_PORT),-p $(MON_PORT))
 
 mon-ppu:
 	cd firmware && $(PIO) device monitor -e ppu -b 115200 $(if $(MON_PORT),-p $(MON_PORT))
+
+# Record every connected board's serial output at once (two-chip benchmark runs; BOARDS=1 for a
+# single-chip run); Enter stops it.
+# Uses PlatformIO's own Python, which ships pyserial.
+bench-capture:
+	$(dir $(PIO))python.exe bench/capture_serial.py $(if $(BOARDS),--boards $(BOARDS))
 
 # ── Tests ────────────────────────────────────────────────────────────────────
 

@@ -9,21 +9,26 @@
 //              high-emulate / no-push plateau that no measured step reaches.
 //   measured   per frame, in this order: scroll (SET_REG x2), TM_EDIT of `tile` ids, PAL of `pal`
 //              entries, TEXT of `text` cells, `spr` bouncing sprites (OAM), `cpu` burn iterations,
-//              then PRESENT. An axis at 0 emits nothing.
+//              then PRESENT. An axis at 0 emits nothing. Load steps first read one bench.pak asset:
+//              `load_ram` bytes into CPU memory (sys_asset_load) and/or `load_ppu` bytes into unused
+//              PPU pattern slots (sys_ppu_dma), so nothing on screen changes. Kernel steps run
+//              `kern_reps` repetitions of one CPU kernel (kernels.txt) per frame; the step's folded
+//              result is drawn on the next separator, so a miscompile shows up in its checksum.
 // After the last step a final "DONE" separator runs, then main returns N_STEPS (pc_emu: RESULT
 // return=N_STEPS; hardware: the CPU halts and the DONE screen stays up).
 //
 // Build (from the repo root):
-//   python bench/gen_schedule.py
-//   python main.py bench/bench.txt --save-rom bench
+//   python bench/run_pc.py   (also builds bench.pak with tools/pack_assets.py)
 include "../lib/sys.lib";
 include "../lib/ppu.lib";
 include "schedule.gen.txt";
+include "kernels.txt";
 {
     const PAT_SPRITE = 5;        // pattern slots 1..4 = background tiles, 5 = the sprite
     const SPR_MIN    = 8;        // sprite positions are kept in [SPR_MIN, SPR_MAX_*] and drawn at
     const SPR_MAX_X  = 152;      // pos - SPR_MIN, so screen x is 0..144 and y is 0..112 (on screen)
     const SPR_MAX_Y  = 120;
+    const LOAD_PPU_DEST = 0x4000;  // PPU_PAT slots 64..79: never drawn, so load_ppu changes nothing on screen
 
     // 16-entry RGB565 palette, little-endian.
     var byte bench_pal[32] = {
@@ -46,6 +51,7 @@ include "schedule.gen.txt";
     };
 
     var byte scratch[1024];      // boot-time pattern / tilemap staging buffer
+    var byte loadbuf[4096];      // load_ram destination (largest load asset)
 
     var int spx[64];             // sprite positions + velocities (all 64 seeded at boot)
     var int spy[64];
@@ -61,6 +67,9 @@ include "schedule.gen.txt";
     // Current step's parameters, copied out of the st_* arrays once per step.
     var int c_spr; var int c_tile; var int c_scroll; var int c_pal; var int c_text; var int c_cpu;
     var int c_tile_w; var int c_tile_h; var int c_text_w; var int c_text_h;
+    var int c_load_ram; var int c_load_ppu;   // pak asset id + 1, 0 = none
+    var int c_kern; var int c_kreps;          // kernel id (0 = none) + repetitions per frame
+    var int kres;                             // this step's folded kernel results
 
     int lcg_next() {
         lcg = lcg * 25173 + 13849;
@@ -134,6 +143,8 @@ include "schedule.gen.txt";
         while i < 32 { bbuf[i] = i; i = i + 1; }
         bacc = 0;
         scx = 0;
+        kres = 0;
+        kernels_init();
     }
 
     // Pure CPU work: n iterations of an arithmetic + memory loop, no PPU traffic.
@@ -152,6 +163,9 @@ include "schedule.gen.txt";
         c_pal = st_pal[si];       c_text = st_text[si];     c_cpu = st_cpu[si];
         c_tile_w = st_tile_w[si]; c_tile_h = st_tile_h[si];
         c_text_w = st_text_w[si]; c_text_h = st_text_h[si];
+        c_load_ram = st_load_ram[si]; c_load_ppu = st_load_ppu[si];
+        c_kern = st_kern[si]; c_kreps = st_kern_reps[si];
+        kres = 0;
     }
 
     // TM_EDIT: rewrite a w x h block at tilemap (0,0) with ids that shift every frame.
@@ -209,6 +223,8 @@ include "schedule.gen.txt";
     }
 
     void measured_frame(int f) {
+        if c_load_ram > 0 { sys_asset_load(c_load_ram - 1, &loadbuf, 4096); }
+        if c_load_ppu > 0 { sys_ppu_dma(c_load_ppu - 1, LOAD_PPU_DEST); }
         cmd_reset();
         if c_scroll > 0 {
             scx = (scx + c_scroll) & 511;
@@ -219,6 +235,7 @@ include "schedule.gen.txt";
         if c_text > 0 { emit_text(f); }
         if c_spr > 0 { move_sprites(); }
         if c_cpu > 0 { burn(c_cpu); }
+        if c_kern > 0 { kres = kres * 31 + run_kernel(c_kern, c_kreps); }
         ppu_present();
     }
 
@@ -231,6 +248,7 @@ include "schedule.gen.txt";
             sys_ppu_upload(PPU_PAL, &bench_pal, 32);
             tile_clear(0, 0, 20, 16);
             tile_text(1, 7, label, 1);
+            tile_number(1, 9, kres, 6);              // the previous step's kernel result
         } else {
             burn(SEP_BURN);
         }
