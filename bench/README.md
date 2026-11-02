@@ -28,6 +28,7 @@ system still computes the same thing.
 | `parse_serial.py` | Splits saved ESP32 serial logs into steps (one log, or n runs of the same configuration aggregated to medians), then writes `results/v0.9/esp32_<config>.csv`. |
 | `test_parse_serial.py` | Self-test for `parse_serial.py` on synthetic logs of all three boards (no hardware needed). |
 | `plot.py` | Draws every figure from the result CSVs into `results/v0.9/figures/`. |
+| `frame_model.py` | Frame-time model: checks how much of each frame the measured phases explain and predicts unmeasured configurations (DMA push, change detection) into `results/v0.9/frame_model.csv`. |
 | `results/v0.9/` | Baseline CSVs for `v0.9-prototip`. `esp32_cpu_default_build.csv` (+ its raw log in `logs/`) is an earlier two-chip run of the default, non-profiling build over the first 29 steps, kept as the reference for the profiling builds' overhead. |
 
 Everything is stdlib-only Python 3, except `capture_serial.py` (pyserial, which PlatformIO's own
