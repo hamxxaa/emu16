@@ -384,7 +384,7 @@ static void pc_syscall_handler(uint16_t num)
 
 static void print_usage(const char *program_name)
 {
-    std::cerr << "Usage: " << program_name << " --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input <byte>] [--virtual-clock]\n";
+    std::cerr << "Usage: " << program_name << " --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input <byte>] [--virtual-clock] [--row-stats <csv>]\n";
 }
 
 int main(int argc, char **argv)
@@ -394,6 +394,7 @@ int main(int argc, char **argv)
     int frame_limit = 1;
     bool use_menu_handler = false;
     int hold_input = -1;   // --hold-input N: force the INPUT byte to N every frame (headless input sim)
+    fs::path row_stats_path;   // --row-stats F: per frame, which framebuffer rows changed (CSV)
 
     for (int i = 1; i < argc; ++i)
     {
@@ -421,6 +422,10 @@ int main(int argc, char **argv)
         else if (argument == "--virtual-clock")
         {
             g_pc_virtual_clock = true;
+        }
+        else if (argument == "--row-stats" && i + 1 < argc)
+        {
+            row_stats_path = argv[++i];
         }
         else if (argument == "--help" || argument == "-h")
         {
@@ -481,6 +486,16 @@ int main(int argc, char **argv)
 
     std::vector<uint16_t> framebuffer(static_cast<std::size_t>(SCREEN_WIDTH * SCREEN_HEIGHT));
     int completed_frames = 0;
+
+    // --row-stats: compare each presented frame with the previous one row by row. One CSV line per
+    // frame: how many rows differ and the first/last differing row (-1 when nothing changed).
+    std::ofstream row_stats;
+    std::vector<uint16_t> prev_frame(framebuffer.size(), 0);
+    if (!row_stats_path.empty())
+    {
+        row_stats.open(row_stats_path);
+        row_stats << "frame,changed_rows,first_row,last_row\n";
+    }
     int instruction_batches = 0;
 
     // Offline audio render (see save_wav above): pc_emu has no real-time clock, so it renders
@@ -504,6 +519,24 @@ int main(int argc, char **argv)
         present_frame(framebuffer);
         ++completed_frames;
         g_pc_frames_done = completed_frames;
+
+        if (row_stats.is_open())
+        {
+            int changed = 0, first = -1, last = -1;
+            for (int y = 0; y < SCREEN_HEIGHT; ++y)
+            {
+                const uint16_t *a = &framebuffer[static_cast<std::size_t>(y * SCREEN_WIDTH)];
+                const uint16_t *b = &prev_frame[static_cast<std::size_t>(y * SCREEN_WIDTH)];
+                if (std::memcmp(a, b, SCREEN_WIDTH * sizeof(uint16_t)) != 0)
+                {
+                    ++changed;
+                    if (first < 0) first = y;
+                    last = y;
+                }
+            }
+            row_stats << completed_frames << ',' << changed << ',' << first << ',' << last << '\n';
+            prev_frame = framebuffer;
+        }
 
         int n = apu_base;
         apu_carry += apu_rem;

@@ -25,6 +25,10 @@ Predictions (columns of frame_model.csv, all in us):
                   T = max(vm + sys + convert, push); unchanged frames T = vm + sys - compose.
     two_d3        D3 on the ppu board: unchanged frames drop compose, convert and push from
                   ppu_busy; changing frames are as measured.
+    two_d1a       DMA push on the ppu board (D1.a): the ppu board pushes every frame, and the push
+                  overlaps the next frame's receive/compose/convert,
+                  ppu_busy = max(ppu_busy - push, push).
+    two_d1a_d3    D1.a plus D3: changing frames as two_d1a, unchanged frames as two_d3.
 Stdlib only.
 """
 import argparse
@@ -35,8 +39,9 @@ import statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_RESULTS = os.path.join(HERE, "results", "v0.9")
 PUSH_THRESHOLD_US = 1000   # a step with less push time than this never pushes (unchanged screen)
+TIE_US = 200.0             # predictions closer than this count as equal (the phases' unexplained part)
 FIELDS = ["step", "id", "screen", "single", "single_model", "two", "two_model",
-          "single_d1", "single_d1_d3", "two_d3"]
+          "single_d1", "single_d1_d3", "two_d3", "two_d1a", "two_d1a_d3"]
 
 
 def read(results, name):
@@ -56,6 +61,7 @@ def model_step(s, c, p):
     cpu_busy = num(c, "work_us") - num(c, "wait_us")
     ppu_busy = num(p, "busy_us")
     ppu_static = ppu_busy - num(p, "compose_us") - num(p, "convert_us") - num(p, "push_us")
+    ppu_dma = max(ppu_busy - num(p, "push_us"), num(p, "push_us"))
     return {
         "screen": "changes" if changes else "static",
         "single": num(s, "work_us"),
@@ -65,6 +71,8 @@ def model_step(s, c, p):
         "single_d1": max(vm + sys_ + conv + cmp_, push) if changes else vm + sys_ + conv + cmp_,
         "single_d1_d3": max(vm + sys_ + conv, push) if changes else vm + sys_ - comp,
         "two_d3": max(cpu_busy, ppu_busy if changes else ppu_static),
+        "two_d1a": max(cpu_busy, ppu_dma),
+        "two_d1a_d3": max(cpu_busy, ppu_dma if changes else ppu_static),
     }
 
 
@@ -99,8 +107,12 @@ def main():
               f"largest unexplained {max(gaps):.0f} us")
     faster = [r["id"] for r in rows if r["single"] < r["two"]]
     print(f"measured: single faster in {len(faster)}/{len(rows)} steps ({', '.join(faster)})")
-    dma = [r["id"] for r in rows if r["single_d1_d3"] < r["two_d3"]]
-    print(f"predicted: single D1+D3 faster than two-chip D3 in {len(dma)}/{len(rows)} steps")
+    for other in ("two_d3", "two_d1a_d3"):
+        diff = [r[other] - r["single_d1_d3"] for r in rows]
+        tie = sum(abs(d) <= TIE_US for d in diff)
+        single_wins = sum(d > TIE_US for d in diff)
+        print(f"predicted single D1+D3 vs {other}: single faster {single_wins}, two faster "
+              f"{len(rows) - tie - single_wins}, within {TIE_US:.0f} us {tie}")
     print(f"wrote {out}")
 
 

@@ -28,7 +28,7 @@ writes them to `<output-dir>/ophist.txt` at exit (`op <opcode> <count>` and
 ## CLI
 
 ```
-pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input N] [--virtual-clock] [--help]
+pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold-input N] [--virtual-clock] [--row-stats <csv>] [--help]
 ```
 
 | Flag | Default | Meaning |
@@ -39,6 +39,7 @@ pc_emu.exe --rom <path> [--output-dir <dir>] [--frames <count>] [--menu] [--hold
 | `--menu` | off | Register the ROM-listing/loading syscall cases (1-3) against `build/roms/*.rom`, mimicking the firmware's boot-menu behavior. Without it, cases 1-3 are no-ops (empty list) — fine for a single-ROM headless test, not for exercising `examples/menu.txt` itself. |
 | `--hold-input N` | none | Force the guest `INPUT` byte to `N` (accepts `0x`-prefixed hex) every frame — a headless stand-in for holding a button, e.g. `--hold-input 4` = RIGHT held, useful for proving a camera scrolls without a real input device. |
 | `--virtual-clock` | off | Make the `TIME` syscall return completed frames × 1000/60 ms instead of wall-clock time since start. ROMs that read the clock (animation timing, random seeds) then run identically on every invocation; the benchmark uses it so its game measurements are reproducible. |
+| `--row-stats <csv>` | off | After every frame, compare the framebuffer with the previous frame row by row and append `frame,changed_rows,first_row,last_row` to the CSV (`-1` rows when nothing changed). Output only; the emulation is unchanged. `bench/row_change.py` uses it. |
 | `--help` / `-h` | | Print usage and exit. |
 
 The syscall handler (`pc_syscall_handler` in `pc_emulator_main.cpp`) is registered **unconditionally**
