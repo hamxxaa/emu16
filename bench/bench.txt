@@ -3,7 +3,7 @@
 // generates exactly the per-frame PPU traffic and CPU work each step asks for. No input, no clock,
 // fixed seeds: every run is identical on every host.
 //
-// Each step = SEP_FRAMES of separator + STEP_FRAMES measured:
+// Each step = SEP_FRAMES of separator + st_frames[step] measured:
 //   separator  static screen showing the step label (drawn on its first frame only) + a fixed CPU
 //              burn of SEP_BURN loop iterations, so it shows up in the ESP32 serial log as a
 //              high-emulate / no-push plateau that no measured step reaches.
@@ -12,13 +12,19 @@
 //              then PRESENT. An axis at 0 emits nothing. Load steps first read one bench.pak asset:
 //              `load_ram` bytes into CPU memory (sys_asset_load) and/or `load_ppu` bytes into unused
 //              PPU pattern slots (sys_ppu_dma), so nothing on screen changes. Kernel steps run
-//              `kern_reps` repetitions of one CPU kernel (kernels.txt) per frame; the step's folded
-//              result is drawn on the next separator, so a miscompile shows up in its checksum.
+//              `kern_reps` repetitions of one CPU kernel (kernels.txt) per frame; every kernel output
+//              goes into a 32-bit digest that the next separator draws in hex, so a miscompile shows
+//              up in that frame's checksum.
+// The frame-rate cap is lifted (sys_set_fps(1000)): each frame takes exactly as long as its work, so
+// timing differences below 16 ms are not hidden by the pacing delay.
+// layout_pad.gen.txt comes first so its (normally empty) padding array shifts every global; see
+// run_pc.py --layout-test.
 // After the last step a final "DONE" separator runs, then main returns N_STEPS (pc_emu: RESULT
 // return=N_STEPS; hardware: the CPU halts and the DONE screen stays up).
 //
 // Build (from the repo root):
 //   python bench/run_pc.py   (also builds bench.pak with tools/pack_assets.py)
+include "layout_pad.gen.txt";
 include "../lib/sys.lib";
 include "../lib/ppu.lib";
 include "schedule.gen.txt";
@@ -69,7 +75,7 @@ include "kernels.txt";
     var int c_tile_w; var int c_tile_h; var int c_text_w; var int c_text_h;
     var int c_load_ram; var int c_load_ppu;   // pak asset id + 1, 0 = none
     var int c_kern; var int c_kreps;          // kernel id (0 = none) + repetitions per frame
-    var int kres;                             // this step's folded kernel results
+    var byte hexbuf[6];                       // scratch for tile_hex4
 
     int lcg_next() {
         lcg = lcg * 25173 + 13849;
@@ -143,7 +149,7 @@ include "kernels.txt";
         while i < 32 { bbuf[i] = i; i = i + 1; }
         bacc = 0;
         scx = 0;
-        kres = 0;
+        dg_reset();
         kernels_init();
     }
 
@@ -165,7 +171,7 @@ include "kernels.txt";
         c_text_w = st_text_w[si]; c_text_h = st_text_h[si];
         c_load_ram = st_load_ram[si]; c_load_ppu = st_load_ppu[si];
         c_kern = st_kern[si]; c_kreps = st_kern_reps[si];
-        kres = 0;
+        dg_reset();
     }
 
     // TM_EDIT: rewrite a w x h block at tilemap (0,0) with ids that shift every frame.
@@ -235,8 +241,21 @@ include "kernels.txt";
         if c_text > 0 { emit_text(f); }
         if c_spr > 0 { move_sprites(); }
         if c_cpu > 0 { burn(c_cpu); }
-        if c_kern > 0 { kres = kres * 31 + run_kernel(c_kern, c_kreps); }
+        if c_kern > 0 { run_kernel(c_kern, c_kreps); }
         ppu_present();
+    }
+
+    // Write v as 4 uppercase hex digits at text cell (cx, cy).
+    void tile_hex4(int cx, int cy, int v, int color) {
+        var int i; var int d;
+        i = 0;
+        while i < 4 {
+            d = (v >> (12 - i * 4)) & 15;
+            if d < 10 { hexbuf[i] = 48 + d; } else { hexbuf[i] = 55 + d; }
+            i = i + 1;
+        }
+        hexbuf[4] = 0;
+        tile_text(cx, cy, &hexbuf, color);
     }
 
     // One separator frame. The first frame restores the palette, clears the text plane and draws
@@ -248,7 +267,8 @@ include "kernels.txt";
             sys_ppu_upload(PPU_PAL, &bench_pal, 32);
             tile_clear(0, 0, 20, 16);
             tile_text(1, 7, label, 1);
-            tile_number(1, 9, kres, 6);              // the previous step's kernel result
+            tile_hex4(1, 9, dg_hi, 6);               // the previous step's 32-bit kernel digest
+            tile_hex4(5, 9, dg_lo, 6);
         } else {
             burn(SEP_BURN);
         }
@@ -266,16 +286,18 @@ include "kernels.txt";
 
     int main() {
         var int si; var int f;
+        sys_set_fps(1000);
         boot();
         si = 0;
         while si < N_STEPS {
             separator(&st_label + si * LABEL_BYTES);
             load_step(si);
             f = 0;
-            while f < STEP_FRAMES {
+            while f < st_frames[si] {
                 measured_frame(f);
                 f = f + 1;
             }
+            if c_kern > 0 { kernel_state_digest(c_kern); }   // after the measured frames
             si = si + 1;
         }
         separator("DONE");

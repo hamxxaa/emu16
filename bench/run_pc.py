@@ -56,7 +56,11 @@ BATCH_CAP = 100000
 ESP32_INSTR_PER_S = 1_900_000                 # measured VM throughput (experiments/REPORT.md)
 BUDGET_60FPS = ESP32_INSTR_PER_S // 60        # ~31.6k instr/frame
 EMU_SRCS = ["emulator/emu.cpp", "emulator/ppu.cpp", "emulator/apu.cpp", "emulator/pc_emulator_main.cpp"]
-BENCH_FILES = ["bench.txt", "kernels.txt", "schedule.gen.txt", "schedule.json", "gen_schedule.py"]
+BENCH_FILES = ["bench.txt", "kernels.txt", "schedule.gen.txt", "layout_pad.gen.txt", "schedule.json",
+               "gen_schedule.py"]
+CODE_START = 0x8000                           # EmuBackend.CODE_START_ADDRESS
+DATA_START = 0x0008                           # EmuBackend.DATA_START_ADDRESS
+LAYOUT_PADS = (1, 2, 64, 1000)                # --layout-test: bytes of padding before every global
 
 # Opcode mnemonics by opcode number (emulator/emu.cpp).
 OPCODES = ("NOP", "HLT", "LDI_LO", "LDI_HI", "LDI", "STRI", "STR", "LDR", "MOV", "ADD", "SUB", "AND",
@@ -114,16 +118,29 @@ def build_pc_emu(wt, rebuild, src=None):
     return exes
 
 
-def compile_rom(wt):
-    gen_schedule.main_write()
+def compile_rom(wt, pad=0):
+    """Compile the benchmark (with `pad` bytes of layout padding) and pack its pak; returns the ROM path."""
+    gen_schedule.main_write(pad=pad)
     dst = os.path.join(wt, "bench")
     os.makedirs(dst, exist_ok=True)
     for f in BENCH_FILES:
         shutil.copy2(os.path.join(HERE, f), os.path.join(dst, f))
-    run([sys.executable, "main.py", "bench/bench.txt", "--save-rom", "bench"], wt)
+    name = "bench" if pad == 0 else f"bench_pad{pad}"
+    run([sys.executable, "main.py", "bench/bench.txt", "--save-rom", name], wt)
     manifest = gen_schedule.write_pak_sources(os.path.join(wt, "build", "bench_pak"))
-    run([sys.executable, "tools/pack_assets.py", manifest, os.path.join("build", "roms", "bench")], wt)
-    return os.path.join(wt, "build", "roms", "bench.rom")
+    run([sys.executable, "tools/pack_assets.py", manifest, os.path.join("build", "roms", name)], wt)
+    if pad:
+        gen_schedule.write_layout_pad(0)                 # leave the sources as the default build
+    return os.path.join(wt, "build", "roms", name + ".rom")
+
+
+def rom_sizes(name, rom):
+    """ROM image size split: CODE starts at 0x8000; DATA's initialized part ends at its last nonzero byte."""
+    data = open(rom, "rb").read()
+    head = data[:CODE_START]
+    last = max((i for i in range(DATA_START, len(head)) if head[i]), default=DATA_START - 1)
+    return {"target": name, "rom_bytes": len(data), "code_bytes": max(0, len(data) - CODE_START),
+            "data_init_bytes": last + 1 - DATA_START}
 
 
 def compile_games(wt):
@@ -318,6 +335,7 @@ FIELDS = ["step", "id", "spr", "tile", "scroll", "pal", "text", "cpu", "load_ram
 GAME_FIELDS = ["game", "warmup_frames", "frames", "batches", "halted", "instr_total", "instr_per_frame",
                "pct_of_60fps_budget", "checksum"]
 OP_FIELDS = ["scope", "kind", "first", "second", "count", "per_frame", "share_pct"]
+SIZE_FIELDS = ["target", "rom_bytes", "code_bytes", "data_init_bytes"]
 
 
 def write_csv(path, fields, rows):
@@ -346,6 +364,32 @@ def opcode_rows(hists):
     return out
 
 
+def layout_test(wt, exe, sched, rows, scratch, jobs):
+    """Recompile the benchmark with padding in front of every global and check that every step's
+    observable outputs (checksum, result_checksum) are unchanged. Returns a list of mismatches."""
+    bad = []
+    bounds = gen_schedule.boundaries(sched)
+    for pad in LAYOUT_PADS:
+        rom = compile_rom(wt, pad)
+        emu = Emu(exe, rom, os.path.join(scratch, f"pad{pad}"))
+        os.makedirs(emu.scratch, exist_ok=True)
+        boot_extra = 0
+        while emu.delta(boot_extra + 1) == BATCH_CAP:
+            boot_extra += 1
+        wanted = []
+        for _, me in bounds:
+            wanted += [me + boot_extra, me + boot_extra + 1]
+        emu.prefetch(wanted, jobs)
+        n_bad = 0
+        for r, (_, me) in zip(rows, bounds):
+            got = (emu.at(me + boot_extra)["checksum"], emu.at(me + boot_extra + 1)["checksum"])
+            if got != (r["checksum"], r["result_checksum"]):
+                bad.append(f"pad {pad}: {r['id']}: {got} != {(r['checksum'], r['result_checksum'])}")
+                n_bad += 1
+        print(f"layout test: pad {pad:>4} bytes -> {len(rows) - n_bad}/{len(rows)} steps unchanged")
+    return bad
+
+
 def check_expect(rows, ref_path):
     """List of mismatches between this run's checksums and a reference pc_emu.csv, per step id."""
     with open(ref_path, newline="", encoding="utf-8") as f:
@@ -370,6 +414,9 @@ def main():
     ap.add_argument("--no-games", action="store_true", help="skip the real-game measurements")
     ap.add_argument("--emu-src", help="build pc_emu from this checkout's emulator/ instead of the tag's "
                     "(the result is no longer a pure tag measurement; for trying instrumentation changes)")
+    ap.add_argument("--layout-test", action="store_true",
+                    help=f"also recompile with {LAYOUT_PADS} bytes of padding before every global and check "
+                         "that no observable output changes")
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     args = ap.parse_args()
 
@@ -394,25 +441,44 @@ def main():
         print(f"{r['step']:>2} {r['id']:<12} {r['instr_per_frame']:>11} {r['net_per_frame']:>9} "
               f"{r['pct_of_60fps_budget']:>6}% {r['cmd_bytes']:>6}{mark}{rep}")
 
+    sizes = [rom_sizes("bench", rom)]
     if not args.no_games:
         groms = compile_games(wt)
         grows, ghists = measure_games(exe, hexe, groms, scratch, args.jobs)
         hists += ghists
+        sizes += [rom_sizes(name, path) for name, path in groms.items()]
         write_csv(os.path.join(args.out_dir, "pc_games.csv"), GAME_FIELDS, grows)
         for g in grows:
             print(f"game {g['game']:<12} {g['instr_per_frame']:>9} instr/frame  {g['pct_of_60fps_budget']:>6}%"
                   f"  ({g['batches']} batches over {g['frames']} frames)")
     write_csv(os.path.join(args.out_dir, "opcodes.csv"), OP_FIELDS, opcode_rows(hists))
+    write_csv(os.path.join(args.out_dir, "rom_sizes.csv"), SIZE_FIELDS, sizes)
+    for z in sizes:
+        print(f"size {z['target']:<12} rom {z['rom_bytes']:>6} B  code {z['code_bytes']:>6} B  "
+              f"initialized data {z['data_init_bytes']:>6} B")
     print(f"wrote {args.out_dir}")
 
+    failed = False
+    if args.layout_test:
+        bad = layout_test(wt, exe, sched, rows, scratch, args.jobs)
+        if bad:
+            print(f"{len(bad)} layout-dependent output(s):")
+            for b in bad:
+                print("   ", b)
+            failed = True
+        else:
+            print("layout test passed: no observable output depends on where globals are placed")
     if args.expect:
         bad = check_expect(rows, args.expect)
         if bad:
             print(f"{len(bad)} checksum mismatch(es) against {args.expect}:")
             for b in bad:
                 print("   ", b)
-            sys.exit(1)
-        print(f"all checksums match {args.expect}")
+            failed = True
+        else:
+            print(f"all checksums match {args.expect}")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

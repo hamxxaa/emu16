@@ -56,7 +56,7 @@ void prof_report()
     uint32_t nowms = millis();
     if (s_win_t0 == 0) s_win_t0 = nowms;
     uint32_t win = nowms - s_win_t0;
-    if (win < 1000 || s_frames == 0) return;
+    if (win < PROF_WINDOW_MS || s_frames == 0) return;
 
     uint32_t t0 = micros();
     char line[512];

@@ -25,7 +25,7 @@ import parse_serial  # noqa: E402
 INSTR_PER_US = 1.9          # ~1.9 M instr/s
 CONVERT_US = 780
 PUSH_US = 9350
-FRAME_TARGET_US = 16000
+FRAME_TARGET_US = 1000      # the benchmark lifts the frame-rate cap (sys_set_fps(1000))
 TOLERANCE = 0.05
 
 
@@ -51,8 +51,8 @@ def frames_of(sched, pc):
             yield None, (22000 if f == 0 else sep_steady), 0, f == 0
         if s is None:
             return
-        for _ in range(sched["step_frames"]):
-            yield i, pc[s["id"]], s["spr"], not static(s)
+        for _ in range(s["frames"]):
+            yield i, pc[s["id"]] + load_us(s) * INSTR_PER_US, s["spr"], not static(s)   # a load is host time on the emulate line
 
 
 def simulate(config, sched, pc, seed):
@@ -92,13 +92,14 @@ def simulate(config, sched, pc, seed):
 
 def expected(config, sched, pc):
     static = lambda s: not (s["spr"] or s["tile"] or s["scroll"] or s["pal"] or s["text"])
-    return {s["id"]: frame_model(config, pc[s["id"]], s["spr"], not static(s))[0] for s in sched["steps"]}
+    return {s["id"]: frame_model(config, pc[s["id"]] + load_us(s) * INSTR_PER_US, s["spr"], not static(s))[0]
+            for s in sched["steps"]}
 
 
 def load_us(s):
     """Model of one load step's per-frame pak read (both load kinds)."""
     size = s["load_ram"] or s["load_ppu"]
-    return 300 + size // 2 if size else 0
+    return 31000 + size // 10 if size else 0        # v0.9: the pak is reopened on every load
 
 
 def prof_frames(config, sched, pc):
@@ -110,7 +111,7 @@ def prof_frames(config, sched, pc):
         plan += [(None, 22000 if f == 0 else sep_steady, 0, f == 0, 0) for f in range(sched["sep_frames"])]
         if s is None:
             break
-        plan += [(i, pc[s["id"]], s["spr"], not static(s), load_us(s))] * sched["step_frames"]
+        plan += [(i, pc[s["id"]], s["spr"], not static(s), load_us(s))] * s["frames"]
     plan += [(None, 0, 0, False, 0)] * 400
     for _, instr, spr, changed, load in plan:
         vm = instr / INSTR_PER_US
@@ -169,7 +170,7 @@ def simulate_prof(config, sched, pc, seed):
             v = ph.get(p, 0)
             win["sum"][p] = win["sum"].get(p, 0) + v
             win["max"][p] = max(win["max"].get(p, 0), v)
-        if now_ms - win["t0"] >= 1000:
+        if now_ms - win["t0"] >= 250:            # PROF_WINDOW_MS
             body = " ".join(f"{p}={win['sum'][p] // win['n']}/{win['max'][p]}" for p in parse_serial.PHASES)
             out.append(f"PROF n={win['n']} win={now_ms - win['t0']} {body} pushed={win['pushed']} bytes=0 msgs=0")
             win.update(t0=now_ms, n=0, sum={}, max={}, pushed=0)
@@ -186,7 +187,7 @@ def expected_prof(config, sched, pc):
     for s in sched["steps"]:
         f += sep
         exp[s["id"]] = (key, frames[f + 5][key])
-        f += sched["step_frames"]
+        f += s["frames"]
     return exp
 
 
@@ -222,6 +223,41 @@ def check_prof(tmp, sched, pc):
             print("   ", b)
         failures += status == "FAIL"
     return failures
+
+
+def check_multi_run(tmp, sched, pc):
+    """Three cpu-board PROF logs with different noise must aggregate to per-step medians within 5%."""
+    import csv
+    logs = []
+    for seed in (21, 22, 23):
+        log = os.path.join(tmp, f"synthetic_multi_{seed}.log")
+        with open(log, "w", encoding="utf-8") as f:
+            f.write(simulate_prof("cpu", sched, pc, seed=seed))
+        logs.append(log)
+    out = os.path.join(tmp, "esp32_multi.csv")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "parse_serial.py"), *logs,
+                        "--config", "cpu", "--out", out], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"[multi-run] parse_serial failed:\n{r.stdout}{r.stderr}")
+        return 1
+    with open(out, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    bad = []
+    for row, (sid, (key, want)) in zip(rows, expected_prof("cpu", sched, pc).items()):
+        if row["runs"] != "3":
+            bad.append(f"{sid}: runs={row['runs']}")
+            continue
+        got, lo, hi = float(row["vm_us"]), float(row["vm_us_min"]), float(row["vm_us_max"])
+        if not lo <= got <= hi:
+            bad.append(f"{sid}: median {got} outside [{lo}, {hi}]")
+        if abs(got - want) > TOLERANCE * max(want, 200):
+            bad.append(f"{sid}: vm median {got:.0f} us, model {want:.0f} us")
+    runs_file = out.replace(".csv", "_runs.csv")
+    status = "PASS" if not bad and len(rows) == len(sched["steps"]) and os.path.exists(runs_file) else "FAIL"
+    print(f"[multi-run] 3 logs aggregated over {len(rows)} steps, {status}")
+    for b in bad[:10]:
+        print("   ", b)
+    return status == "FAIL"
 
 
 def main():
@@ -260,6 +296,7 @@ def main():
                 print("   ", b)
             failures += status == "FAIL"
         failures += check_prof(tmp, sched, pc)
+        failures += check_multi_run(tmp, sched, pc)
     sys.exit(1 if failures else 0)
 
 

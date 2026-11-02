@@ -1,6 +1,13 @@
 // CPU kernels for the benchmark's `kern` axis. Each kernel stresses one code pattern that compiler
-// and VM optimizations target, runs `n` repetitions, and returns a value that depends on every
-// repetition (so no optimization can drop the work, and a miscompile changes the result).
+// and VM optimizations target and runs `n` repetitions. Every kernel folds ALL of its outputs (its
+// return value and every array or struct it writes) into a 32-bit digest, so no optimization can
+// drop the work and a miscompile anywhere in a kernel's output changes the digest. bench.txt draws
+// the digest on the next separator screen, where the framebuffer checksum picks it up.
+//
+// Address independence: no kernel output is derived from an address or from uninitialized memory,
+// so the digest depends only on what the program computes, not on where the compiler places data.
+// run_pc.py --layout-test checks this by shifting every global and comparing the digests.
+//
 // run_kernel(id, n) dispatches by the kernel ids gen_schedule.py assigns (KERNELS there).
 {
     var int karr[64];                                          // NEST grid, SORT array
@@ -10,6 +17,25 @@
     var byte kbytes_b[32];
     struct KBody { int x; int y; int vx; int vy; }
     var KBody kb[16];
+
+    // 32-bit digest as two 16-bit lanes, each an FNV-style multiply-xor over 16-bit words.
+    var int dg_lo;
+    var int dg_hi;
+
+    void dg_reset() {
+        dg_lo = 0x9DC5;
+        dg_hi = 0x811C;
+    }
+
+    void dg_add(int v) {
+        dg_lo = (dg_lo ^ v) * 403;
+        dg_hi = (dg_hi ^ dg_lo ^ (v >> 3)) * 435;
+    }
+
+    void dg_add_words(int arr, int count) {        // fold `count` ints starting at address arr
+        var int i;
+        for (i = 0; i < count; i = i + 1) { dg_add(*(arr + i * 2)); }
+    }
 
     void kernels_init() {
         var int j;
@@ -177,7 +203,8 @@
         return s;
     }
 
-    // SORT: fill 32 ints from an LCG, then insertion-sort them (mixed real-code workload).
+    // SORT: fill 32 ints from an LCG, then insertion-sort them (mixed real-code workload). Every
+    // sorted array is folded into the digest, so a single misplaced element changes it.
     int k_sort(int n) {
         var int s; var int r; var int j; var int k; var int key; var int x;
         s = 0; x = 777;
@@ -195,45 +222,67 @@
                 }
                 karr[k] = key;
             }
+            dg_add_words(&karr, 32);
             s = s + karr[0] + karr[31];
         }
         return s;
     }
 
-    // AABB: all-pairs overlap tests of 16 boxes, as a collision pass would do.
+    // AABB: all-pairs overlap tests of 16 boxes, as a collision pass would do. The overlap count per
+    // box goes into the digest, not just the total.
     int k_aabb(int n) {
-        var int s; var int r; var int a; var int b;
+        var int s; var int r; var int a; var int b; var int hits;
         var int ax; var int ay; var int aw; var int ah;
         s = 0;
         for (r = 0; r < n; r = r + 1) {
             for (a = 0; a < 16; a = a + 1) {
                 ax = kbox[a * 4] + (r & 7); ay = kbox[a * 4 + 1];
                 aw = kbox[a * 4 + 2]; ah = kbox[a * 4 + 3];
+                hits = 0;
                 for (b = a + 1; b < 16; b = b + 1) {
                     if (ax < kbox[b * 4] + kbox[b * 4 + 2]) && (kbox[b * 4] < ax + aw) && (ay < kbox[b * 4 + 1] + kbox[b * 4 + 3]) && (kbox[b * 4 + 1] < ay + ah) {
-                        s = s + 1;
+                        hits = hits + 1;
                     }
                 }
+                dg_add(hits);
+                s = s + hits;
             }
         }
         return s;
     }
 
-    int run_kernel(int id, int n) {
-        switch (id) {
-            case 1: return k_loop(n);
-            case 2: return k_nest(n);
-            case 3: return k_call(n);
-            case 4: return k_recur(n);
-            case 5: return k_sw_dense(n);
-            case 6: return k_sw_sparse(n);
-            case 7: return k_sw_small(n);
-            case 8: return k_math(n);
-            case 9: return k_mem(n);
-            case 10: return k_branch(n);
-            case 11: return k_sort(n);
-            case 12: return k_aabb(n);
-            default: return 0;
+    // Folds the arrays a kernel keeps state in (NEST's grid, MEM's structs and byte copy) into the
+    // digest. Their state accumulates over the whole step, so bench.txt calls this once at the step's
+    // end, outside the measured frames.
+    void kernel_state_digest(int id) {
+        var int j;
+        if id == 2 { dg_add_words(&karr, 64); }
+        if id == 9 {
+            for (j = 0; j < 16; j = j + 1) {
+                dg_add(kb[j].x); dg_add(kb[j].y); dg_add(kb[j].vx); dg_add(kb[j].vy);
+            }
+            for (j = 0; j < 32; j = j + 1) { dg_add(kbytes_b[j]); }
         }
+    }
+
+    // Runs kernel `id` and folds its return value into the digest.
+    void run_kernel(int id, int n) {
+        var int r;
+        switch (id) {
+            case 1: r = k_loop(n);
+            case 2: r = k_nest(n);
+            case 3: r = k_call(n);
+            case 4: r = k_recur(n);
+            case 5: r = k_sw_dense(n);
+            case 6: r = k_sw_sparse(n);
+            case 7: r = k_sw_small(n);
+            case 8: r = k_math(n);
+            case 9: r = k_mem(n);
+            case 10: r = k_branch(n);
+            case 11: r = k_sort(n);
+            case 12: r = k_aabb(n);
+            default: r = 0;
+        }
+        dg_add(r);
     }
 }
