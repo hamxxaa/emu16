@@ -105,6 +105,8 @@ TOOL_TESTS = [
     "tests/test_pixel_map.py",
     "tests/test_map_set.py",
     "tests/test_mml.py",
+    "tests/test_build_game.py",
+    "tests/test_shipped_roms.py",
 ]
 
 
@@ -161,7 +163,8 @@ def run_test(rom_name, emu_args=()):
 
 
 def run_tool_tests():
-    """Run the stdlib-only tool tests (PNG reader, asset importer). Returns True if all pass."""
+    """Run the stdlib-only tool tests (asset tools, the game build, the shipped ROMs). Returns True
+    if all pass."""
     ok = True
     for path in TOOL_TESTS:
         result = subprocess.run([sys.executable, path], capture_output=True, text=True, cwd=ROOT)
