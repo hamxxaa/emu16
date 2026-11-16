@@ -11,9 +11,9 @@ include "../../lib/anim.lib";
 include "../../lib/platform.lib";
 include "../../lib/apu.lib";
 include "../../lib/music.lib";
-include "deeper_assets.gen.txt";
-include "deeper_map.gen.txt";        // the mine: world[] / MAP_W / MAP_H / tile_flags[] (ore + lava baked in)
-include "deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W / SURF_MAP_H
+include "generated/deeper_assets.gen.txt";
+include "generated/deeper_map.gen.txt";        // the mine: world[] / MAP_W / MAP_H / tile_flags[] (ore + lava baked in)
+include "generated/deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W / SURF_MAP_H
 {
     const T_AIR = 0;   const T_DIRT = 1;   const T_STONE = 2;   const T_DIRT_BG = 3;
     const T_GRASS = 4; const T_BASE = 5;   const T_LADDER = 6;  const T_ORE = 7;   const T_LAVA = 8;
@@ -52,8 +52,7 @@ include "deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W /
     var byte s_hp[4]    = { 72, 80, 58, 0 };                                          // "HP:"
     var byte s_shop[13] = { 88, 61, 83, 69, 76, 76, 32, 89, 61, 66, 85, 89, 0 };      // "X=SELL Y=BUY"
 
-    // --- audio: the song is pak asset NUM_CLIPS (appended right after the sprite/palette assets) ---
-    const SONG_ID = NUM_CLIPS;
+    // --- audio: the song is the pak asset ASSET_DEEPER_SONG (generated/deeper_assets.gen.txt) ---
     var byte song_buf[2048];
 
     const INST_SFX_DIG  = 8;    // a short noise thunk when a tile breaks
@@ -193,7 +192,7 @@ include "deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W /
         apu_inst_arp(INST_SFX_HURT, 255, &sfx_hurt_arp,  4);
         apu_master_vol(60);
         apu_submit();
-        music_load_song(SONG_ID, &song_buf, 2048);   // loads the song, uploads its instruments, starts it
+        music_load_song(ASSET_DEEPER_SONG, &song_buf, 2048);   // loads the song, uploads its instruments, starts it
 
         if sys_save_exists(SAVE_SLOT) != 0 { load_game(); }   // resume: tunnels + ore + money + hp + torch
         else { hp = MAX_HP; }                                 // first run: the mine is the authored map as-is

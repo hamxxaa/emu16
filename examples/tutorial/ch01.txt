@@ -7,7 +7,7 @@
 include "../../lib/io.lib";      // (buttons arrive in Chapter 3; included now so the loop is ready)
 include "../../lib/ppu.lib";     // the PPU command builder + the frame shape
 include "../../lib/scene.lib";   // scene_stream: push the visible window of the world to the screen
-include "deeper_assets.gen.txt"; // PAL_MASTER / ANIM_DIRT_ID / ANIM_STONE_ID -- ids from image_import
+include "generated/deeper_assets.gen.txt"; // PAL_MASTER / ANIM_DIRT_ID / ANIM_STONE_ID -- ids written by build_game.py
 {
     const MAP_W = 24;   const MAP_H = 40;        // the mine is 24 tiles wide, 40 deep (384x640 px)
 
@@ -46,7 +46,7 @@ include "deeper_assets.gen.txt"; // PAL_MASTER / ANIM_DIRT_ID / ANIM_STONE_ID --
 
     int main() {
         // Load the palette and tile art from the pak straight into PPU memory. PAL_MASTER and the
-        // ANIM_*_ID ids come from deeper_assets.gen.txt, which image_import generated.
+        // ANIM_*_ID ids come from generated/deeper_assets.gen.txt, which build_game.py writes.
         sys_ppu_dma(PAL_MASTER, PPU_PAL);
         ppu_upload_font(&font8x8);
         sys_ppu_dma(ANIM_DIRT_ID,  PPU_PAT + T_DIRT * 256);    // dirt art  -> slot 1

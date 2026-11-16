@@ -8,7 +8,7 @@ include "../../lib/io.lib";
 include "../../lib/ppu.lib";
 include "../../lib/scene.lib";   // scene_obj / scene_draw: place a sprite in WORLD space, draw it
 include "../../lib/anim.lib";    // anim_play / anim_pat: a clip is consecutive pattern slots
-include "deeper_assets.gen.txt";
+include "generated/deeper_assets.gen.txt";
 {
     const MAP_W = 24;   const MAP_H = 40;
     const T_AIR = 0;   const T_DIRT = 1;   const T_STONE = 2;

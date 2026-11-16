@@ -10,7 +10,7 @@ include "../../lib/ppu.lib";
 include "../../lib/scene.lib";
 include "../../lib/anim.lib";
 include "../../lib/platform.lib";      // gravity / walk / jump / collision
-include "deeper_assets.gen.txt";       // PAL_MASTER / ANIM_*_ID -- the pak asset ids (image_import)
+include "generated/deeper_assets.gen.txt";       // PAL_MASTER / ANIM_*_ID -- the pak asset ids (build_game.py)
 {
     const MAP_W = 24;   const MAP_H = 40;
     const T_AIR = 0;   const T_DIRT = 1;   const T_STONE = 2;

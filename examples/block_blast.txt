@@ -1,11 +1,10 @@
 // block_blast — brick-breaker ported to the PPU model (from the pre-PPU VRAM original; see git
 // history for that version). All ART is baked directly into the ROM as tiny hand-computed 16x16
 // patterns (a circle for the ball/aim-dot, bordered boxes for bricks) — no art assets needed.
-// It DOES ship a .pak, but only for MUSIC: asset 0 is bb.song (compiled from assets/music/bb.mml by
-// tools/mml.py), loaded at boot via music_load_song. Build recipe:
-//   python tools/mml.py assets/music/bb.mml build/music/bb.song
-//   python tools/pack_assets.py build/music/songs.manifest build/roms/block_blast
-//   python main.py examples/block_blast.txt --save-rom block_blast
+// It DOES ship a .pak, but only for MUSIC: ASSET_BB is the song compiled from
+// assets/block_blast/music/bb.mml, loaded at boot via music_load_song.
+// Build (ROM + pak + the generated ids include, from assets/block_blast/block_blast.assets):
+//   python tools/build_game.py block_blast
 //
 // Screen (160x128 = 10 cols x 8 rows of 16px tiles):
 //   row 0        HUD (text plane only; tile background stays blank)
@@ -27,6 +26,7 @@ include "../lib/ppu.lib";
 include "../lib/game.lib";
 include "../lib/apu.lib";
 include "../lib/music.lib";
+include "generated/block_blast_assets.gen.txt";   // ASSET_BB -- the song's pak id
 {
     // ── SFX Macro Tables ─────────────────────────────────────────────────────────────
 
@@ -560,7 +560,7 @@ include "../lib/music.lib";
 
         apu_submit();
 
-        music_load_song(0, &song_buf, 2048);
+        music_load_song(ASSET_BB, &song_buf, 2048);
 
         while (true) {
             cmd_reset();

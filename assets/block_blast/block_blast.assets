@@ -1,0 +1,7 @@
+# block_blast -- recipe for tools/build_game.py. Paths are relative to this file.
+#   python tools/build_game.py block_blast
+# The art is baked into the ROM by the source itself; the pack carries only the music.
+
+source  ../../examples/block_blast.txt
+
+song    bb  music/bb.mml

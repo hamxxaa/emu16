@@ -9,7 +9,7 @@ include "../../lib/ppu.lib";
 include "../../lib/scene.lib";
 include "../../lib/anim.lib";
 include "../../lib/platform.lib";
-include "deeper_assets.gen.txt";
+include "generated/deeper_assets.gen.txt";
 {
     const MAP_W = 24;   const MAP_H = 40;
     const T_AIR = 0;   const T_DIRT = 1;   const T_STONE = 2;

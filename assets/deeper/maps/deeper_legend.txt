@@ -10,6 +10,6 @@ flags solid=0 dig=2 ore=4 hazard=3
 4 7 solid dig ore   # ore    -- solid, diggable, drops ore
 5 8 solid hazard    # lava   -- solid, NOT diggable, hurts on contact
 # Sizing entries (indices unused by the mine PNG) so the shared tile_flags also covers the SURFACE
-# tiles the game loads from deeper_enterance_map: grass = tile 4, base = tile 5.
+# tiles the game loads from deeper_entrance_map: grass = tile 4, base = tile 5.
 6 4 solid           # grass
 7 5 solid           # base

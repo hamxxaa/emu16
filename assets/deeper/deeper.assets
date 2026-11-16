@@ -1,0 +1,29 @@
+# Deeper (the walkthrough game) -- recipe for tools/build_game.py. Paths are relative to this file.
+#   python tools/build_game.py deeper
+# Rows below `source` are the pack's assets, in pack-id order.
+
+source   ../../examples/tutorial/ch11.txt
+
+# Every sprite's index bytes refer to this palette.
+palette  master      deeper_palette.gpl
+
+#        name        sheet                        frame data                    fps (used when the JSON has no durations)
+sprite   dirt        sprites/dirt.png             sprites/dirt.json             10
+sprite   stone       sprites/stone.png            sprites/stone.json            10
+sprite   dirt_bg     sprites/dirt_background.png  sprites/dirt_background.json  10
+sprite   grass       sprites/grass.png            sprites/grass.json            10
+sprite   base        sprites/base.png             sprites/base.json             10
+sprite   ladder      sprites/ladder.png           sprites/ladder.json           10
+sprite   ore         sprites/ore.png              sprites/ore.json              10
+sprite   lava        sprites/lava.png             sprites/lava.json             10
+sprite   miner       sprites/miner.png            sprites/miner.json            5
+sprite   miner_walk  sprites/miner_walking.png    sprites/miner_walking.json    5
+sprite   miner_jump  sprites/miner_jumping.png    sprites/miner_jumping.json    5
+sprite   miner_mine  sprites/miner_mining.png     sprites/miner_mining.json     5
+
+song     deeper_song music/deeper.mml
+
+# The two painted maps are compiled into the ROM: generated/deeper_map.gen.txt (the mine) and
+# generated/deeper_surface.gen.txt (the surface, with the SURF_ prefix).
+bake     map         maps/deeper_map.png           maps/deeper_legend.txt
+bake     surface     maps/deeper_entrance_map.png  maps/deeper_entrance_legend.txt  SURF

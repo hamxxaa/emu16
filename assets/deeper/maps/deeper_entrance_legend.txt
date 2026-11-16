@@ -1,4 +1,4 @@
-# Deeper SURFACE legend (tools/pixel_map.py) for deeper_enterance_map.png. Same tile ids as the mine
+# Deeper SURFACE legend (tools/pixel_map.py) for deeper_entrance_map.png. Same tile ids as the mine
 # legend so one shared tile_flags table covers both maps. The game uses the mine's tile_flags, so this
 # map only needs its world[] grid (generated with --name SURF).
 flags solid=0 dig=2 ore=4 hazard=3

@@ -7,19 +7,8 @@
 // world[] anymore, no hardcoded spawn coordinates. The two maps connect via one warp: the arena's
 // south edge (tile 20,31) leads to the grove's north edge (tile 20,0), and back.
 //
-// Build:
-//   python tools/image_import.py assets/sprites/sprites.list build/demo_assets
-//   cp build/demo_assets/sprites.gen.txt examples/generated/arena_assets.gen.txt
-//   python tools/map_set.py assets/maps assets/maps/legend.txt build/demo_assets --name arena \
-//       --assets build/demo_assets/assets.manifest
-//   cp build/demo_assets/maps.gen.txt examples/generated/arena_maps.gen.txt
-//   python main.py examples/arena.txt --save-rom arena
-//   grep -v '^#' build/demo_assets/assets.manifest build/demo_assets/maps.manifest \
-//       > build/demo_assets/combined.manifest
-//   python tools/pack_assets.py build/demo_assets/combined.manifest build/roms/arena
-// (ASSET_MAP_ARENA/ASSET_MAP_GROVE below are hardcoded from that combined manifest's line order:
-//  the 18 sprite/palette assets first, then the 2 maps -- ids 18 and 19. If sprites.list ever
-//  gains/loses an asset, recompute these two from a fresh build's build/roms/arena_assets.txt.)
+// Build (ROM + pak + the generated ids include, from assets/arena/arena.assets):
+//   python tools/build_game.py arena
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 include "../lib/io.lib";              // read_input + buttons
 include "../lib/game.lib";            // rand_range / srand_time / aabb (pulls sys.lib -> sys_time)
@@ -27,16 +16,11 @@ include "../lib/event.lib";           // flags (the NPC's one-time line)
 include "../lib/scene.lib";           // camera + Y-sort cast (pulls ppu.lib -- also font8x8 now)
 include "../lib/map.lib";             // map_load + spawn/warp/entry reads + map_solid_at
 include "../lib/anim.lib";            // clip timing -> OAM pattern slot (anim_play / anim_pat)
-include "generated/arena_assets.gen.txt";  // ANIM_*_ID / PAL_MASTER sprite asset ids
-include "generated/arena_maps.gen.txt";    // SPAWN_* type ids (from tools/map_set.py)
+include "generated/arena_assets.gen.txt";  // PAL_MASTER / ANIM_*_ID / ASSET_MAP_* / SPAWN_* ids
 
 {
-    // The two maps' pak ids (see the Build recipe above for how these are derived).
-    const ASSET_MAP_ARENA = 18;
-    const ASSET_MAP_GROVE = 19;
-
     // pattern slots: sprites 0..79 (PPU_SPRITE_SLOTS in map.lib); terrain lives at 80+
-    // (assets/maps/legend.txt). Sprites avoid the terrain ids the map uses (80..87, 104).
+    // (assets/arena/maps/legend.txt). Sprites avoid the terrain ids the map uses (80..87, 104).
     const S_H_SIDE = 0;  const S_H_ATK = 4; const S_H_UP = 8;  const S_H_DOWN = 12;
     const S_E_SIDE = 24; const S_E_UP = 29; const S_E_DOWN = 34; const S_NPC = 39;
     const ANIM_PERIOD = 200;   // ms per animation frame (arena's clips are uniform; anim.lib is per-clip)
@@ -112,7 +96,7 @@ include "generated/arena_maps.gen.txt";    // SPAWN_* type ids (from tools/map_s
 
     // ---- map switching: despawn everything but the player, then repopulate from the new map's
     // spawn list (engine-agnostic: map_load only hands back {type,tx,ty,arg} tuples -- the GAME
-    // decides what each type means, here SPAWN_SLIME/SPAWN_NPC from arena_maps.gen.txt) ----
+    // decides what each type means, here SPAWN_SLIME/SPAWN_NPC from arena_assets.gen.txt) ----
     void despawn_all() {
         var int i;
         i = I_E0;
@@ -335,7 +319,7 @@ include "generated/arena_maps.gen.txt";    // SPAWN_* type ids (from tools/map_s
         sys_ppu_dma(ANIM_ENEMY_WALK_UP_ID,  PPU_PAT + S_E_UP * 256);
         sys_ppu_dma(ANIM_ENEMY_WALK_DOWN_ID,PPU_PAT + S_E_DOWN * 256);
         sys_ppu_dma(ANIM_NINJA_ID, PPU_PAT + S_NPC * 256);
-        // painted terrain tiles -> the slots BOTH maps' tile ids name (assets/maps/legend.txt, 80+).
+        // painted terrain tiles -> the slots BOTH maps' tile ids name (assets/arena/maps/legend.txt, 80+).
         // Both maps share this one tileset (their .map.txt omit tileset/palette -> map_load keeps
         // whatever's already loaded), so it's DMA'd once here at boot, not re-DMA'd per map switch.
         sys_ppu_dma(ANIM_CIMEN_ID, PPU_PAT + 80 * 256);   // grass

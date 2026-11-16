@@ -8,9 +8,9 @@ include "../../lib/ppu.lib";
 include "../../lib/scene.lib";
 include "../../lib/anim.lib";
 include "../../lib/platform.lib";
-include "deeper_assets.gen.txt";
-include "deeper_map.gen.txt";        // the mine: world[] / MAP_W / MAP_H / tile_flags[] (ore + lava baked in)
-include "deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W / SURF_MAP_H
+include "generated/deeper_assets.gen.txt";
+include "generated/deeper_map.gen.txt";        // the mine: world[] / MAP_W / MAP_H / tile_flags[] (ore + lava baked in)
+include "generated/deeper_surface.gen.txt";    // the surface: SURF_world[] / SURF_MAP_W / SURF_MAP_H
 {
     const T_AIR = 0;   const T_DIRT = 1;   const T_STONE = 2;   const T_DIRT_BG = 3;
     const T_GRASS = 4; const T_BASE = 5;   const T_LADDER = 6;  const T_ORE = 7;   const T_LAVA = 8;

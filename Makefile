@@ -15,6 +15,8 @@
 #   make wasm      # WebAssembly only        (needs emcc on PATH)
 #   make test      # regression tests
 #   make verify    # headless WASM cross-check via Node   (needs node on PATH)
+#   make games     # every shipped game: ROM + asset pack + generated ids include
+#   make stage     # the same, then copy them into firmware/data/ (what uploadfs flashes)
 #   make clean     # remove all build artifacts
 
 CXX      := g++
@@ -48,11 +50,11 @@ endif
 # ── Clean shims ──────────────────────────────────────────────────────────────
 # POSIX rm (Git Bash on Windows, or any Unix shell). rm -f / -rf tolerate missing paths.
 RM_FILES = rm -f $(EMU_OUT) $(SONGREND_OUT) $(WASM_OUT) simulator/emu.wasm
-RM_BUILD = rm -rf build/roms
+RM_BUILD = rm -rf build/roms build/games
 RM_PCEMU = rm -rf build/pc_emulator
 RM_PIO   = rm -rf firmware/.pio
 
-.PHONY: all pc_emu song_render wasm test verify flash uploadfs monitor flash-cpu flash-ppu mon-cpu mon-ppu clean clean-roms
+.PHONY: all pc_emu song_render wasm test verify games stage flash uploadfs monitor flash-cpu flash-ppu mon-cpu mon-ppu clean clean-roms
 
 all: pc_emu wasm
 
@@ -80,6 +82,21 @@ wasm: $(WASM_OUT)
 
 $(WASM_OUT): emulator/emu.cpp emulator/ppu.cpp emulator/apu.cpp emulator/emu_wasm.cpp $(EMU_HDRS)
 	$(EMCC) emulator/emu.cpp emulator/ppu.cpp emulator/apu.cpp emulator/emu_wasm.cpp $(EMCC_FLAGS) -o $(WASM_OUT)
+
+# ── Games (ROM + asset pack) ─────────────────────────────────────────────────
+# tools/build_game.py builds one game from its recipe (assets/<game>/<game>.assets): the ROM, the
+# asset pack and the generated ids include. `stage` also copies the results into firmware/data/,
+# the folder `uploadfs` flashes. The menu has no assets, so it is a plain compile.
+GAMES := arena block_blast deeper
+
+games:
+	python tools/build_game.py $(GAMES)
+	python main.py examples/menu.txt --save-rom menu
+
+stage:
+	python tools/build_game.py --stage $(GAMES)
+	python main.py examples/menu.txt --save-rom menu
+	cp build/roms/menu.rom firmware/data/menu.rom
 
 # ── Firmware (ESP32) ─────────────────────────────────────────────────────────
 # `cd x && y` works in both cmd.exe and sh. Three build configs (firmware/platformio.ini):
@@ -127,9 +144,8 @@ verify: $(WASM_OUT)
 
 # ── Clean ────────────────────────────────────────────────────────────────────
 
-# `clean` deliberately KEEPS build/roms (compiled ROMs + .pak asset packs): regenerating assets is a
-# multi-step pipeline (art -> image_import -> pack_assets), so wiping them on every clean is painful.
-# Use `make clean-roms` to remove them explicitly.
+# `clean` deliberately KEEPS build/roms (compiled ROMs + .pak asset packs); `make games` rebuilds
+# the shipped ones. Use `make clean-roms` to remove them, with the per-game intermediates.
 clean:
 	$(RM_FILES)
 	$(RM_PCEMU)

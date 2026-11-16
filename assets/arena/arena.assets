@@ -1,0 +1,25 @@
+# arena -- recipe for tools/build_game.py. Paths are relative to this file.
+#   python tools/build_game.py arena
+# Rows below `source` are the pack's assets, in pack-id order.
+
+source   ../../examples/arena.txt
+
+# The master palette. Its line order is the palette index order: append colours, never reorder.
+palette  master  master.gpl
+
+#        name    sheet                    frame data                fps (used when the JSON has no durations)
+sprite   hero    sprites/hero.png         sprites/hero.json         10
+sprite   enemy   sprites/enemy.png        sprites/enemy.json        10
+sprite   tree1   sprites/tree1.png        sprites/tree1.json        1
+sprite   tree2   sprites/tree2.png        sprites/tree2.json        1
+sprite   tree3   sprites/tree3.png        sprites/tree3.json        1
+sprite   tree4   sprites/tree4.png        sprites/tree4.json        1
+sprite   ninja   sprites/hasta-ninja.png  sprites/hasta-ninja.json  1
+sprite   cimen   sprites/cimen.png        sprites/cimen.json        1
+sprite   road    sprites/road.png         sprites/road.json         1
+sprite   water   sprites/water.png        sprites/water.json        1
+sprite   bridge  sprites/bridge.png       sprites/bridge.json       1
+sprite   tree5   sprites/tree5.png        sprites/tree5.json        1
+
+# Every <map>.png + <map>.map.txt in maps/ (arena, grove), read through the one shared legend.
+maps     maps    maps/legend.txt
