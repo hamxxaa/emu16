@@ -1,0 +1,79 @@
+(footprint "PTC_Radial_W16.5mm_T3.0mm_P5.10mm"
+	(version 20260206)
+	(generator "emu16_gen_pcb")
+	(layer "F.Cu")
+	(descr "Radial PTC resettable fuse, body 16.5 x 3.0 mm, leads 5.10 mm apart (Fuzetec FRK300-60F)")
+	(property "Reference" "REF**"
+		(at 0 -2.8 0)
+		(layer "F.SilkS")
+		(uuid "d800f387-fa03-5ccb-9296-09cf6d174950")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PTC_Radial_W16.5mm_T3.0mm_P5.10mm"
+		(at 0 2.8 0)
+		(layer "F.Fab")
+		(uuid "553f4efb-557e-5f80-ba8b-b635042256e3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -5.7 -1.5)
+		(end 10.8 1.5)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "38674d7e-7477-5d7d-9df5-376c59f7085b")
+	)
+	(fp_rect
+		(start -5.7 -1.5)
+		(end 10.8 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6557ba27-aea6-577b-93c9-d068b6d9bbcf")
+	)
+	(fp_rect
+		(start -5.95 -1.75)
+		(end 11.05 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "40ef7472-8202-5858-ae36-add0beb4069d")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8a566d9e-2935-5eae-bf2a-6482e11b508b")
+	)
+	(pad "2" thru_hole circle
+		(at 5.1 0)
+		(size 2 2)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a5c0894e-b3a4-5052-b20f-fc7c5316c2a6")
+	)
+	(embedded_fonts no)
+)
