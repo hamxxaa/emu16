@@ -1,0 +1,7 @@
+# KiCad per-user and generated files
+*.kicad_prl
+*-backups/
+fp-info-cache
+emu16/erc.rpt
+emu16/emu16.net
+emu16/drc.rpt

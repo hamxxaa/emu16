@@ -1,0 +1,111 @@
+<section class="how">
+<h2>How it works</h2>
+<p>The circuit has six parts: power, the on/off switch, the single-chip / two-chip choice, the link between the chips, the display, and audio and input. Each section below names its parts, follows the signals and says why it is built this way. Reference numbers (R11, Q1 and so on) are those of the schematic and of the drawing.</p>
+
+<h3>1. The power chain</h3>
+<div class="flow">18650 cell → <b>F1</b> (fuse) → <b>FM5324</b> (charging, boost to 5 V) → <b>5V_IN</b> → <b>Q1</b> (on/off) → <b>+5V_SYS</b> → <b>D1</b> → U1's 5V pin, <b>D2</b> → U2's 5V pin</div>
+<ul>
+<li><b>The cell and the FM5324.</b> An 18650 cell is at about 4.2 V when full and 3.0 V when empty. The FM5324 boosts that to 5 V and charges the cell from its Type-C input. Its output enters the circuit on the 5V_IN line (terminal J3 on the PCB). Whether this module protects the cell against deep discharge and short circuits could not be confirmed from its documents, so the board carries its own protection (F1 and D3).</li>
+<li><b>Fuse (F1).</b> A 3 A polyfuse sits between the cell's positive end and the rest of the circuit (Fuzetec FRK300-60F: holds up to 3 A, trips at 6 A). Normally it is a 0.03–0.08 Ω piece of wire. A short on the battery wiring heats it, its resistance rises sharply within seconds and it cuts the current; once it cools it recovers by itself. An unprotected 18650 can deliver more than 20 A into a short, which is why this part is needed.</li>
+<li><b>Reverse-battery protection (D3, PCB only).</b> D3 is normally reverse-biased and passes no current. If the cell is inserted backwards it conducts, holds the BAT+ line at about −0.5 V, and the large current trips F1. The FM5324 therefore never sees −4 V. D3 is a 1N5822 (3 A); its leads are too thick for a breadboard.</li>
+<li><b>One diode per board (D1, D2).</b> Each ESP32's 5V pin is connected to +5V_SYS through its own 1N5819 Schottky diode. When a USB cable is plugged into one ESP32, that cable's 5 V cannot reach the battery side or the other board, because the diode is reverse-biased.</li>
+<li><b>The ESP32 boards' own regulators.</b> Each DevKit brings the voltage on its 5V pin down to 3.3 V with its own regulator. U1's 3.3 V (<b>+3V3</b>) supplies U1, the TFT and the 74LVC245. U2's 3.3 V supplies only U2.</li>
+<li><b>A separate regulator for the amplifier (U4, LD1117V33).</b> The amplifier does not use the ESP32's 3.3 V. It makes its own (<b>+3V3_AUD</b>) from U1's 5 V line (+5V_U1), so the current peaks of loud audio do not pull the ESP32's supply down. C2 (10 µF) at the input, and C3 (10 µF) and C4 (470 µF) at the output, are the current reservoir; C5 (100 nF) filters high-frequency noise.</li>
+<li><b>Voltage budget.</b> The FM5324 gives about 5.0 V, Q1 drops about 0.05–0.1 V and the diode about 0.3–0.4 V, so the DevKits get about 4.5–4.6 V. That is comfortable for the DevKit regulators. The LD1117 needs about 1.1–1.2 V between input and output, so here there is almost no margin. If the input falls below that, the output becomes "input − 1.1 V" instead of 3.3 V; the amplifier works down to 2.5 V, so the sound does not cut out, only the highest output power drops a little.</li>
+</ul>
+
+<h3>Rules for powering the boards</h3>
+<p><b>With both boards plugged in, power both.</b> D1 and D2 separate the two boards' 5 V, so with the battery off and a USB cable in only one board, the other board has no supply. The protection diodes on the pins of an unpowered ESP32 then half-feed it from the running board's signals: it is neither off nor on, its behaviour is undefined, and its pins carry current they should not.</p>
+<table class="mini">
+<tr><th>Situation</th><th>Result</th></tr>
+<tr><td>Battery on (SW9), USB plugged in or not</td><td>Both boards are powered. Fine.</td></tr>
+<tr><td>Battery off, USB in both boards</td><td>Both boards are powered. Fine.</td></tr>
+<tr><td>Battery off, USB in U1 only, U2 not plugged in</td><td>Single chip. Fine.</td></tr>
+<tr><td>Battery off, USB in one board only, the other also plugged in</td><td>The other board is fed through the signal lines. <b>Do not</b> (or fit JP1).</td></tr>
+</table>
+<ul>
+<li><b>JP1 (optional).</b> With JP1 fitted the two boards' 5V pins are joined: whichever board the USB cable is in, both are powered, and the last case above cannot happen. On the PCB it is a two-pin header with a shunt, on the breadboard a short wire.</li>
+<li><b>One measurement before fitting JP1.</b> Fit JP1 only if both DevKits have their own diode at the USB input; without it, two USB cables plugged in at once join the 5 V of two computer ports. With the board connected to nothing, use the multimeter's diode range between the VBUS contact of the USB connector and the 5V pin, in both directions: about 0.2–0.4 V one way and open circuit the other way means the diode is there. Close to zero both ways means there is none; do not fit JP1 with that board. The same measurement tells whether it is safe to plug in USB while the battery is on.</li>
+</ul>
+
+<h3>2. On/off (SW9, Q1, R14)</h3>
+<ul>
+<li><b>The MOSFET carries the current, not the switch.</b> Q1 is a P-channel MOSFET (SSM3J325F, 20 V, 2 A). Its source is on 5V_IN and its drain on +5V_SYS. Small slide switches are rated for about 500 mA at most, while the console can approach 1 A in peaks. So the switch only drives the MOSFET's gate and carries almost no current.</li>
+<li><b>Off:</b> SW9 leaves the gate free and R14 (100 kΩ) pulls it to the source, that is to 5 V. With no voltage between gate and source, Q1 is off and the boards get no power.</li>
+<li><b>On:</b> SW9 connects the gate to GND. The gate is 5 V below the source and Q1 conducts fully (at most about 150 mΩ). This part's gate voltage limit is ±8 V; 5 V is inside it.</li>
+<li><b>Body diode.</b> Every MOSFET has a diode inside, from drain to source. Q1 is fitted so that this diode is reverse-biased when the switch is off and leaks no power.</li>
+<li><b>The FM5324's automatic shutdown (to be tried).</b> Powerbank boards switch themselves off some time after the load disappears and switch on again when a load appears. Two things must be tried first on the breadboard with this module: does it start giving 5 V by itself when SW9 is switched on, and is the idle current of a single chip enough to keep it on. If it does not start, the button on the module has to be pressed once.</li>
+</ul>
+
+<h3>3. Battery level (R12, R13, C6)</h3>
+<ul>
+<li>Two equal 100 kΩ resistors halve the battery voltage: a full cell (4.2 V) gives 2.1 V, an empty one (3.0 V) gives 1.5 V. This voltage reaches U1's IO1 pin (ADC) on the <b>BAT_SENSE</b> line, inside the range the ESP32 can measure. It is taken from the BAT+ line, after F1.</li>
+<li>C6 (100 nF) keeps the ADC reading steady. The divider draws about 20 µA all the time, which does not matter for a 2800 mAh cell.</li>
+<li><b>One precondition.</b> The cell's negative end is connected to the board's GND. Check with a multimeter (continuity) that B− and 5V− are the same node on the FM5324 board; if they are not, the cell holder cannot be connected to the board this way.</li>
+</ul>
+
+<h3>4. One chip or two</h3>
+<p><b>The problem:</b> U1's GPIO 8–12 do two different jobs. With one chip they drive the display (SCLK, MOSI, CS, DC, RST); with two chips the same pins carry the 40 MHz SPI link to U2. With two chips U2 drives the display, so if these pins of U1 went straight to the display, the two boards would drive the same lines against each other.</p>
+<p><b>The display gate (U3, SN74LVC245).</b> U1's pins 8–12 reach the display through this buffer. Its DIR input is fixed at 1 (data always flows from U1 to the display). Its <b>/OE</b> input opens and closes the gate:</p>
+<ul>
+<li>/OE = 0: the gate is open and U1's signals pass to the display through R6–R10 (33 Ω).</li>
+<li>/OE = 1: the buffer's outputs go high-impedance (Hi-Z), so they neither source nor sink current on the display lines. U2 drives the display directly.</li>
+<li>/OE is connected to U1's IO42 (<b>GATE_OE</b>). R11 (10 kΩ) pulls it to 1, so the gate is off until U1 decides. The two boards therefore cannot collide on the display lines during start-up.</li>
+</ul>
+<p><b>Who chooses the mode, and how?</b> At boot U1 reads U2's EN (reset) line. This line is called <b>PPU_EN</b> and reaches U1's IO2 pin through R17 (470 kΩ):</p>
+<table class="mini">
+<tr><th>Situation</th><th>PPU_EN</th><th>U2</th><th>Mode U1 picks</th><th>Drives the display</th></tr>
+<tr><td>U2 plugged in, SW11 on DUAL</td><td class="m">1 (U2's own pull-up)</td><td>running</td><td>CPU: GATE_OE = 1, SPI master, waits for READY</td><td>U2</td></tr>
+<tr><td>U2 plugged in, SW11 on SINGLE</td><td class="m">0 (SW11 pulls it to GND)</td><td>in reset, pins floating</td><td>Single chip: GATE_OE = 0</td><td>U1</td></tr>
+<tr><td>U2 not plugged in</td><td class="m">0 (R15, 470 kΩ)</td><td>absent</td><td>Single chip: GATE_OE = 0</td><td>U1</td></tr>
+</table>
+<ul>
+<li><b>Why is U2 held in reset instead of having its power cut?</b> The pin protection diodes of an ESP32 without a supply half-feed it from U1's signals. An ESP32 in reset stays powered and puts all its pins in high impedance, so it does not disturb the lines at all.</li>
+<li><b>What is R17 for?</b> The only thing holding U2's EN line up is U2's own 10 kΩ pull-up. When U1 has no supply (for example with USB in U2 only), the protection diode on U1's IO2 pin pulls this line towards U1's dead 3.3 V rail. Connected directly, EN would fall to about 0.6 V and U2 could not leave reset. With 470 kΩ in between, EN stays at about 3.2 V (U2 treats about 2.5 V as "1"), and U2 can run and be flashed on its own. PPU_EN is also about 3.2 V when both boards are powered. R15 and R17 are large because both load U2's 10 kΩ pull-up; the larger they are, the closer the line stays to 3.3 V.</li>
+<li><b>Role strap (R16).</b> In U2's socket IO41 goes to GND through R16 (1 kΩ). In U1's socket this pin is open. One firmware image goes on both boards and reads IO41 at boot to learn which socket it is in: 0 means PPU, otherwise CPU or single chip. R16 is there so that nothing is shorted if the firmware ever drives this pin high by mistake.</li>
+<li><b>Changing the mode.</b> Move SW11. With the <code>auto</code> firmware U1 notices the change and restarts by itself; with a fixed build, reset U1 or switch the power off and on.</li>
+<li><b>Fallback jumpers (JP2–JP6, PCB only).</b> Next to U3 there are five solder jumpers; each joins one input of U3 to the output opposite it, and they are normally open. If the gate circuit turns out to be a problem, U3 is left off the board and the mode is chosen by hand: bridge the jumpers with solder for single chip, leave them open for two chips. Never bridge them with U3 fitted; that ties the buffer's outputs to its own inputs.</li>
+</ul>
+
+<h3>5. The SPI link between the chips</h3>
+<ul>
+<li>With two chips U1 (CPU) is the SPI master and U2 (PPU) the slave. U1 sends each frame's drawing commands to U2 at 40 MHz: <b>WIRE_SCLK, WIRE_MOSI, WIRE_CS</b> go from U1 to U2, <b>WIRE_MISO</b> and <b>WIRE_READY</b> from U2 to U1.</li>
+<li><b>READY</b> is flow control: U2 holds it at 1 while it can take a new message and at 0 while it processes a frame. U1 waits for READY before it sends. On U1's side the line is pulled to GND, so a U2 that is absent or in reset reads as "not ready".</li>
+<li><b>R1–R5 (33 Ω)</b> are series resistors. At 40 MHz the signal edges can reflect at the end of the line and ring; a series resistor close to the output of the chip that drives the line damps this. So on the PCB R1 (SCLK), R2 (MOSI) and R4 (CS) are next to U1's pins, and R3 (MISO) and R5 (READY) next to U2's pins. The resistors also limit the current if two outputs ever drive against each other in a fault.</li>
+<li><b>40 MHz on a breadboard.</b> Long jumper wires can cause errors at this speed. A second ground wire runs from the GND pin right next to U2's SPI pins (J3 pin 1) to the − rail and is kept beside the SPI wires. If the <code>WireLoopback</code> test still counts errors, lower the clock in <code>wire.cpp</code> to 26.67 or 20 MHz.</li>
+</ul>
+
+<h3>6. Display, audio, buttons and SD</h3>
+<ul>
+<li><b>Display (J1):</b> an ST7735 TFT driven over SPI. Its signal lines (TFT_SCLK, TFT_MOSI, TFT_CS, TFT_DC, TFT_RST) go to U2 directly and to U1 through U3 and R6–R10. VCC and the backlight (BLK) are supplied from U1's 3.3 V, because U1 is plugged in in both modes.</li>
+<li><b>Audio (J2):</b> U1 sends audio digitally over I2S (BCLK IO13, LRC IO14, DIN IO3) to the MAX98357A amplifier, which turns it into enough power to drive the speaker directly. The GAIN pin is left open, so the gain is 9 dB. From 3.3 V it gives at most about 0.7 W into an 8 Ω speaker, so a 1.5 W speaker is safe.</li>
+<li><b>Buttons (SW1–SW8, SW10):</b> each button connects one U1 pin to GND. The pull-up inside the pin holds the line at 1 while the button is up, and it reads 0 when pressed. No separate resistor is needed. The DEBUG button (SW10) is on IO21; the firmware does not read it yet.</li>
+<li><b>microSD (J6):</b> on U1 over SPI (SCK IO39, MISO IO40, MOSI IO47, CS IO38). The module is supplied from 5 V and brings it down to 3.3 V with its own regulator. On v1.1 of the DevKitC-1, IO38 is also the pin of the on-board RGB LED; if the board in U1's socket is one of those, the LED may flicker while the SD card is in use, which does no harm.</li>
+</ul>
+
+<h3>7. Firmware</h3>
+<p>The firmware has four builds. <code>auto</code> is the one made for this circuit: the same image goes on both boards and picks its role at boot. <code>single</code>, <code>cpu</code> and <code>ppu</code> fix the role when they are built and ignore the mode, role and gate lines.</p>
+<ul>
+<li><b><code>auto</code>.</b> The board in U2's socket reads 0 on the role strap (IO41) and becomes the PPU. The board in U1's socket reads PPU_EN on IO2: 1 makes it the CPU of a pair, 0 makes it single-chip, and only then does it drive GATE_OE low and open the display gate. If the reading is not steady it starts as the CPU with the gate off, so at worst the screen stays dark. When PPU_EN changes while it runs (SW11 moved, U2 powered on or off), U1 closes the gate and restarts.</li>
+<li><b>Flashing U2.</b> SW11 must be on DUAL: on SINGLE, U2 is held in reset and the upload does not start.</li>
+<li><b><code>cpu</code> and <code>ppu</code>.</b> <code>cpu</code> on U1 and <code>ppu</code> on U2 run two chips, with SW11 on DUAL.</li>
+<li><b><code>single</code>.</b> It never drives IO42, so the gate stays off and the screen stays dark. To try it anyway, tie the free hole in the column of U3 pin 19 (board A, h9) to GND with a wire, and keep SW11 on SINGLE or U2 unplugged: otherwise U1's display signals (RST, CS) and the READY and MISO outputs of a running U2 drive against each other through 33 Ω. <b>Remove the wire before going back to two chips:</b> left in, the gate stays open and U1's SPI signals drive against the five display lines that U2 drives.</li>
+<li><b>Not used yet.</b> The firmware does not read the DEBUG button or the battery level, and does not use the SD card.</li>
+</ul>
+
+<h3>8. Differences between the PCB and the breadboard</h3>
+<ul>
+<li><b>On the PCB only:</b> D3 (reverse-battery protection), JP2–JP6 (fallback jumpers), terminals J3 and J4, probe header J5 and four M3 mounting holes. On the breadboard, plain wires take the place of the terminals.</li>
+<li><b>Antenna area.</b> On the PCB no copper is left under the antenna ends of the two DevKits (neither tracks nor ground fill). Copper under the antenna shortens the wireless range.</li>
+<li><b>Power lines.</b> On the PCB the 5 V, battery, 3.3 V and GND lines are 0.8 mm wide (the "Power" net class); signal lines are 0.2 mm.</li>
+</ul>
+
+<h3>9. To verify before the PCB is ordered</h3>
+<ul>
+<li><b>DevKit row spacing.</b> The PCB uses 25.40 mm for both sockets. This could not be confirmed from Espressif's drawing, and the original board and the clone may differ. Measure the distance between the pin rows of both boards with calipers.</li>
+<li><b>Module pin orders.</b> The TFT (GND VCC SCL SDA RES DC CS BLK), the amplifier (LRC BCLK DIN GAIN SD GND VIN), the SD module (GND VCC MISO MOSI SCK CS) and the clone DevKit's pin order must be compared with the print on the parts at hand.</li>
+<li><b>The FM5324 board.</b> Are B− and 5V− the same node, does it start by itself when SW9 is switched on, does it stay on at a light load.</li>
+<li><b>Mechanical sizes.</b> The sizes of the TFT, amplifier and SD modules and which way each extends from its header; the pin spacing and hole diameter of the 18650 holder; whether the board size (150 × 95 mm) is within the manufacturer's limit. The module outlines in the PCB drawing are assumptions.</li>
+<li><b>To prove on the breadboard.</b> That U2 runs with USB in U2 only, thanks to R17 (PPU_EN ≈ 3.2 V); that the display works without errors through the gate in single-chip mode; that the <code>auto</code> firmware picks the right role in each socket and restarts when SW11 is moved; and that the <code>WireLoopback</code> test reports zero errors with two chips.</li>
+</ul>
+</section>
