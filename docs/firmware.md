@@ -199,6 +199,7 @@ software one. `Diag::None` (the default) runs the firmware normally.
 
 ```bash
 make flash       # single-chip build -> upload (pio run -t upload, default env = single)
+make stage       # rebuild every shipped game and copy its .rom (+ .pak) into firmware/data/
 make uploadfs    # push firmware/data/*.rom (+ .pak) to LittleFS
 make monitor     # serial monitor @115200
 
@@ -207,7 +208,9 @@ make flash-cpu   make flash-ppu       # flash the game chip / the display chip
 make mon-cpu     make mon-ppu
 ```
 
-Drop a compiled `.rom` into `firmware/data/`, `make uploadfs`, and it appears in the menu's ROM list
+`firmware/data/` holds the games the handheld ships with. `python tools/build_game.py --stage <game>`
+builds one game and copies its `.rom` and `.pak` there (a ROM built any other way can be dropped in
+by hand). After `make uploadfs` it appears in the menu's ROM list
 on next boot (or immediately, since `build_rom_list()` re-mounts and re-scans LittleFS on the
 firmware's own boot, not just at flash time). For a two-chip setup the ROMs + `.pak`s live on the
 **`cpu`** board (it owns storage); the `ppu` board holds no game data.

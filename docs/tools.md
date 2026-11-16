@@ -5,6 +5,67 @@ reader/writer — no Pillow dependency anywhere in the pipeline). These build th
 art; see [file-formats.md](file-formats.md) for what they produce and
 [README → Making a game](../README.md#making-a-game) for the everyday workflow.
 
+`build_game.py` is the one you run: it builds a whole game from its recipe. The other tools are the
+steps it runs, each usable on its own.
+
+## `build_game.py`
+
+Builds a game's ROM, its asset pack and its generated includes from one recipe file.
+
+```
+python tools/build_game.py <game> [<game> ...] [--all] [--stage] [--check]
+```
+
+`<game>` is a name; its recipe is `assets/<game>/<game>.assets`, and everything the game is built
+from lives in that folder. A path ending in `.assets` works too. `--all` builds every recipe under
+`assets/`.
+
+**Where everything is**
+
+| What | Where |
+|---|---|
+| Recipe, palette, sprite sheets, maps, songs | `assets/<game>/` (hand-authored, tracked) |
+| ROM and pack | `build/roms/<game>.rom`, `build/roms/<game>.pak` |
+| Generated includes | `generated/` next to the game's source file (tracked) |
+| Intermediate files | `build/games/<game>/` (rebuilt from scratch on every run) |
+| What the handheld is flashed with | `firmware/data/<game>.rom`, `.pak` (written by `--stage`) |
+
+**Recipe rows** (`#` starts a comment; every path is relative to the recipe file):
+
+```
+source   ../../examples/arena.txt                   # the game's source file (required, once)
+palette  master  master.gpl                         # -> const PAL_MASTER
+sprite   hero    sprites/hero.png  sprites/hero.json  10 [rot=90,180,270]
+                                                    # -> const ANIM_HERO_<TAG>_ID + the clip tables
+maps     maps    maps/legend.txt [sprite_slots]     # every <map>.png + <map>.map.txt in the folder
+                                                    # -> const ASSET_MAP_<MAP>, const SPAWN_<TYPE>
+song     theme   music/theme.mml                    # -> const ASSET_THEME
+raw      table   data/table.bin                     # -> const ASSET_TABLE (bytes, as they are)
+text     intro   data/intro.txt                     # -> const ASSET_INTRO (NUL-terminated)
+bake     level   maps/level.png  maps/level_legend.txt [PREFIX]
+                                                    # a tilemap compiled into the ROM, not packed
+```
+
+- **Pack ids follow row order.** `palette` and `sprite` rows come first, because a clip's id is its
+  pack id; a recipe with a sprite row after a `maps`, `song`, `raw` or `text` row is refused.
+- **One ids include.** Every id above is written to `generated/<game>_assets.gen.txt`; the game
+  includes that one file and never writes a pack id by hand.
+- **`bake` rows** each write `generated/<game>_<name>.gen.txt` (the arrays `pixel_map.py` produces,
+  with the optional prefix).
+- The row formats are those of the tool that does the work: `palette`/`sprite` are
+  `image_import.py` rows, `maps` is a `map_set.py` folder, `song` is an `mml.py` source, `bake` is a
+  `pixel_map.py` call.
+
+**`--stage`** also copies the ROM and the pack into `firmware/data/`, where `make uploadfs` picks
+them up. `make stage` does this for every game that ships, and for the menu.
+
+**`--check`** changes nothing that is tracked. It builds under `build/` and compares the result with
+the generated includes next to the source and with the copies in `firmware/data/`, lists every file
+that is out of date, and exits 1 if there is one. The regression suite runs it on every recipe
+(`tests/test_shipped_roms.py`), so a stale include or a stale staged ROM fails the tests.
+
+A ROM with no assets needs no recipe: `python main.py examples/menu.txt --save-rom menu`.
+
 ## `image_import.py`
 
 Imports LibreSprite/Aseprite indexed PNG + JSON exports into the asset pipeline.
@@ -13,8 +74,9 @@ Imports LibreSprite/Aseprite indexed PNG + JSON exports into the asset pipeline.
 python tools/image_import.py <project_list> <out_dir>
 ```
 
-`<project_list>` (a "`sprites.list`") is whitespace-separated lines, `<name> <src> <json|-> <fps_default|->`,
-`#` for comments:
+`<project_list>` is whitespace-separated lines, `<name> <src> <json|-> <fps_default|->`, `#` for
+comments, with paths relative to the list file. (`build_game.py` writes this list from a recipe's
+`palette` and `sprite` rows.)
 - A row whose `json` field is `-` is the **master palette** source: `<src>` is either a `.gpl`
   (GIMP/LibreSprite palette — the editable source of truth) or an indexed PNG (its embedded PLTE is
   used). Its colors become a 512-byte RGB565 palette asset. **Line order = palette index order —
@@ -35,9 +97,10 @@ python tools/pack_assets.py <manifest> <out_basepath>
 ```
 
 Manifest lines: `<name> <type> <width> <height> <source>` (`#` comments), `type` one of
-`raw|sprite|tilemap|text|palette`. Writes `<out_basepath>.pak` (ships next to the `.rom`) and
-`<out_basepath>_assets.txt` (`var int ASSET_<NAME> = <id>;` per asset, for source that references
-assets by name rather than by hand-tracked id). Full byte layout:
+`raw|sprite|tilemap|text|palette`, with `source` relative to the manifest. Writes
+`<out_basepath>.pak` (ships next to the `.rom`) and `<out_basepath>_assets.txt` (`const
+ASSET_<NAME> = <id>;` per asset, for source that references assets by name rather than by
+hand-tracked id). Full byte layout:
 [file-formats.md](file-formats.md#2-pak--the-asset-pack-epak).
 
 ## `pixel_map.py`
@@ -140,10 +203,11 @@ INST NOTE` one-letter drum shortcuts; and per-channel tracks `chN NAME <notes>`.
 (`+`/`#` sharp, `-` flat), `r` rest, octave `o4`/`>`/`<`, lengths `c4`/`c8.`/`c12` (triplet), default
 length `l`, `@inst` to switch, `[ … ]N` to repeat. The **row-grid resolution is chosen automatically**
 (the LCM of the note lengths used) so triplets and straight notes coexist with the fewest rows; one
-pattern, ≤255 rows. Output byte layout: [file-formats.md](file-formats.md#4-song-blobs-song). Sources
-live in `assets/music/*.mml` — start with `showcase.mml`, a heavily-commented reference file that
-demonstrates every feature above; `examples/block_blast.txt` is the real in-game consumer
-(pak-loaded song + SFX over it).
+pattern, ≤255 rows. Output byte layout: [file-formats.md](file-formats.md#4-song-blobs-song). A
+game's songs live in its asset folder (`assets/<game>/music/`) and reach the pack through a `song`
+row in its recipe; `assets/music/` holds the standalone ones — start with `showcase.mml`, a
+heavily-commented reference file that demonstrates every feature above. `examples/block_blast.txt`
+is the real in-game consumer (pak-loaded song + SFX over it).
 
 **Fast preview (no ROM):** `python tools/mml.py song.mml --preview` compiles the song and **plays it**
 straight away — no ROM, no pak, no EMU16 compile. It renders through `song_render` (a tiny native tool

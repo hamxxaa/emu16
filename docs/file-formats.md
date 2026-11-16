@@ -200,22 +200,23 @@ See [firmware.md](firmware.md#storage).
 These are inputs/intermediates of the build, not runtime formats — full tool usage in
 [tools.md](tools.md):
 
-- **`sprites.list`** — the importer's asset list (`<name> <src> <json|-> <fps|->` per line). The row
-  whose json is `-` names the **master palette** source: a `.gpl` (GIMP/LibreSprite palette — the
-  editable, git-friendly source of truth) or an indexed PNG (its embedded PLTE). It becomes a
-  512-byte (256-entry RGB565) palette asset. Every sprite is byte-per-pixel *indices* into this one
-  shared palette, so the color at each index is fixed across every sheet — **append** colors to the
-  master (line order = index = palette order), never reorder or insert, and keep index 0 as the
-  transparent slot.
+- **recipe** (`assets/<game>/<game>.assets`) — everything `build_game.py` builds a game from: its
+  source file and, in pack-id order, its palette, sprite sheets, maps and songs (row formats in
+  [tools.md](tools.md#build_gamepy)). The `palette` row names the **master palette** source: a `.gpl`
+  (GIMP/LibreSprite palette — the editable, git-friendly source of truth) or an indexed PNG (its
+  embedded PLTE). It becomes a 512-byte (256-entry RGB565) palette asset. Every sprite is
+  byte-per-pixel *indices* into this one shared palette, so the color at each index is fixed across
+  every sheet — **append** colors to the master (line order = index = palette order), never reorder
+  or insert, and keep index 0 as the transparent slot.
 - **manifest** (`name type w h source` per line) — tells `pack_assets.py` what to bundle, and fixes
-  asset ids (= line order = TOC index).
+  asset ids (= line order = TOC index). `build_game.py` writes it from the recipe.
 - **`<name>.map.txt`** — a map's descriptor sidecar for `map_set.py` (tileset/palette/entries/spawns/
   warps — see [tools.md](tools.md#map_setpy)); paired with a painted PNG of the same basename.
-- **generated `const` include** (`*_assets.txt` / `sprites.gen.txt` / `maps.gen.txt`) — asset,
-  animation, and spawn-type ids; it's `include`d by the game source and **compiled into the `.rom`**,
-  so the ids end up as plain literals. This is the fixed ABI between a tool and the library that
-  consumes its output (e.g. `sprites.gen.txt`'s clip registry tables and `lib/anim.lib`) — include
-  the generated file **before** the library that reads it.
+- **generated `const` include** (`generated/<game>_assets.gen.txt`, next to the game's source) —
+  asset, animation, and spawn-type ids; it's `include`d by the game source and **compiled into the
+  `.rom`**, so the ids end up as plain literals. This is the fixed ABI between the build and the
+  library that consumes its output (e.g. the clip registry tables and `lib/anim.lib`). A `bake` row
+  adds `generated/<game>_<name>.gen.txt`, a tilemap as source arrays.
 - **`.bin` intermediates + the LibreSprite PNG/JSON** — the importer's inputs/outputs that flow into
   the pack, then are discarded.
 
@@ -233,6 +234,9 @@ map.png + .map.txt ─map_set→ .map blob ─────┼─pack→ game.pak
                                               (created at runtime) ◄── sys_save ──  save_buf
                                                                   ──► sys_load ──►  save_buf
 ```
+
+`python tools/build_game.py <game>` runs the whole BUILD column from the game's recipe; with
+`--stage` it also copies the `.rom` and `.pak` into `firmware/data/`, the DEPLOY step for the ESP32.
 
 ## Where each file lives, per platform
 
