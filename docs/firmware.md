@@ -27,21 +27,27 @@ Pins (`firmware/src/hw_pins.h`; the TFT's own pins are TFT_eSPI build flags in
 | Buttons | A 15 · B 16 · X 17 · Y 18 |
 | I2S audio → MAX98357A amp | BCLK 13 · LRC 14 · DIN 3 |
 | TFT (via `platformio.ini`) | SCLK 12 · MOSI 11 · CS 10 · DC 9 · RST 8 |
-| SD card (pins reserved, not used yet) | SCK 39 · MISO 40 · MOSI 41 · CS 42 |
-| Inter-chip SPI (two-chip only) | SCLK 12 · MOSI 11 · MISO 10 · CS 9 · READY 8 |
+| SD card (pins reserved, not used yet) | SCK 39 · MISO 40 · MOSI 47 · CS 38 |
+| Inter-chip SPI, CPU chip (master) | SCLK 12 · MOSI 11 · MISO 10 · CS 9 · READY 8 (in) |
+| Inter-chip SPI, PPU chip (slave) | SCLK 4 · MOSI 5 · MISO 6 · CS 7 · READY 15 (out) |
+| Carrier board (`auto` only) | role strap 41 · PPU_DET 2 · GATE_OE 42 |
+| Carrier board (reserved, not read yet) | DEBUG button 21 · battery sense 1 (ADC) |
 
 All 8 button pins are `INPUT_PULLUP` (active-low: pressed reads `LOW`). Display is driven via
 `TFT_eSPI` over SPI (`tft.init()`, rotation 3, byte-swap enabled for RGB565). ⚠️ Both boards are
 **ESP32-S3-N16R8** = octal PSRAM, which reserves **GPIO 35-37**; the SD pins above avoid them.
 I2S DIN is on strapping pin 3, which is safe because the amp's DIN is an input. On a two-chip
-`cpu` build the TFT is gone and its freed pins (8-12) become the inter-chip SPI master.
+`cpu` build the TFT is gone and its freed pins (8-12) become the inter-chip SPI master. The PPU chip
+keeps the TFT on 8-12 and takes the slave link on 4-7 and 15.
 
 ## Boot flow (`setup()`)
 
-This is the `single` (one-board) path; `cpu`/`ppu` builds branch to their own setup (the wire link,
-and for `ppu` the receive loop) — see [Two chips](#one-or-two-chips-the-build-configs).
+This is the single-chip path; the CPU and PPU roles branch to their own setup (the wire link, and for
+the PPU role the receive loop) — see [Two chips](#one-or-two-chips-the-build-configs).
 
 1. `Serial.begin(115200)`, 3 s delay (lets a serial monitor attach before the first log line).
+   The `auto` build then reads its role from the carrier board (`board_detect()`, see
+   [Choosing the role at boot](#choosing-the-role-at-boot-auto)).
    If a self-test is selected (`DIAG` in `selftest.h`, see [Self-tests](#self-tests-selftesth)), it
    runs instead of everything below.
 2. Configure button pins.
@@ -77,7 +83,7 @@ print to `Serial` every 60 frames when `ENABLE_DEBUG_LOGS` is on.
 Frame pacing: after the emulate+display work, `loop()` sleeps out the remainder of
 `g_frame_target_ms` (set by `sys_set_fps`, default 16 ms ≈ 60 Hz) if the frame finished early.
 
-(On a `cpu` build there is no local display step — the frame's command stream was already sent over
+(In the CPU role there is no local display step — the frame's command stream was already sent over
 the wire during `run_frame_instructions`, and the *other* chip composed and pushed it in parallel. See
 [Two chips](#one-or-two-chips-the-build-configs).)
 
@@ -97,9 +103,9 @@ against real flash storage:
   bounded read for `sys_asset_load`).
 - **`sys_set_fps` (12)** sets `g_frame_target_ms` directly, affecting the sleep at the end of every
   `loop()` iteration from the next frame on.
-- **PPU syscalls (13-15)** go through a small `ppu_sink` seam: on a `single` build they're thin
-  passthroughs to `ppu_receive`/`ppu_write` (see [Architecture → PPU](architecture.md#ppu)); on a
-  `cpu` build they become SPI sends to the PPU chip (see [Two chips](#one-or-two-chips-the-build-configs)).
+- **PPU syscalls (13-15)** go through a small `ppu_sink` seam: in the single-chip role they're thin
+  passthroughs to `ppu_receive`/`ppu_write` (see [Architecture → PPU](architecture.md#ppu)); in the
+  CPU role they become SPI sends to the PPU chip (see [Two chips](#one-or-two-chips-the-build-configs)).
   Either way `sys_ppu_submit` calls `emu_request_present()` on a `PRESENT`-terminated stream, which is
   what lets the CPU core track frame-yield state consistently across all hosts and both configs.
 - **APU syscalls (16-17)** — `sys_apu_submit` hands the command bytes to the audio task (never touches
@@ -125,23 +131,25 @@ the game loop** (the same "two clocks" idea the [APU](architecture.md#apu) is bu
 
 ## One or two chips (the build configs)
 
-The firmware builds three ways from one tree, selected by a `platformio.ini` env (a `-D WIRE_ROLE_*`
-define). Same board (`esp32-s3-devkitc-1`) for all three:
+The firmware builds four ways from one tree, selected by a `platformio.ini` env (a `-D WIRE_ROLE_*`
+define). Same board (`esp32-s3-devkitc-1`) for all four. A chip plays one of three roles (`board.h`):
+the `single`, `cpu` and `ppu` envs fix it at build time, `auto` reads it from the carrier board at boot.
 
 | Env | Runs | Role |
 |---|---|---|
 | `single` (default) | CPU + PPU + APU, all local | today's one-board handheld |
 | `cpu` | `emu.cpp` + `apu.cpp`, inputs, storage, SPI **master** | the game+audio chip of a pair |
 | `ppu` | `ppu.cpp` + the TFT, SPI **slave** | the display chip of a pair |
+| `auto` | any of the three, chosen at boot | one image for both carrier-board sockets |
 
 ```bash
 pio run -e cpu -t upload     # (make flash-cpu) — flash the game chip
 pio run -e ppu -t upload     # (make flash-ppu) — flash the display chip
 ```
 
-A `ppu_sink` seam inside the handler picks where the PPU syscalls go — the local PPU on a `single`
-build, the SPI link on a `cpu` build. The shared core and every game are byte-for-byte identical
-across all three; only that seam differs. (pc_emu and the browser run everything in one process, so
+A `ppu_sink` seam inside the handler picks where the PPU syscalls go — the local PPU in the
+single-chip role, the SPI link in the CPU role. The shared core and every game are byte-for-byte
+identical across all of them; only that seam differs. (pc_emu and the browser run everything in one process, so
 the split is a firmware-only concept.)
 
 **The wire** (5 signals + common ground): SPI **SCLK/MOSI/MISO/CS** (CPU chip = master) plus a
@@ -163,6 +171,39 @@ the `cpu` board. A 2 KB command buffer takes ~0.4 ms at 40 MHz and ~1.6 ms at 10
 A live `== FPS n | emulate x us/frame ==` line prints to the
 `cpu` board's serial. Frame pacing (`g_frame_target_ms`, default 16 ms ≈ 60 fps, set by `sys_set_fps`)
 stays on the `cpu` board; the `ppu` board has no say in timing.
+
+### Choosing the role at boot (`auto`)
+
+The carrier board has two DevKit sockets: U1 (buttons, audio, storage) and U2 (display). Both get the
+same `auto` image, and `board_detect()` picks the role before any display or wire code runs:
+
+| Socket | Role strap (IO41) | PPU_DET (IO2) | Role | Drives the display |
+|---|---|---|---|---|
+| U2 | 0 (1k to GND) | not read | PPU | U2 |
+| U1 | 1 (open, internal pull-up) | 1 | CPU (two chips) | U2 |
+| U1 | 1 | 0 (mode switch on "single", or U2 absent) | single | U1, through the display gate |
+
+- **The display gate.** U1's TFT pins (8-12) reach the display through a 74LVC245 whose /OE is GATE_OE
+  (IO42, 10k pull-up: off by default). Only the single-chip role drives it low. If U1 opened the gate
+  while U2 also drove the display, the five lines would fight through 33R, so every uncertain case
+  leaves it off: an unsettled PPU_DET reading (sampled in rounds of 16) boots the CPU role with the
+  gate off, and at worst the screen stays dark.
+- **PPU_DET is read as a plain input.** It is U2's EN line behind 470k; an internal pull (~45k) would
+  form a divider with it and read the wrong level.
+- **READY is waited on without a timeout.** In the CPU role `wire_send` never sends blind: every
+  `WIRE_TIMEOUT_MS` it prints `wire: waiting for READY` and keeps waiting. (The fixed `cpu` env keeps
+  its "send anyway after 1 s" behaviour.)
+- **Restart on a change.** If PPU_DET differs from its boot value for 100 ms (the mode switch moved,
+  U2 was powered off or on), U1 closes the gate and restarts. If READY stays low for more than 1 s after
+  the link has carried a message, the PPU chip has restarted and its RAM is empty: once READY returns,
+  U1 restarts too, so everything is sent again.
+- **It needs the carrier board.** On a bare DevKit IO2 floats and the result is undefined; use the
+  fixed envs there.
+
+```bash
+make flash-auto UPLOAD_PORT=COMx    # the same image on each socket, one board at a time
+make uploadfs UPLOAD_PORT=COMx      # the ROMs go to the U1 board
+```
 
 ## Storage
 
@@ -186,7 +227,7 @@ Compile-time `constexpr bool`s at the top of `main.cpp`:
 firmware and exercises one piece of hardware in isolation, so a wiring fault reads differently from a
 software one. `Diag::None` (the default) runs the firmware normally.
 
-| `DIAG` | What it does | Build |
+| `DIAG` | What it does | Role |
 |---|---|---|
 | `Framebuffer` | fills the TFT solid green | single |
 | `AudioTone` | a raw 440 Hz I2S tone, APU bypassed (proves the amp/speaker) | single, cpu |
@@ -206,6 +247,9 @@ make monitor     # serial monitor @115200
 # two-chip roles (connect one board at a time, or pass UPLOAD_PORT=COMx):
 make flash-cpu   make flash-ppu       # flash the game chip / the display chip
 make mon-cpu     make mon-ppu
+
+# carrier board: one image for both sockets (pass UPLOAD_PORT=COMx / MON_PORT=COMx):
+make flash-auto  make mon-auto
 ```
 
 `firmware/data/` holds the games the handheld ships with. `python tools/build_game.py --stage <game>`
@@ -217,8 +261,8 @@ firmware's own boot, not just at flash time). For a two-chip setup the ROMs + `.
 
 ### Measurement builds
 
-Each config has a measurement twin (`single_prof`, `cpu_prof`, `ppu_prof`; `PROFILE=1` on the
-`flash`/`uploadfs`/`flash-cpu`/`flash-ppu` targets). It is the same firmware compiled with
+Each config has a measurement twin (`single_prof`, `cpu_prof`, `ppu_prof`, `auto_prof`; `PROFILE=1`
+on the `flash`/`uploadfs`/`flash-cpu`/`flash-ppu`/`flash-auto` targets). It is the same firmware compiled with
 `EMU_PROFILE`, which times every phase of a frame ([`src/profile.h`](../firmware/src/profile.h)):
 VM, syscalls by kind, compose, convert, the changed-frame check, push and idle on the emulator
 boards; READY wait and SPI transfer on the `cpu` board; message wait, command execution, compose,
