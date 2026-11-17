@@ -6,16 +6,16 @@
 // Check BOTH files before claiming a GPIO. Also reserved by the ESP32-S3 itself: 0/3/45/46
 // (strapping; 3 is used for I2S DIN, see below), 19/20 (native USB), 43/44 (UART0 = the debug
 // Serial), 26-32 (flash/PSRAM), 48 (onboard RGB LED on the devkitc-1).
+// The carrier board also uses 1, 2, 21, 41 and 42 (see the end of this file).
 #pragma once
 
-// SD reader: pins reserved, not used by the firmware yet. N16R8 octal PSRAM reserves GPIO 35-37,
-// so SD uses the free JTAG-header GPIOs instead.
-// These pins cannot also be used by an external GPIO-JTAG debugger. The board's USB/UART
-// programming and serial monitor are unaffected.
+// SD reader: pins reserved, not used by the firmware yet. N16R8 octal PSRAM reserves GPIO 35-37.
+// SCK/MISO sit on the JTAG-header GPIOs 39/40 (so an external GPIO-JTAG debugger cannot use them;
+// USB/UART programming and the serial monitor are unaffected), MOSI/CS on 47/38.
 #define SD_SCK  39
 #define SD_MISO 40
-#define SD_MOSI 41
-#define SD_CS   42
+#define SD_MOSI 47
+#define SD_CS   38
 
 #define LEFT_ARROW_PIN  4
 #define UP_ARROW_PIN    5
@@ -40,3 +40,10 @@
 // DIN sits on strapping pin 3: the amp's DIN is a high-impedance input, so it never pulls the pin
 // at reset and the boot strap is unaffected.
 #define I2S_DOUT_PIN  3   // serial data    -> amp DIN
+
+// Carrier-board lines, used by the auto environment (board.cpp).
+#define ROLE_STRAP_PIN   41   // PPU socket: 1k to GND. CPU socket: open.
+#define PPU_DET_PIN       2   // the PPU chip's EN line through 470k. Plain INPUT only.
+#define GATE_OE_PIN      42   // display gate /OE, active low, 10k pull-up on the board
+#define DEBUG_BUTTON_PIN 21   // to GND, not read yet
+#define BAT_SENSE_PIN     1   // battery / 2 on ADC1, not read yet
