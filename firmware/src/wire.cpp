@@ -14,8 +14,6 @@ uint32_t wire_fnv1a(const uint8_t *data, size_t len)
     return h;
 }
 
-#if WIRE_ENABLED
-
 #include "driver/spi_master.h"
 #include "driver/spi_slave.h"
 
@@ -41,12 +39,12 @@ static constexpr uint32_t WIRE_CLOCK_HZ  = 40 * 1000 * 1000;
 static WORD_ALIGNED_ATTR uint8_t tx_buf[FRAME_BYTES];
 static WORD_ALIGNED_ATTR uint8_t rx_buf[FRAME_BYTES];
 
-static spi_bus_config_t make_bus_config()
+static spi_bus_config_t make_bus_config(int sclk, int mosi, int miso)
 {
     spi_bus_config_t b = {};
-    b.mosi_io_num     = WIRE_MOSI;
-    b.miso_io_num     = WIRE_MISO;
-    b.sclk_io_num     = WIRE_SCLK;
+    b.mosi_io_num     = mosi;
+    b.miso_io_num     = miso;
+    b.sclk_io_num     = sclk;
     b.quadwp_io_num   = -1;
     b.quadhd_io_num   = -1;
     // Must be >= the largest transaction: the transport queues up to WIRE_MAX_MSG-byte buffers, and
@@ -56,25 +54,26 @@ static spi_bus_config_t make_bus_config()
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
-#if defined(WIRE_ROLE_CPU)   // ---- MASTER (the clone / CPU chip) ----
+// ---- MASTER (the clone / CPU chip) ----
 
 static spi_device_handle_t s_dev;
 static bool s_master_ready = false;   // guards against double spi_bus_initialize
+static bool s_link_up = false;        // a message has gone out since boot
 
 static void wire_master_init_spi()
 {
     if (s_master_ready) return;
     // READY comes FROM the PPU. Pulled down so an absent/unpowered PPU reads LOW and the
     // "READY stuck low" warning fires instead of the master sending blind.
-    pinMode(WIRE_READY, INPUT_PULLDOWN);
+    pinMode(WIRE_M_READY, INPUT_PULLDOWN);
 
-    spi_bus_config_t bus = make_bus_config();
+    spi_bus_config_t bus = make_bus_config(WIRE_M_SCLK, WIRE_M_MOSI, WIRE_M_MISO);
     ESP_ERROR_CHECK(spi_bus_initialize(WIRE_HOST, &bus, SPI_DMA_CH_AUTO));
 
     spi_device_interface_config_t dev = {};
     dev.mode           = 0;                 // CPOL=0, CPHA=0
     dev.clock_speed_hz = WIRE_CLOCK_HZ;
-    dev.spics_io_num   = WIRE_CS;           // hardware-driven CS
+    dev.spics_io_num   = WIRE_M_CS;         // hardware-driven CS
     dev.queue_size     = 3;
     ESP_ERROR_CHECK(spi_bus_add_device(WIRE_HOST, &dev, &s_dev));
     s_master_ready = true;
@@ -88,7 +87,7 @@ void wire_master_begin()
     wire_master_init_spi();
     Serial.println("wire: ROLE = CPU (SPI master), transport ready");
     Serial.printf("  SCLK=%d MOSI=%d MISO=%d CS=%d  READY(in)=%d  @ %lu Hz\n",
-                  WIRE_SCLK, WIRE_MOSI, WIRE_MISO, WIRE_CS, WIRE_READY, (unsigned long)WIRE_CLOCK_HZ);
+                  WIRE_M_SCLK, WIRE_M_MOSI, WIRE_M_MISO, WIRE_M_CS, WIRE_M_READY, (unsigned long)WIRE_CLOCK_HZ);
 }
 
 void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
@@ -96,12 +95,21 @@ void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
     // Backpressure: don't send while the PPU is mid-compose/push (it holds READY low).
     PROF_T0(t_wait);
     uint32_t t0 = millis();
-    while (digitalRead(WIRE_READY) == LOW) {
+    bool ppu_lost = false;
+    while (digitalRead(WIRE_M_READY) == LOW) {
+        if (ROLE_AUTO) board_mode_watch();   // the PPU chip was switched off: restart single-chip
         if (millis() - t0 > WIRE_TIMEOUT_MS) {
+            if (ROLE_AUTO) {                 // never send blind: wait for the PPU chip to arm
+                Serial.println(s_link_up ? "wire: PPU stopped answering" : "wire: waiting for READY");
+                ppu_lost = s_link_up;        // busy never lasts this long: it restarted, its RAM is empty
+                t0 = millis();
+                continue;
+            }
             Serial.println("wire: WARNING READY stuck low (PPU link down?) — sending anyway");
             break;   // no resync yet: a PPU that boots late misses earlier uploads
         }
     }
+    if (ROLE_AUTO && ppu_lost) board_restart("PPU restarted");   // start over so it gets everything again
     PROF_ADD(P_WAIT, t_wait);
     PROF_T0(t_xfer);
     int total  = 4 + (int)len;
@@ -120,20 +128,21 @@ void wire_send(uint8_t type, const uint8_t *payload, uint16_t len)
     t.tx_buffer = s_tx;
     t.rx_buffer = nullptr;      // fire-and-forget; no response path
     spi_device_transmit(s_dev, &t);
+    s_link_up = true;
     PROF_ADD(P_XFER, t_xfer);
     PROF_COUNT(C_BYTES, (uint32_t)padded);
     PROF_COUNT(C_MSGS, 1);
 }
 
-void wire_test_setup()
+static void master_test_setup()
 {
     wire_master_init_spi();
     Serial.println("wire test: ROLE = CPU (SPI master)");
     Serial.printf("  SCLK=%d MOSI=%d MISO=%d CS=%d  READY(in)=%d  @ %lu Hz\n",
-                  WIRE_SCLK, WIRE_MOSI, WIRE_MISO, WIRE_CS, WIRE_READY, (unsigned long)WIRE_CLOCK_HZ);
+                  WIRE_M_SCLK, WIRE_M_MOSI, WIRE_M_MISO, WIRE_M_CS, WIRE_M_READY, (unsigned long)WIRE_CLOCK_HZ);
 }
 
-void wire_test_loop()
+static void master_test_loop()
 {
     static uint16_t ctr = 0;
     static uint32_t expected_prev = 0;   // checksum the slave should echo back next (one-behind)
@@ -177,26 +186,26 @@ void wire_test_loop()
     if (now - last_report >= 1000) {
         Serial.printf("CPU: sent=%lu matched=%lu mismatched=%lu  READY=%d\n",
                       (unsigned long)sent, (unsigned long)matched, (unsigned long)mismatched,
-                      digitalRead(WIRE_READY));
+                      digitalRead(WIRE_M_READY));
         last_report = now;
     }
     delay(5);   // ~200 pings/sec -> thousands within seconds
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────
-#elif defined(WIRE_ROLE_PPU)   // ---- SLAVE (the original / PPU chip) ----
+// ---- SLAVE (the original / PPU chip) ----
 
 static bool s_slave_ready = false;
 
 static void wire_slave_init_spi()
 {
     if (s_slave_ready) return;
-    pinMode(WIRE_READY, OUTPUT);
-    digitalWrite(WIRE_READY, LOW);
+    pinMode(WIRE_S_READY, OUTPUT);
+    digitalWrite(WIRE_S_READY, LOW);
 
-    spi_bus_config_t bus = make_bus_config();
+    spi_bus_config_t bus = make_bus_config(WIRE_S_SCLK, WIRE_S_MOSI, WIRE_S_MISO);
     spi_slave_interface_config_t slv = {};
-    slv.spics_io_num = WIRE_CS;
+    slv.spics_io_num = WIRE_S_CS;
     slv.flags        = 0;
     slv.queue_size   = 3;
     slv.mode         = 0;
@@ -213,7 +222,7 @@ void wire_slave_begin()
     wire_slave_init_spi();
     Serial.println("wire: ROLE = PPU (SPI slave), transport ready");
     Serial.printf("  SCLK=%d MOSI=%d MISO=%d CS=%d  READY(out)=%d\n",
-                  WIRE_SCLK, WIRE_MOSI, WIRE_MISO, WIRE_CS, WIRE_READY);
+                  WIRE_S_SCLK, WIRE_S_MOSI, WIRE_S_MISO, WIRE_S_CS, WIRE_S_READY);
 }
 
 int wire_slave_receive(uint8_t *type_out, uint8_t *buf, int maxlen)
@@ -224,10 +233,10 @@ int wire_slave_receive(uint8_t *type_out, uint8_t *buf, int maxlen)
     t.tx_buffer  = nullptr;
     if (spi_slave_queue_trans(WIRE_HOST, &t, portMAX_DELAY) != ESP_OK) return -1;
 
-    digitalWrite(WIRE_READY, HIGH);          // armed: master may send now
+    digitalWrite(WIRE_S_READY, HIGH);          // armed: master may send now
     spi_slave_transaction_t *done = nullptr;
     spi_slave_get_trans_result(WIRE_HOST, &done, portMAX_DELAY);   // blocks until the master clocks it
-    digitalWrite(WIRE_READY, LOW);           // busy
+    digitalWrite(WIRE_S_READY, LOW);           // busy
 
     if (!done || done->trans_len < 32) return -1;   // fewer than the 4-byte header arrived -> ignore
     uint8_t type = s_rx[0];
@@ -239,29 +248,29 @@ int wire_slave_receive(uint8_t *type_out, uint8_t *buf, int maxlen)
     return len;
 }
 
-void wire_test_setup()
+static void slave_test_setup()
 {
     wire_slave_init_spi();
     memset(tx_buf, 0, FRAME_BYTES);   // one-behind response starts defined
     Serial.println("wire test: ROLE = PPU (SPI slave)");
     Serial.printf("  SCLK=%d MOSI=%d MISO=%d CS=%d  READY(out)=%d\n",
-                  WIRE_SCLK, WIRE_MOSI, WIRE_MISO, WIRE_CS, WIRE_READY);
+                  WIRE_S_SCLK, WIRE_S_MOSI, WIRE_S_MISO, WIRE_S_CS, WIRE_S_READY);
 }
 
-void wire_test_loop()
+static void slave_test_loop()
 {
     static uint32_t recv = 0;
     static uint32_t last_report = 0;
 
     // Arm one full-duplex transaction: transmit the previous checksum (already in tx_buf), receive
     // the new ping. spi_slave_transmit BLOCKS until the master clocks a transaction.
-    digitalWrite(WIRE_READY, HIGH);          // idle + armed: master may send
+    digitalWrite(WIRE_S_READY, HIGH);          // idle + armed: master may send
     spi_slave_transaction_t t = {};
     t.length    = FRAME_BYTES * 8;
     t.tx_buffer = tx_buf;
     t.rx_buffer = rx_buf;
     esp_err_t e = spi_slave_transmit(WIRE_HOST, &t, portMAX_DELAY);
-    digitalWrite(WIRE_READY, LOW);           // busy processing
+    digitalWrite(WIRE_S_READY, LOW);           // busy processing
     if (e != ESP_OK) return;
     ++recv;
 
@@ -284,6 +293,5 @@ void wire_test_loop()
     }
 }
 
-#endif  // role
-
-#endif  // WIRE_ENABLED
+void wire_test_setup() { if (ROLE_IS_CPU) master_test_setup(); else if (ROLE_IS_PPU) slave_test_setup(); }
+void wire_test_loop()  { if (ROLE_IS_CPU) master_test_loop();  else if (ROLE_IS_PPU) slave_test_loop(); }

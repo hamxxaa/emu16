@@ -7,6 +7,7 @@
 #include "hw_pins.h"
 #include "apu.h"
 #include "wire.h"
+#include "board.h"
 
 // Defined in main.cpp.
 extern TFT_eSPI tft;
@@ -22,7 +23,6 @@ static void tft_test_init()
     tft.fillScreen(TFT_BLACK);
 }
 
-#if !defined(WIRE_ROLE_PPU)
 // Solid green — is the panel wired and driven at all?
 static void framebuffer_green()
 {
@@ -61,9 +61,7 @@ static const uint8_t APU_BLIP[] = {
     0x10, 0, 0, 16,   12, 10, 8, 6, 5, 4, 3, 2, 1, 1, 0, 0, 0, 0, 0, 0,
     0x11, 0, 69, 0,
 };
-#endif  // !WIRE_ROLE_PPU
 
-#if defined(WIRE_ROLE_PPU)
 // Color bars + edge border + corner markers. The leftmost bar must read RED (else the color order is
 // wrong); the border must sit flush to all four edges (else the ST7735 offset is wrong).
 static void tft_bars()
@@ -82,9 +80,7 @@ static void tft_bars()
     tft.setCursor(W / 2 - 34, H / 2 - 4);
     tft.print(" TFT OK ");
 }
-#endif
 
-#if defined(WIRE_ROLE_CPU)
 // A bouncing yellow sprite on a navy backdrop, composed on the PPU chip — proves the command path
 // (a pattern upload plus per-frame PAL/OAM/PRESENT) end to end over the wire.
 static void testpattern_setup()
@@ -115,44 +111,27 @@ static void testpattern_loop()
     y += dy; if (y < 0 || y > SCREEN_HEIGHT - 16) { dy = -dy; y += dy; }
     delay(16);
 }
-#endif
 
 bool selftest_setup()
 {
     if (DIAG == Diag::None) return false;
-#if !defined(WIRE_ROLE_PPU)
-    if (DIAG == Diag::Framebuffer) { tft_test_init(); framebuffer_green(); return true; }
-    if (DIAG == Diag::AudioTone)   { audio_i2s_begin(); return true; }
-    if (DIAG == Diag::ApuBlip)     { audio_i2s_begin(); apu_receive(APU_BLIP, sizeof(APU_BLIP)); audio_task_begin(); return true; }
-#endif
-#if WIRE_ENABLED
-    if (DIAG == Diag::WireLoopback) { wire_test_setup(); return true; }
-#endif
-#if defined(WIRE_ROLE_CPU)
-    if (DIAG == Diag::TestPattern)  { testpattern_setup(); return true; }
-#endif
-#if defined(WIRE_ROLE_PPU)
-    if (DIAG == Diag::TftBars) { tft_test_init(); tft_bars(); return true; }
-#endif
+    if (ROLE_IS_SINGLE && DIAG == Diag::Framebuffer) { tft_test_init(); framebuffer_green(); return true; }
+    if (!ROLE_IS_PPU && DIAG == Diag::AudioTone)     { audio_i2s_begin(); return true; }
+    if (!ROLE_IS_PPU && DIAG == Diag::ApuBlip)       { audio_i2s_begin(); apu_receive(APU_BLIP, sizeof(APU_BLIP)); audio_task_begin(); return true; }
+    if (!ROLE_IS_SINGLE && DIAG == Diag::WireLoopback) { wire_test_setup(); return true; }
+    if (ROLE_IS_CPU && DIAG == Diag::TestPattern)    { testpattern_setup(); return true; }
+    if (ROLE_IS_PPU && DIAG == Diag::TftBars)        { tft_test_init(); tft_bars(); return true; }
     return false;
 }
 
 bool selftest_loop()
 {
     if (DIAG == Diag::None) return false;
-#if !defined(WIRE_ROLE_PPU)
-    if (DIAG == Diag::Framebuffer) { framebuffer_green(); delay(16); return true; }
-    if (DIAG == Diag::AudioTone)   { tone_write_block(); return true; }
-    if (DIAG == Diag::ApuBlip)     { delay(100); return true; }   // the audio task is playing it
-#endif
-#if WIRE_ENABLED
-    if (DIAG == Diag::WireLoopback) { wire_test_loop(); return true; }
-#endif
-#if defined(WIRE_ROLE_CPU)
-    if (DIAG == Diag::TestPattern)  { testpattern_loop(); return true; }
-#endif
-#if defined(WIRE_ROLE_PPU)
-    if (DIAG == Diag::TftBars) { delay(500); return true; }       // static screen, nothing to animate
-#endif
+    if (ROLE_IS_SINGLE && DIAG == Diag::Framebuffer) { framebuffer_green(); delay(16); return true; }
+    if (!ROLE_IS_PPU && DIAG == Diag::AudioTone)     { tone_write_block(); return true; }
+    if (!ROLE_IS_PPU && DIAG == Diag::ApuBlip)       { delay(100); return true; }   // the audio task is playing it
+    if (!ROLE_IS_SINGLE && DIAG == Diag::WireLoopback) { wire_test_loop(); return true; }
+    if (ROLE_IS_CPU && DIAG == Diag::TestPattern)    { testpattern_loop(); return true; }
+    if (ROLE_IS_PPU && DIAG == Diag::TftBars)        { delay(500); return true; }   // static screen, nothing to animate
     return false;
 }

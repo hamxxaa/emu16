@@ -54,7 +54,7 @@ RM_BUILD = rm -rf build/roms build/games
 RM_PCEMU = rm -rf build/pc_emulator
 RM_PIO   = rm -rf firmware/.pio
 
-.PHONY: all pc_emu song_render wasm test verify games stage flash uploadfs monitor flash-cpu flash-ppu mon-cpu mon-ppu clean clean-roms
+.PHONY: all pc_emu song_render wasm test verify games stage flash uploadfs monitor flash-cpu flash-ppu flash-auto mon-cpu mon-ppu mon-auto clean clean-roms
 
 all: pc_emu wasm
 
@@ -99,17 +99,18 @@ stage:
 	cp build/roms/menu.rom firmware/data/menu.rom
 
 # ── Firmware (ESP32) ─────────────────────────────────────────────────────────
-# `cd x && y` works in both cmd.exe and sh. Three build configs (firmware/platformio.ini):
-#   single (default) = one-board firmware · cpu / ppu = the two-chip roles.
-# flash/uploadfs/monitor default to `single`; the two-chip role targets are below.
-# PROFILE=1 picks the measurement build of each (single_prof / cpu_prof / ppu_prof).
+# `cd x && y` works in both cmd.exe and sh. Four build configs (firmware/platformio.ini):
+#   single (default) = one-board firmware · cpu / ppu = the two-chip roles ·
+#   auto = one image for both carrier-board sockets, the role is read at boot.
+# flash/uploadfs/monitor default to `single`; the two-chip and auto targets are below.
+# PROFILE=1 picks the measurement build of each (single_prof / cpu_prof / ppu_prof / auto_prof).
 PROF_SFX = $(if $(PROFILE),_prof)
 
 flash:
 	cd firmware && $(PIO) run -e single$(PROF_SFX) -t upload
 
 uploadfs:
-	cd firmware && $(PIO) run -e single$(PROF_SFX) -t uploadfs
+	cd firmware && $(PIO) run -e single$(PROF_SFX) -t uploadfs $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
 
 monitor:
 	cd firmware && $(PIO) device monitor -b 115200
@@ -127,6 +128,14 @@ mon-cpu:
 
 mon-ppu:
 	cd firmware && $(PIO) device monitor -e ppu -b 115200 $(if $(MON_PORT),-p $(MON_PORT))
+
+# Carrier board: the same image on both sockets, one at a time (UPLOAD_PORT=COMx picks the board).
+# The file system goes to the CPU-socket board: make uploadfs UPLOAD_PORT=COMx.
+flash-auto:
+	cd firmware && $(PIO) run -e auto$(PROF_SFX) -t upload $(if $(UPLOAD_PORT),--upload-port $(UPLOAD_PORT))
+
+mon-auto:
+	cd firmware && $(PIO) device monitor -e auto -b 115200 $(if $(MON_PORT),-p $(MON_PORT))
 
 # Record every connected board's serial output at once (two-chip benchmark runs; BOARDS=1 for a
 # single-chip run); Enter stops it.

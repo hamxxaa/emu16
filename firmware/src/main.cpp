@@ -12,7 +12,8 @@
 #include "apu.h"
 #include "hw_pins.h"
 #include "storage.h"
-#include "wire.h"        // inter-chip SPI link (two-chip builds)
+#include "board.h"       // this chip's role: single, CPU or PPU
+#include "wire.h"        // inter-chip SPI link (two-chip roles)
 #include "selftest.h"    // on-device bring-up diagnostics (DIAG)
 #include "profile.h"     // per-frame phase timing (*_prof envs only)
 
@@ -54,13 +55,10 @@ static String g_pending_rom = "";
 void get_input();
 void audio_i2s_begin();
 void audio_task_begin();
-#if defined(WIRE_ROLE_PPU)
 static void display_setup();   // the PPU chip: receive commands over the wire, compose, push to the TFT
 static void display_loop();
-#else
-static void emu_host_setup();  // single + cpu builds: run the emulator (ppu_sink routes the display)
+static void emu_host_setup();  // single + CPU roles: run the emulator (ppu_sink routes the display)
 static void emu_host_loop();
-#endif
 
 static void build_rom_list()
 {
@@ -150,21 +148,22 @@ static void load_asset_toc()
 static uint32_t g_frame_target_ms = 16;
 
 // ── PPU sink ─────────────────────────────────────────────────────────────────
-// The three PPU syscalls go through this instead of calling the PPU (or the wire) directly. A single
-// build drives the local ppu.cpp; a cpu build ships the same bytes to the PPU chip over SPI.
-#if defined(WIRE_ROLE_CPU)
+// The three PPU syscalls go through this instead of calling the PPU (or the wire) directly. A
+// single-chip role drives the local ppu.cpp; the CPU role ships the same bytes over SPI.
 static uint8_t s_ppu_wr[WIRE_MAX_MSG];   // scratch to assemble a MSG_PPU_WRITE: [addr:2][data...]
 
-static bool ppu_sink_submit(const uint8_t *buf, int len)
+static inline bool ppu_sink_submit(const uint8_t *buf, int len)
 {
+    if (!ROLE_IS_CPU) return ppu_receive(buf, len);
     wire_send(MSG_PPU_CMD, buf, (uint16_t)len);
     // A game frame always ends its command stream in PRESENT (ppu_present is the only flush path), so
     // a SUBMIT is always a frame boundary -> yield so the loop paces + the guest advances. (No current
     // ROM submits mid-frame without PRESENT; if one ever did, this would over-yield harmlessly.)
     return true;
 }
-static uint32_t ppu_sink_write(uint16_t addr, const uint8_t *src, uint32_t len)
+static inline uint32_t ppu_sink_write(uint16_t addr, const uint8_t *src, uint32_t len)
 {
+    if (!ROLE_IS_CPU) return ppu_write(addr, src, len);
     uint32_t off = 0;
     while (off < len) {
         uint32_t chunk = len - off;
@@ -178,12 +177,11 @@ static uint32_t ppu_sink_write(uint16_t addr, const uint8_t *src, uint32_t len)
     }
     return len;
 }
-static void ppu_sink_reset() { wire_send(MSG_RESET, nullptr, 0); }
-#else
-static inline bool     ppu_sink_submit(const uint8_t *buf, int len)                    { return ppu_receive(buf, len); }
-static inline uint32_t ppu_sink_write(uint16_t addr, const uint8_t *src, uint32_t len) { return ppu_write(addr, src, len); }
-static inline void     ppu_sink_reset()                                                { ppu_reset(); }
-#endif
+static inline void ppu_sink_reset()
+{
+    if (ROLE_IS_CPU) wire_send(MSG_RESET, nullptr, 0);
+    else             ppu_reset();
+}
 
 static void handle_syscall(uint16_t num)
 {
@@ -414,15 +412,12 @@ void setup()
 #endif
     Serial.begin(115200);
     delay(3000);
+    board_detect();                 // auto environment: role and display gate; otherwise a no-op
     if (selftest_setup()) return;   // a diagnostic (selftest.h DIAG) took over
-#if defined(WIRE_ROLE_PPU)
-    display_setup();
-#else
-    emu_host_setup();
-#endif
+    if (ROLE_IS_PPU) display_setup();
+    else             emu_host_setup();
 }
 
-#if !defined(WIRE_ROLE_PPU)
 static void emu_host_setup()
 {
     const int buttons[] = {LEFT_ARROW_PIN, UP_ARROW_PIN, RIGHT_ARROW_PIN, DOWN_ARROW_PIN,
@@ -434,14 +429,15 @@ static void emu_host_setup()
     if (ENABLE_AUDIO)
         audio_i2s_begin();
 
-#if defined(WIRE_ROLE_CPU)
-    wire_master_begin();   // no local TFT — the display is the PPU chip over SPI
-#else
-    tft.init();
-    tft.setRotation(3);
-    tft.fillScreen(TFT_BLACK);
-    tft.setSwapBytes(true);
-#endif
+    if (ROLE_IS_CPU)
+        wire_master_begin();   // no local TFT — the display is the PPU chip over SPI
+    else
+    {
+        tft.init();
+        tft.setRotation(3);
+        tft.fillScreen(TFT_BLACK);
+        tft.setSwapBytes(true);
+    }
 
     initialize_cpu();   // resets CPU, PPU, and APU
     // The font is not host-loaded — it ships inside each ROM (io.lib's font8x8 array), written by
@@ -450,9 +446,8 @@ static void emu_host_setup()
     if (ENABLE_DEBUG_LOGS)
         Serial.printf("build_rom_list: %d ROM(s) found in LittleFS\n", g_rom_count);
     emu_set_syscall_handler(handle_syscall);
-#if defined(WIRE_ROLE_CPU)
-    ppu_sink_reset();   // clear the PPU chip before the first ROM draws to it
-#endif
+    if (ROLE_IS_CPU)
+        ppu_sink_reset();   // clear the PPU chip before the first ROM draws to it
     load_rom_from_flash("/menu.rom");
 
     // Start the audio task last: everything above wrote APU state on this core, and the task reads it
@@ -460,23 +455,19 @@ static void emu_host_setup()
     if (ENABLE_AUDIO)
         audio_task_begin();
 }
-#endif  // !WIRE_ROLE_PPU
 
 void loop()
 {
     if (selftest_loop()) return;   // a diagnostic is active
-#if defined(WIRE_ROLE_PPU)
-    display_loop();
-#else
-    emu_host_loop();
-#endif
+    if (ROLE_IS_PPU) display_loop();
+    else             emu_host_loop();
 }
 
-#if !defined(WIRE_ROLE_PPU)
 static void emu_host_loop()
 {
     uint32_t frame_start_time = millis();
     uint32_t t;
+    board_mode_watch();   // auto environment: restart if the PPU chip was switched on or off
 
     get_input();
     cpu_instance.memory[INPUT_ADDRESS] = input_state;
@@ -493,9 +484,8 @@ static void emu_host_loop()
         if (audio_task_handle)
             vTaskSuspend(audio_task_handle);
         initialize_cpu();
-#if defined(WIRE_ROLE_CPU)
-        ppu_sink_reset();   // clear the PPU chip in lockstep with the local re-init
-#endif
+        if (ROLE_IS_CPU)
+            ppu_sink_reset();   // clear the PPU chip in lockstep with the local re-init
         load_rom_from_flash(g_pending_rom.c_str());
         g_apu_flush_req = true;
         if (audio_task_handle)
@@ -505,51 +495,54 @@ static void emu_host_loop()
         return;
     }
 
-#if defined(WIRE_ROLE_CPU)
-    // The frame's pixels went to the PPU chip over the wire during run_frame_instructions — nothing to
-    // draw locally. FPS is measured wall-clock frames/sec; emulate is CPU work per frame.
-    static uint32_t pn = 0, s_pe = 0, fps_t0 = 0;
-    if (fps_t0 == 0) fps_t0 = millis();
-    s_pe += us_emu; ++pn;
-    uint32_t nowms = millis();
-    if (nowms - fps_t0 >= 1000)
+    if (ROLE_IS_CPU)
     {
-        Serial.printf("== FPS %lu | emulate %lu us/frame ==\n",
-                      (unsigned long)(pn * 1000UL / (nowms - fps_t0)), (unsigned long)(s_pe / pn));
-        pn = s_pe = 0; fps_t0 = nowms;
+        // The frame's pixels went to the PPU chip over the wire during run_frame_instructions — nothing to
+        // draw locally. FPS is measured wall-clock frames/sec; emulate is CPU work per frame.
+        static uint32_t pn = 0, s_pe = 0, fps_t0 = 0;
+        if (fps_t0 == 0) fps_t0 = millis();
+        s_pe += us_emu; ++pn;
+        uint32_t nowms = millis();
+        if (nowms - fps_t0 >= 1000)
+        {
+            Serial.printf("== FPS %lu | emulate %lu us/frame ==\n",
+                          (unsigned long)(pn * 1000UL / (nowms - fps_t0)), (unsigned long)(s_pe / pn));
+            pn = s_pe = 0; fps_t0 = nowms;
+        }
     }
-#else
-    // Convert the PPU's composed frame to RGB565 and push it — but only if the pixels changed from the
-    // last pushed frame (a pushImage is ~8ms; skipping it on a static screen is a real win).
-    t = micros();
-    ppu_convert_rgb565(frame_buffer);
-    PROF_ADD(P_CONVERT, t);
-    PROF_T0(t_cmp);
-    bool frame_changed = !have_prev_frame ||
-        memcmp(frame_buffer, prev_frame_buffer, sizeof(frame_buffer)) != 0;
-    PROF_ADD(P_CMP, t_cmp);
-    if (frame_changed)
+    else
     {
-        PROF_T0(t_push);
-        tft.pushImage(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, frame_buffer);
-        PROF_ADD(P_PUSH, t_push);
-        PROF_COUNT(C_PUSHED, 1);
-        memcpy(prev_frame_buffer, frame_buffer, sizeof(frame_buffer));
-        have_prev_frame = true;
+        // Convert the PPU's composed frame to RGB565 and push it — but only if the pixels changed from the
+        // last pushed frame (a pushImage is ~8ms; skipping it on a static screen is a real win).
+        t = micros();
+        ppu_convert_rgb565(frame_buffer);
+        PROF_ADD(P_CONVERT, t);
+        PROF_T0(t_cmp);
+        bool frame_changed = !have_prev_frame ||
+            memcmp(frame_buffer, prev_frame_buffer, sizeof(frame_buffer)) != 0;
+        PROF_ADD(P_CMP, t_cmp);
+        if (frame_changed)
+        {
+            PROF_T0(t_push);
+            tft.pushImage(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT, frame_buffer);
+            PROF_ADD(P_PUSH, t_push);
+            PROF_COUNT(C_PUSHED, 1);
+            memcpy(prev_frame_buffer, frame_buffer, sizeof(frame_buffer));
+            have_prev_frame = true;
+        }
+        uint32_t us_ppu = micros() - t;
+        static uint32_t pn = 0, s_ppu = 0, s_pe = 0, fps_t0 = 0;
+        if (fps_t0 == 0) fps_t0 = millis();
+        s_ppu += us_ppu; s_pe += us_emu; ++pn;
+        uint32_t nowms = millis();
+        if (nowms - fps_t0 >= 1000)
+        {
+            Serial.printf("== FPS %lu | emulate %lu, convert+push %lu (us/frame) ==\n",
+                          (unsigned long)(pn * 1000UL / (nowms - fps_t0)),
+                          (unsigned long)(s_pe / pn), (unsigned long)(s_ppu / pn));
+            pn = s_ppu = s_pe = 0; fps_t0 = nowms;
+        }
     }
-    uint32_t us_ppu = micros() - t;
-    static uint32_t pn = 0, s_ppu = 0, s_pe = 0, fps_t0 = 0;
-    if (fps_t0 == 0) fps_t0 = millis();
-    s_ppu += us_ppu; s_pe += us_emu; ++pn;
-    uint32_t nowms = millis();
-    if (nowms - fps_t0 >= 1000)
-    {
-        Serial.printf("== FPS %lu | emulate %lu, convert+push %lu (us/frame) ==\n",
-                      (unsigned long)(pn * 1000UL / (nowms - fps_t0)),
-                      (unsigned long)(s_pe / pn), (unsigned long)(s_ppu / pn));
-        pn = s_ppu = s_pe = 0; fps_t0 = nowms;
-    }
-#endif
 
     int32_t frame_duration = millis() - frame_start_time;
     PROF_T0(t_idle);
@@ -558,9 +551,7 @@ static void emu_host_loop()
     PROF_ADD(P_IDLE, t_idle);
     PROF_FRAME_END();
 }
-#endif  // !WIRE_ROLE_PPU
 
-#if defined(WIRE_ROLE_PPU)
 // The PPU chip: run ppu.cpp, receive command streams over the wire, compose, push to the TFT. This is
 // the display half of emu_host_loop, fed from the wire instead of a local sys_ppu_submit.
 static uint8_t s_ppu_msg[WIRE_MAX_MSG];
@@ -618,7 +609,6 @@ static void display_loop()
         break;
     }
 }
-#endif  // WIRE_ROLE_PPU
 
 // ── Audio output (I2S -> MAX98357A amp) ──────────────────────────────────────
 
