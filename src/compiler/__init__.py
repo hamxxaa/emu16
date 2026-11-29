@@ -6,7 +6,7 @@ This package contains the main components of a simple toy compiler:
 - Parser: Converts tokens into AST (in parser module)
 - TACGenerator: Generates Three Address Code from AST (in codegen module)
 - Optimizer: Optimizes TAC (in optimization module)
-- X86Backend: Generates x86 assembly code from TAC (in backend module)
+- EmuBackend: Generates the EMU16 ROM from TAC (in backend module)
 """
 
 __version__ = "1.0.0"
@@ -17,7 +17,7 @@ from lexer import Tokenizer
 from parser import Parser
 from codegen import TACGenerator
 from optimization import Optimizer
-from backend import X86Backend
+from backend import EmuBackend
 
 __all__ = [
     'compile_program',
@@ -25,5 +25,5 @@ __all__ = [
     'Parser', 
     'TACGenerator',
     'Optimizer',
-    'X86Backend'
+    'EmuBackend'
 ]

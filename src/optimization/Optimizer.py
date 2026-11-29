@@ -28,7 +28,7 @@ class Optimizer:
         if value < INT32_MIN or value > INT32_MAX:
             warnings.warn(
                 f"Integer overflow in constant folding: {value} wraps to 32-bit range. "
-                f"This matches runtime x86 behavior but may indicate a bug.",
+                f"This may indicate a bug.",
                 RuntimeWarning,
                 stacklevel=3,
             )
