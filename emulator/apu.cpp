@@ -115,7 +115,7 @@ static const int8_t SINE32[32] = {
 // pitch_fp (8.8 fixed-point semitones) -> phase increment, by linear-interpolating NOTE_INC between
 // adjacent semitones. Linear interp is a fine approximation for the small fractional bends vibrato
 // and slides produce; a plain integer note (frac 0) returns NOTE_INC[note] exactly, so instrument
-// notes with no pitch effects stay bit-identical to Phase A.
+// notes with no pitch effects get exactly the table value.
 static inline uint32_t pitch_to_inc(int32_t pitch_fp)
 {
     int n = pitch_fp >> 8;
