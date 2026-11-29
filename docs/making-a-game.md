@@ -1,22 +1,22 @@
 # Making a Game: _Deeper_
 
-_Build a complete side-view mining game for EMU16 from an empty screen to a torch-lit, ore-hunting,
+_Build a complete side-view mining game for EMU16, from an empty screen to a torch-lit, ore-hunting,
 save-your-progress little world. No prior EMU16 experience needed; each chapter ends with something you
 can run._
 
-![Deeper gameplay the finished mining game](media/deeper_gameplay.gif)
+![Deeper gameplay: the finished mining game](media/deeper_gameplay.gif)
 
 ## What you'll build
 
 A digger who walks, jumps, and tunnels through a destructible mine, with a follow-camera descent into
 torch-lit darkness, ore to collect, a surface shop, hazards, sound, and saved progress. We add one
-system at a time you always have a working game.
+system at a time, so you always have a working game.
 
 ## How to read this
 
 Every chapter ends with a **▶ Run it** box: a command and exactly what you should see. Code is shown as
 **additions** to the file you're building. If something breaks, each checkpoint links to its **complete
-source** under [`examples/tutorial/`](../examples/tutorial) diff your file against it to spot what's
+source** under [`examples/tutorial/`](../examples/tutorial); diff your file against it to spot what's
 missing.
 
 You'll want the repo built (`pc_emu` for quick checks, or the browser sim / hardware to actually play).
@@ -40,19 +40,19 @@ compiles the source named in the game's recipe (Chapter 1 sets that up).
 
 ---
 
-## Chapter 1 A world on screen
+## Chapter 1: A world on screen
 
 Before anything digs, there has to be something to dig through. In this chapter we put a mine on the
 screen: a wall of dirt, a stone border, and a little pocket of open air at the top.
 
-The key idea the one everything else in this game leans on is that **the world is just a grid of
+The key idea, the one everything else in this game leans on, is that **the world is just a grid of
 bytes**. One byte per 16×16 tile, and that byte is the tile's pattern slot (which art to draw). Later
 that exact same grid becomes the collision map and the thing you dig into. One array, many readers.
 
 ### 1.1 The skeleton and the frame loop
 
 Start a file (call it `deeper.txt`). Pull in the libraries we need, the generated asset ids (the next
-step explains those), and set up the shape every EMU16 game has a loop that builds a frame and
+step explains those), and set up the shape every EMU16 game has: a loop that builds a frame and
 presents it:
 
 ```c
@@ -78,7 +78,7 @@ The CPU never draws pixels itself. Each frame it _builds a little command list_ 
 
 ### 1.2 Draw the art, import it with the tools
 
-A tile and later a sprite is a 16×16 image of palette indices. You could type those bytes by
+A tile (and later a sprite) is a 16×16 image of palette indices. You could type those bytes by
 hand, but EMU16 has a real asset pipeline: draw in **LibreSprite** in indexed mode, list the art in the game's
 **recipe**, and one command packs it into a `.pak` the game loads. We use it from the start.
 
@@ -113,14 +113,14 @@ It does three things:
 Run it again whenever the art, the recipe or the code changes.
 
 > **Slot 0 is free.** Pattern slot 0 is never written, so it stays all-zero (every pixel palette index 0).
-> It's the tile you get for "nothing" you'll see it as the black **sky** on the surface. Underground,
-> though, empty space is _not_ black: a dug tunnel becomes the visible **dirt-background** tile (Chapter 5)
+> It's the tile you get for "nothing": you'll see it as the black **sky** on the surface. Underground,
+> though, empty space is _not_ black: a dug tunnel becomes the visible **dirt-background** tile (Chapter 5),
 > non-solid, but clearly carved dirt rather than a hole into the void. (In a _sprite_, that same all-zero
 > byte is transparent, which is what gives the miner a shape instead of a square.)
 
 ### 1.3 The world grid (and a look ahead)
 
-Here's the star of the show the byte grid, plus the property table it will pair with later:
+Here's the star of the show: the byte grid, plus the property table it will pair with later:
 
 ```c
     const MAP_W = 24;  const MAP_H = 40;                 // 24 wide, 40 deep
@@ -160,8 +160,8 @@ top so there's some open air to see:
 
 ### 1.4 Load the art, draw the world
 
-Load the palette and tiles from the pak into PPU memory once, at the top of `main` `sys_ppu_dma`
-copies a pak asset straight into PPU RAM then call `build_world`:
+Load the palette and tiles from the pak into PPU memory once, at the top of `main` (`sys_ppu_dma`
+copies a pak asset straight into PPU RAM), then call `build_world`:
 
 ```c
         sys_ppu_dma(PAL_MASTER, PPU_PAL);                     // the palette
@@ -194,21 +194,21 @@ cell with the art at its slot. With no camera set yet, it shows the top-left cor
 >
 > 📄 Full source: [`examples/tutorial/ch01.txt`](../examples/tutorial/ch01.txt)
 
-That's a world. It doesn't do anything yet but it's a real, addressable grid, and in the next chapter
+That's a world. It doesn't do anything yet, but it's a real, addressable grid, and in the next chapter
 we drop a digger onto it.
 
 ---
 
-## Chapter 2 The digger appears
+## Chapter 2: The digger appears
 
-Time to meet our miner. Unlike the world, the player isn't a background tile it's a **sprite**: a small
+Time to meet our miner. Unlike the world, the player isn't a background tile; it's a **sprite**: a small
 image the PPU draws _on top_ of the tiles, at any pixel position. His art is already in our pipeline; we
-load it and let `anim.lib` cycle the frames. He doesn't move yet he just stands there.
+load it and let `anim.lib` cycle the frames. He doesn't move yet; he just stands there.
 
 ### 2.1 Add the miner to the pak
 
 The miner sheets are already drawn in [`assets/deeper/sprites/`](../assets/deeper/sprites), sharing
-the same palette (no new colours to declare that's the point of one shared `.gpl`). Add them to
+the same palette (no new colours to declare; that's the point of one shared `.gpl`). Add them to
 the recipe, below the tiles, and rebuild with the command from Chapter 1:
 
 ```
@@ -223,7 +223,7 @@ Now `generated/deeper_assets.gen.txt` also defines `ANIM_MINER_ID` (idle, 2 fram
 
 ### 2.2 Load the idle clip
 
-A **clip** in `anim.lib` is a run of consecutive pattern slots one per frame. DMA the miner's 2-frame
+A **clip** in `anim.lib` is a run of consecutive pattern slots, one per frame. DMA the miner's 2-frame
 idle to slots 8–9, clear of the tile slots (1, 2):
 
 ```c
@@ -234,12 +234,12 @@ idle to slots 8–9, clear of the tile slots (1, 2):
         sys_ppu_dma(ANIM_MINER_ID, PPU_PAT + PAT_IDLE * 256);   // 2 frames -> slots 8, 9
 ```
 
-> **Index 0 is transparent in a sprite** every `0` in the miner's art lets the background show through,
+> **Index 0 is transparent in a sprite:** every `0` in the miner's art lets the background show through,
 > which is what gives him a _shape_ instead of a square. (Same all-zero byte that leaves slot 0 the black sky.)
 
 ### 2.3 Let anim.lib run it
 
-The player lives in **world pixel** coordinates (not screen `scene_draw` converts that for us):
+The player lives in **world pixel** coordinates (not screen; `scene_draw` converts that for us):
 
 ```c
     var int player_x = 0;   var int player_y = 0;
@@ -253,17 +253,17 @@ At boot, after `build_world()`, place him and start the clip:
 ```
 
 `anim_play(entity, base, count, period)` starts a clip; from there `anim.lib` tracks time itself. Each
-frame we ask `anim_pat(0)` which slot to draw _now_ it returns 8 or 9 by elapsed time, so the animation
+frame we ask `anim_pat(0)` which slot to draw _now_: it returns 8 or 9 by elapsed time, so the animation
 runs at the same speed no matter the frame rate.
 
 > **The `period` is your LibreSprite frame duration.** The build read the duration you set per frame
 > and wrote it into `clip_period[]` (in `generated/deeper_assets.gen.txt`), indexed by asset id. Passing
-> `clip_period[ANIM_MINER_ID]` means the speed you drew in LibreSprite is the speed it plays set it in
+> `clip_period[ANIM_MINER_ID]` means the speed you drew in LibreSprite is the speed it plays: set it in
 > the editor, not in code.
 
 ### 2.4 Draw the miner
 
-Sprites go through a tiny cast each frame clear it, add the player at his world position, draw. Put
+Sprites go through a tiny cast each frame: clear it, add the player at his world position, draw. Put
 these three lines between `scene_stream(...)` and `ppu_present()`:
 
 ```c
@@ -288,15 +288,15 @@ top-left) and hands it to the PPU as a sprite.
 >
 > 📄 Full source: [`examples/tutorial/ch02.txt`](../examples/tutorial/ch02.txt)
 
-He's just standing there but he's a real sprite at a real world position, animating on his own clock.
+He's just standing there, but he's a real sprite at a real world position, animating on his own clock.
 In Chapter 3 we give him weight: gravity, walking, and a jump.
 
 ---
 
-## Chapter 3 Gravity, walk & jump
+## Chapter 3: Gravity, walk & jump
 
 This is the chapter that turns a picture into a game. `lib/platform.lib` gives the miner velocity and
-gravity, and slides him along solid tiles colliding against the **same grid we drew**. A tile is solid
+gravity, and slides him along solid tiles, colliding against the **same grid we drew**. A tile is solid
 purely because of its `tile_flags` entry, so the world you painted _is_ the level geometry. The physics
 is all code; the only new art is the walk and jump clips already in your pak.
 
@@ -314,7 +314,7 @@ steady feel):
 
 This is the payoff of Chapter 1's "one grid, two readers." The renderer reads `world` to draw tiles; the
 physics reads the _same_ `world` (through `tile_flags`, testing bit 0 for solid) to decide what to stand
-on. Dirt and rock are solid, air isn't and that falls out of the table, not special-case code.
+on. Dirt and rock are solid, air isn't, and that falls out of the table, not special-case code.
 
 ### 3.2 Turn input into one physics step
 
@@ -331,7 +331,7 @@ Each frame, read the d-pad into a direction and a jump, then take one step:
 ```
 
 `plat_update(input_x, jump_pressed)` takes `input_x` as −1/0/+1 (walk) and a jump _only on the frame A is
-freshly pressed_ that's what `button_pressed` gives you (an edge, not a hold), so tapping jumps once.
+freshly pressed_: that's what `button_pressed` gives you (an edge, not a hold), so tapping jumps once.
 For edges to work, call `buttons_update()` once per frame (we put it just before `ppu_present`).
 
 ### 3.3 Draw him where the physics put him
@@ -348,7 +348,7 @@ Swap Chapter 2's fixed position for the live one, and flip the sprite to face hi
 
 ### 3.4 Animate his state
 
-The pak has walk and jump sheets too DMA them to their slots (alongside the idle DMA from Chapter 2):
+The pak has walk and jump sheets too; DMA them to their slots (alongside the idle DMA from Chapter 2):
 
 ```c
     const PAT_WALK = 10;   // 3 frames -> slots 10,11,12
@@ -361,7 +361,7 @@ The pak has walk and jump sheets too DMA them to their slots (alongside the idle
 ```
 
 Then each frame, pick the clip that matches his state. `anim_play` only restarts a clip when it
-_changes_, so calling it every frame is fine hold a walk and it keeps its phase:
+_changes_, so calling it every frame is fine: hold a walk and it keeps its phase:
 
 ```c
             if plat_grounded == 0 { anim_play(0, PAT_JUMP, 2, clip_period[ANIM_MINER_JUMP_ID]); }
@@ -369,7 +369,7 @@ _changes_, so calling it every frame is fine hold a walk and it keeps its phase:
                    else { anim_play(0, PAT_WALK, 3, clip_period[ANIM_MINER_WALK_ID]); } }
 ```
 
-Airborne → jump clip; on the ground and moving → walk; standing still → idle each at the frame speed you
+Airborne → jump clip; on the ground and moving → walk; standing still → idle, each at the frame speed you
 set for it in LibreSprite (`clip_period[...]`). This replaces the single boot-time `anim_play` we started
 with.
 
@@ -379,7 +379,7 @@ with.
 > python tools/build_game.py deeper
 > ```
 >
-> **←/→** to walk, **A** to jump. He falls out of the air, lands on the dirt, and runs along it
+> **←/→** to walk, **A** to jump. He falls out of the air, lands on the dirt, and runs along it,
 > playing his walk cycle as he moves and his jump pose in the air. The camera doesn't follow yet (that's
 > Chapter 5), so stay on-screen for now.
 >
@@ -387,21 +387,21 @@ with.
 >
 > 📄 Full source: [`examples/tutorial/ch03.txt`](../examples/tutorial/ch03.txt)
 
-That's a platformer. He can move, but he can't yet do the one thing this game is about **dig**. That's
+That's a platformer. He can move, but he can't yet do the one thing this game is about: **dig**. That's
 next, and it's where the "one grid" idea really pays off.
 
 ---
 
-## Chapter 4 Dig!
+## Chapter 4: Dig!
 
-Here's the whole reason we built the world as a grid. To dig, we change one byte `world[idx] = AIR`
+Here's the whole reason we built the world as a grid. To dig, we change one byte (`world[idx] = AIR`)
 and _two_ things happen at once: the tile vanishes from the screen (the renderer reads `world`) and it
 stops being solid (the physics reads `world`). No "update the collision map" step, no re-render request.
 One write, both payoffs.
 
 ### 4.1 Aim at a tile
 
-Each frame, work out which tile the miner points at the one just past his body in the way he's facing,
+Each frame, work out which tile the miner points at: the one just past his body in the way he's facing,
 or the tile under his feet (**Down**) / above his head (**Up**):
 
 ```c
@@ -415,7 +415,7 @@ or the tile under his feet (**Down**) / above his head (**Up**):
             } }
 ```
 
-Then check it's in bounds and _diggable_ bit 2 of its `tile_flags` (dirt has it, stone doesn't):
+Then check it's in bounds and _diggable_: bit 2 of its `tile_flags` (dirt has it, stone doesn't):
 
 ```c
             dig_now = 0;
@@ -427,7 +427,7 @@ Then check it's in bounds and _diggable_ bit 2 of its `tile_flags` (dirt has it,
 
 ### 4.2 Swing, then break
 
-Digging isn't instant hold **B** and the miner works the tile for `DIG_TIME` frames, then it breaks. A
+Digging isn't instant: hold **B** and the miner works the tile for `DIG_TIME` frames, then it breaks. A
 little state tracks which tile he's on (aim elsewhere and the timer restarts):
 
 ```c
@@ -446,13 +446,13 @@ little state tracks which tile he's on (aim elsewhere and the timer restarts):
             } else { digging = 0; }
 ```
 
-That one line `world[...] = T_AIR` is the payoff. Next frame the renderer draws air there, and the
+That one line, `world[...] = T_AIR`, is the payoff. Next frame the renderer draws air there, and the
 physics lets him walk (or fall) into it: dig down and gravity drops him into the shaft; dig sideways and
 he steps through.
 
 ### 4.3 The swing animation
 
-While digging, play the 5-frame mining clip it takes priority over walk/idle/jump:
+While digging, play the 5-frame mining clip; it takes priority over walk/idle/jump:
 
 ```c
             if digging == 1 { anim_play(0, PAT_MINE, 5, clip_period[ANIM_MINER_MINE_ID]); }
@@ -465,28 +465,28 @@ While digging, play the 5-frame mining clip it takes priority over walk/idle/jum
 > python tools/build_game.py deeper
 > ```
 >
-> Stand on the dirt and hold **B** he swings his pick and a tile breaks. **Down + B** mines straight
+> Stand on the dirt and hold **B**: he swings his pick and a tile breaks. **Down + B** mines straight
 > down and drops him into the shaft; **Up + B** breaks the block above his head. Stone (the border) won't
-> budge it isn't diggable.
+> budge; it isn't diggable.
 >
 > ![Chapter 4 checkpoint](img/ch04.png)
 >
 > 📄 Full source: [`examples/tutorial/ch04.txt`](../examples/tutorial/ch04.txt)
 
 You now have the entire core loop: a digger tunnelling through a destructible world. Everything from here
-adds richness but _this is the game_. Next, we let the camera follow him down into the deep.
+adds richness, but _this is the game_. Next, we let the camera follow him down into the deep.
 
 ---
 
-## Chapter 5 Down the mine
+## Chapter 5: Down the mine
 
-The mine is meant to be _deep_ far taller than the screen. Two things change: the world becomes a real,
+The mine is meant to be _deep_, far taller than the screen. Two things change: the world becomes a real,
 big, hand-designed place (not a `build_world` loop), and the camera **follows** the miner down into it.
 
 ### 5.1 Paint the map, import it
 
 Hand-typing a 100×100 grid would be miserable, so we _paint_ it. In LibreSprite, make an indexed PNG
-where **one pixel = one tile** here `assets/deeper/maps/deeper_map.png`, 100×100: a stone cap, a band of open
+where **one pixel = one tile**: here `assets/deeper/maps/deeper_map.png`, 100×100: a stone cap, a band of open
 **dirt-background** at the top (the surface), then solid dirt below. A legend maps each palette index to a
 tile id + its flags:
 
@@ -502,7 +502,7 @@ flags solid=0 dig=2 ore=4 hazard=3
 ```
 
 The map is painted with everything already in it: a ladder shaft, ore veins, and lava pools. For now
-they're just **scenery** we draw them so you can see what's coming, and wire up their behaviour in the
+they're just **scenery**: we draw them so you can see what's coming, and wire up their behaviour in the
 chapters that introduce them. The one property that matters this chapter is that **dirt-background** (slot
 3) has _no_ solid flag: you walk and fall through it, and it's what a carved tunnel reads as behind you.
 
@@ -544,7 +544,7 @@ map's edges:
             scene_follow(plat_x, plat_y, MAP_W, MAP_H);   // just before cmd_reset()
 ```
 
-`scene_stream` already draws whatever window the camera points at, so that's all it takes dig down and
+`scene_stream` already draws whatever window the camera points at, so that's all it takes: dig down and
 the world scrolls to keep him in view.
 
 ### 5.3 Digging reveals the wall
@@ -585,17 +585,17 @@ The text plane draws on top of the tiles and sprites, so a HUD costs just a coup
 >
 > 📄 Full source: [`examples/tutorial/ch05.txt`](../examples/tutorial/ch05.txt)
 
-The spine is complete a digger tunnelling a real, deep, authored mine, camera and all. From here we
+The spine is complete: a digger tunnelling a real, deep, authored mine, camera and all. From here we
 make it a _game_: a surface to return to, torchlight, ore, danger, sound, and saved progress.
 
 ---
 
-## Chapter 6 The surface & the descent
+## Chapter 6: The surface & the descent
 
-A mine needs somewhere to come _up_ to. This chapter adds a second place a grassy **surface** with your
-base and a **ladder** that joins it to the mine: drop into the ladder hole to descend, press UP at the
+A mine needs somewhere to come _up_ to. This chapter adds a second place, a grassy **surface** with your
+base, and a **ladder** that joins it to the mine: drop into the ladder hole to descend, press UP at the
 ladder in the mine to climb back out. (The grass and base art are placeholders; the machinery is what
-matters swap in real tiles later.)
+matters; swap in real tiles later.)
 
 ### 6.1 One active map, by pointer
 
@@ -606,7 +606,7 @@ live, and everything reads _that_:
     var int cur_world = 0;   var int cur_w = 0;   var int cur_h = 0;   var int cur_map = 0;
 ```
 
-Switching maps is just re-pointing it the physics, the renderer, and the dig all follow along:
+Switching maps is just re-pointing it; the physics, the renderer, and the dig all follow along:
 
 ```c
     void go_to_surface() {
@@ -626,7 +626,7 @@ else needs to know which map it's on.
 
 ### 6.2 The surface is a second painted map
 
-The surface is authored exactly like the mine a small indexed PNG (`assets/deeper/maps/deeper_entrance_map.png`,
+The surface is authored exactly like the mine: a small indexed PNG (`assets/deeper/maps/deeper_entrance_map.png`,
 30×20: sky, a grass floor, your base building, and a ladder shaft cut into the ground) with its own legend.
 Its tile ids match the mine's, so the shared `tile_flags` still fits. Bake it with a second row, under a
 `SURF` prefix so its arrays don't collide with the mine's; the build writes `generated/deeper_surface.gen.txt`:
@@ -638,13 +638,13 @@ bake     surface  maps/deeper_entrance_map.png  maps/deeper_entrance_legend.txt 
 include "generated/deeper_surface.gen.txt";    // SURF_world[] / SURF_MAP_W / SURF_MAP_H
 ```
 
-No `build_surface` in code the map arrives already filled, just like the mine.
+No `build_surface` in code: the map arrives already filled, just like the mine.
 
 ### 6.3 The ladder between them
 
 The two maps are joined by a **ladder** (tile 6), which is _non-solid_. On the surface it's a hole in the
 ground: walk into it and you drop through, and touching it sends you down (edge-detected with `on_ladder`
-so it fires once). In the mine, the ladder sits at the top where you arrive press **UP** while you're
+so it fires once). In the mine, the ladder sits at the top where you arrive; press **UP** while you're
 against it to climb back out:
 
 ```c
@@ -666,7 +666,7 @@ the surface stops a stray mid-air read from re-triggering the drop.
 
 ### 6.4 One dig, two maps
 
-The dig from Chapters 4–5 barely changes it just reads and writes through the pointer now, so it works
+The dig from Chapters 4–5 barely changes: it just reads and writes through the pointer now, so it works
 on whichever map is live (and the surface's grass/stone simply aren't diggable):
 
 ```c
@@ -688,23 +688,23 @@ on whichever map is live (and the surface's grass/stone simply aren't diggable):
 >
 > 📄 Full source: [`examples/tutorial/ch06.txt`](../examples/tutorial/ch06.txt)
 
-> **This is the "swap the active world" way** dead simple, and right for a couple of hand-made maps.
+> **This is the "swap the active world" way:** dead simple, and right for a couple of hand-made maps.
 > For _many_ maps, or maps too big to keep resident at once, EMU16's `map.lib` streams pak-loaded maps
-> that carry their own warps and spawns (`map_set.py` builds them) the scale-up, covered in the appendix.
+> that carry their own warps and spawns (`map_set.py` builds them); that is the scale-up, covered in the appendix.
 
-Two places, one ladder between them. Next we head back underground and turn the lights off torchlight.
+Two places, one ladder between them. Next we head back underground and turn the lights off: torchlight.
 
 ---
 
-## Chapter 7 Torchlight
+## Chapter 7: Torchlight
 
-Down in the mine it should be _dark_ just a pool of light around the miner's lamp. So far `scene_stream`
+Down in the mine it should be _dark_: just a pool of light around the miner's lamp. So far `scene_stream`
 has faithfully drawn every visible tile; now we write our own push that decides, per tile, whether it's
 close enough to be lit.
 
 ### 7.1 Your own tile push
 
-`scene_stream` is short it walks the on-screen window and pushes each tile. We copy that loop into a
+`scene_stream` is short: it walks the on-screen window and pushes each tile. We copy that loop into a
 `light_stream` and add one decision per cell: draw the real tile if it's within the torch radius of the
 miner, otherwise draw tile 0 (black).
 
@@ -725,11 +725,11 @@ miner, otherwise draw tile 0 (black).
 ```
 
 `dx*dx + dy*dy <= LIT_R2` is a circle, so the lit area is a round bubble centred on the miner. (`cu8` and
-`scene_cam_x/y` are the same PPU/camera pieces `scene_stream` uses we're just rebuilding it with a rule.)
+`scene_cam_x/y` are the same PPU/camera pieces `scene_stream` uses; we're just rebuilding it with a rule.)
 
 ### 7.2 Dark below, daylight above
 
-Torchlight only makes sense underground the surface is broad daylight. So pick the push by which map
+Torchlight only makes sense underground; the surface is broad daylight. So pick the push by which map
 you're on:
 
 ```c
@@ -745,14 +745,14 @@ The miner is a _sprite_, drawn on top of the tiles, so he's always visible in hi
 > python tools/build_game.py deeper
 > ```
 >
-> Drop into the mine and it falls to darkness a round bubble of tiles around you, black beyond. Dig
+> Drop into the mine and it falls to darkness: a round bubble of tiles around you, black beyond. Dig
 > around and the light moves with you. The surface stays bright.
 >
 > ![Chapter 7 checkpoint](img/ch07.png)
 >
 > 📄 Full source: [`examples/tutorial/ch07.txt`](../examples/tutorial/ch07.txt)
 
-> **Why tile-granular?** The PPU has no per-pixel shading, so light is decided a whole tile at a time
+> **Why tile-granular?** The PPU has no per-pixel shading, so light is decided a whole tile at a time,
 > which is exactly the blocky, lantern-lit look old mining games have. A softer edge is easy to add: in a
 > one-tile ring just outside the bright radius, draw a _dim_ variant of each tile (bake a darker tileset),
 > for a lit → dim → black gradient. Two bands here; three is a small step up.
@@ -761,12 +761,12 @@ The mine has atmosphere now. Next it gets a _point_: ore to find, and somewhere 
 
 ---
 
-## Chapter 8 Ore & the shop
+## Chapter 8: Ore & the shop
 
 Digging is satisfying, but so far it leads nowhere. This chapter gives it a _point_: **ore** buried in the
 dirt, an **inventory** that fills as you dig it out, and a **shop** at your base that turns ore into money
 and money into a wider torch. Every piece rides on the fused byte-grid you already have: ore is "just
-another tile" with one extra flag bit. (The ore art is a placeholder swap it later.)
+another tile" with one extra flag bit. (The ore art is a placeholder; swap it later.)
 
 ### 8.1 The ore tile already exists
 
@@ -780,8 +780,8 @@ flags solid=0 dig=2 ore=4
 ```
 
 Nothing in the _tool_ knows what "ore" means; it just ORs bit 4 (`ore=4`) into that tile's flag byte
-(`tile_flags[7] = 21`). The **code** decides what the bit does the same meaning-agnostic split `tile_flags`
-has had since Chapter 1. So this chapter adds no art and no map work just the meaning. Name the bit:
+(`tile_flags[7] = 21`). The **code** decides what the bit does: the same meaning-agnostic split `tile_flags`
+has had since Chapter 1. So this chapter adds no art and no map work, just the meaning. Name the bit:
 
 ```c
     const T_ORE = 7;
@@ -790,7 +790,7 @@ has had since Chapter 1. So this chapter adds no art and no map work just the me
 
 ### 8.2 It's already in the ground
 
-Because the veins are painted into the PNG, the ore is sitting in `world[]` the moment the map loads
+Because the veins are painted into the PNG, the ore is sitting in `world[]` the moment the map loads:
 no scatter pass, no RNG, and it's the same every run because it's authored, not generated. (The mine PNG
 uses palette index 4 for ore; the legend turns that into tile 7.) All that's left is to make _breaking_ an
 ore tile pay off.
@@ -815,10 +815,10 @@ ore, and `tile_flags` already told you it was.
 
 ### 8.4 A shop at the base
 
-Ore is worth nothing until you can sell it. Stand near your base on the surface (a column range `plat_x`
+Ore is worth nothing until you can sell it. Stand near your base on the surface (a column range, `plat_x`
 in tiles 3–7) and the game reads two buttons: **X** sells everything you're carrying, **Y** buys a torch
 upgrade if you can afford it. (We use X/Y, not the d-pad, because UP/DOWN are already the dig-aim
-directions reusing them would sell ore every time you tried to mine upward at the base.)
+directions; reusing them would sell ore every time you tried to mine upward at the base.)
 
 ```c
     const ORE_PRICE  = 5;    // money per ore sold
@@ -833,12 +833,12 @@ directions reusing them would sell ore every time you tried to mine upward at th
             } } }
 ```
 
-`button_pressed` (the edge, not the hold) means one tap sells or buys _once_ hold X and you won't dump
+`button_pressed` (the edge, not the hold) means one tap sells or buys _once_: hold X and you won't dump
 your ore frame after frame.
 
 ### 8.5 A torch you can upgrade
 
-Chapter 7's torch radius was a `const`. To let the shop widen it, make it a **variable** the only change
+Chapter 7's torch radius was a `const`. To let the shop widen it, make it a **variable**, the only change
 to `light_stream`:
 
 ```c
@@ -857,7 +857,7 @@ you're standing in the shop.
 > python tools/build_game.py deeper
 > ```
 >
-> Drop into the mine and dig gold tiles glint in the torchlight, and **ORE** ticks up as you break them.
+> Drop into the mine and dig: gold tiles glint in the torchlight, and **ORE** ticks up as you break them.
 > Head back to the base, tap **X** to cash out and **Y** to buy a wider torch, then dive again.
 >
 > ![Chapter 8 checkpoint](img/ch08.png)
@@ -865,20 +865,20 @@ you're standing in the shop.
 > 📄 Full source: [`examples/tutorial/ch08.txt`](../examples/tutorial/ch08.txt)
 
 > **One bit, a whole mechanic.** Ore cost you a legend line (painted into the map already) and one `if` in
-> the dig no new array, no entity list, no collision code. That's the fused byte-grid paying off again: the
-> tile _is_ the world, the picture, and now the loot, all from one byte. The next property hazards, in the
-> next chapter slots in exactly the same way: one more flag bit.
+> the dig: no new array, no entity list, no collision code. That's the fused byte-grid paying off again: the
+> tile _is_ the world, the picture, and now the loot, all from one byte. The next property (hazards, in the
+> next chapter) slots in exactly the same way: one more flag bit.
 
 The mine has a purpose now: dig deeper, get richer, see farther. Next we make it _dangerous_.
 
 ---
 
-## Chapter 9 Hazards & health
+## Chapter 9: Hazards & health
 
 So far the only thing stopping you is stone. This chapter adds **teeth**: **lava** that burns you where you
 stand, **fall damage** when you drop too far, **HP** with a moment of invincibility after each hit, and a
-blackout that dumps you back at the surface when it runs out. The lava check finally puts `plat_flag_at`
-a Phase-0 hook that's had no caller until now to work, and fall damage turns out to hide a nice gotcha.
+blackout that dumps you back at the surface when it runs out. The lava check finally puts `plat_flag_at`,
+a `platform.lib` probe nothing has called yet, to work, and fall damage turns out to hide a nice gotcha.
 (The lava art is a placeholder.)
 
 ### 9.1 The lava tile already exists
@@ -891,7 +891,7 @@ flags solid=0 dig=2 ore=4 hazard=3
 5 8 solid hazard   # lava -- solid, NOT diggable, hurts on contact
 ```
 
-`hazard` is **bit 3**, so `tile_flags[8] = 9` (solid + hazard, and _not_ diggable you route around lava,
+`hazard` is **bit 3**, so `tile_flags[8] = 9` (solid + hazard, and _not_ diggable: you route around lava,
 you can't shovel it away). The slot shift and the lava DMA also happened in Chapter 5 (lava owns tile slot
 8, which pushed the sprite clips up to start at slot 9). So, exactly like ore, this chapter adds only the
 _meaning_. Name the tile and its bit:
@@ -904,12 +904,12 @@ _meaning_. Name the tile and its bit:
 ### 9.2 It's already in the ground
 
 The lava pools are painted right into the mine PNG (palette index 5 → tile 8), down deep and away from the
-surface. No scatter pass they're sitting in `world[]` the moment the map loads, the same every run because
+surface. No scatter pass: they're sitting in `world[]` the moment the map loads, the same every run because
 they're authored. This chapter is all reaction.
 
 ### 9.3 HP, damage & i-frames
 
-Health is two globals the hit points and an invincibility countdown:
+Health is two globals: the hit points and an invincibility countdown:
 
 ```c
     const MAX_HP    = 3;
@@ -917,17 +917,17 @@ Health is two globals the hit points and an invincibility countdown:
     var int hp = 3;   var int inv = 0;
 ```
 
-**Lava** is the easy hit: sample the tile under his feet with `plat_flag_at` `platform.lib`'s generic
-tile-property probe and if the hazard bit is set, he's burning.
+**Lava** is the easy hit: sample the tile under his feet with `plat_flag_at` (`platform.lib`'s generic
+tile-property probe), and if the hazard bit is set, he's burning.
 
 **Fall damage** looks easy too, and there's a tempting trap. `platform.lib` even hands you `plat_impact`,
 the speed he hit the ground at this frame, so `if plat_impact > threshold` seems obvious. But it _doesn't
 work_: fall speed caps at terminal velocity, and a normal jump rises high enough to come back down already
-at terminal. A harmless hop lands exactly as fast as a killer drop speed can't tell them apart, so every
+at terminal. A harmless hop lands exactly as fast as a killer drop; speed can't tell them apart, so every
 jump would cost a heart.
 
 What you actually mean by "a long fall" is **distance**, not speed: how far _below the spot he last stood_
-does he land? A pure vertical jump lands right back where it launched zero drop however powerful it was.
+does he land? A pure vertical jump lands right back where it launched: zero drop, however powerful it was.
 So remember his height whenever he's grounded, and on the frame he touches down, measure the difference:
 
 ```c
@@ -954,14 +954,14 @@ Now the damage check is two conditions, gated by the i-frame timer:
 ```
 
 The i-frame gate is what makes lava survivable: you take **one** hit, then have `INV_TIME` frames to scramble
-off before it bites again three seconds of grace across three hearts. And because fall damage keys off drop
+off before it bites again: three seconds of grace across three hearts. And because fall damage keys off drop
 distance, jumping around and digging down a tile at a time are always free; only pitching yourself down a
 deep shaft hurts.
 
 ### 9.4 A damage flash (live palette edit)
 
 Getting hit should be _visible_. Instead of blinking the sprite, we flash the screen white for a few frames
-using **`ppu_pal1`** the cheapest effect on the machine, a single write into the PPU's palette RAM (PRAM).
+using **`ppu_pal1`**, the cheapest effect on the machine, a single write into the PPU's palette RAM (PRAM).
 Set a short timer on a hit:
 
 ```c
@@ -982,14 +982,14 @@ Then, after drawing, whiten the miner's palette entries while the timer runs and
 ```
 
 `ppu_pal1(idx, rgb565)` recolours one palette entry there and then. Because the dirt tiles share the miner's
-colours, whitening those entries flashes the _whole mine_ white for an instant a big, dramatic, very retro
+colours, whitening those entries flashes the _whole mine_ white for an instant: a big, dramatic, very retro
 "ouch." The restore has to land on a frame with no `ppu_pal1` queued (otherwise the queued white overwrites
 it), so we do it the frame _after_ the flash ends.
 
 ### 9.5 Grace on descent, and a HUD that forgets
 
-Two small fixes fall out of adding damage. First, dropping down the ladder into the mine is a short fall
-and respawns land you above the grass so `go_to_mine` (and `go_to_surface`) hand out an `inv = INV_TIME`
+Two small fixes fall out of adding damage. First, dropping down the ladder into the mine is a short fall,
+and respawns land you above the grass, so `go_to_mine` (and `go_to_surface`) hand out an `inv = INV_TIME`
 grace window on spawn, which keeps the arrival from ever costing a heart.
 
 Second, the text plane _persists_ between frames. `DEPTH` is drawn underground and nothing overwrites it up
@@ -1009,7 +1009,7 @@ stray digit behind):
 > python tools/build_game.py deeper
 > ```
 >
-> Dig down far enough and you'll find glowing pools step on one and you flash, lose a heart, and had
+> Dig down far enough and you'll find glowing pools: step on one and you flash, lose a heart, and had
 > better hop off. Carve a deep shaft and jump in: you hit the bottom hard and lose one too. Run out of
 > hearts and you wake up back at your base with your ore intact.
 >
@@ -1017,29 +1017,29 @@ stray digit behind):
 >
 > 📄 Full source: [`examples/tutorial/ch09.txt`](../examples/tutorial/ch09.txt)
 
-> **A Phase-0 hook pays off and one lesson.** `plat_flag_at` was built into `platform.lib` chapters ago
+> **A waiting hook pays off, and one lesson.** `plat_flag_at` has been in `platform.lib` all along
 > with no caller; this is the chapter that needed it, and it slotted in without a library edit. The fall-
 > damage detour is the lesson: the _obvious_ tool (`plat_impact`) is the wrong one, because terminal velocity
-> flattens a jump and a plunge to the same number reach for the quantity you actually mean (distance), not
+> flattens a jump and a plunge to the same number. Reach for the quantity you actually mean (distance), not
 > the one that's handed to you. Past that, it's the usual story: a hazard is one flag bit plus a couple of
 > `if`s, and health is just a running total and a countdown. No new engine, no entity system.
 
-That's a full loop descend, dig, get rich, get hurt, climb out. What's missing is _feel_: sound. Next we
+That's a full loop: descend, dig, get rich, get hurt, climb out. What's missing is _feel_: sound. Next we
 give the mine a voice.
 
 ---
 
-## Chapter 10 Sound & music
+## Chapter 10: Sound & music
 
 The mine has been silent this whole time. This chapter gives it a **looping theme** playing underneath
-everything, plus three **sound effects** a thunk when a tile breaks, a chime when ore drops, a buzz when
+everything, plus three **sound effects**: a thunk when a tile breaks, a chime when ore drops, a buzz when
 you're hurt. Music is a pak asset authored with a tool (just like the art and the map); SFX are a few
 instrument envelopes triggered from the events you already have.
 
 ### 10.1 Author a theme in MML
 
 You don't hand-write note tables any more than you hand-write pixel bytes. Songs are written in **MML** (Music
-Macro Language) a compact text format and compiled by `tools/mml.py`. Here's the spine of the mine
+Macro Language), a compact text format, and compiled by `tools/mml.py`. Here's the spine of the mine
 theme: define instruments (a volume envelope, a duty/timbre shape, maybe vibrato or a noise mode), then a
 line of notes per channel.
 
@@ -1074,7 +1074,7 @@ python tools/mml.py assets/deeper/music/deeper.mml --preview
 
 ### 10.2 Pack the song with the art
 
-The song rides in the same `.pak` as the sprites it's just one more asset. Add it to the recipe, below
+The song rides in the same `.pak` as the sprites; it's just one more asset. Add it to the recipe, below
 the sprites, and rebuild:
 
 ```
@@ -1091,7 +1091,7 @@ buffer to load it into:
 
 ### 10.3 Load it and drive the sequencer
 
-Two new libraries `apu.lib` (the sound chip) and `music.lib` (the sequencer). One call loads the song from
+Two new libraries: `apu.lib` (the sound chip) and `music.lib` (the sequencer). One call loads the song from
 the pak, uploads _its_ instruments, and starts it:
 
 ```c
@@ -1143,7 +1143,7 @@ channel from the music and hands it back when the effect ends:
             if hurt == 1 { hp = hp - 1; inv = INV_TIME; sfx_play(1, N_A4, INST_SFX_HURT, 12, 3); }
 ```
 
-The `prio` argument arbitrates when two effects want the same channel the hurt buzz (3) outranks the ore
+The `prio` argument arbitrates when two effects want the same channel: the hurt buzz (3) outranks the ore
 chime (2), so getting hit is always audible.
 
 > **▶ Run it**
@@ -1155,14 +1155,14 @@ chime (2), so getting hit is always audible.
 > The theme fades in at the base and follows you down. Every tile you break thunks; ore dings a third above
 > it; a bad fall or a lick of lava buzzes. The music ducks for each effect and picks right back up.
 >
-> ![Chapter 10 checkpoint the mine theme's waveform](img/ch10.png)
+> ![Chapter 10 checkpoint: the mine theme's waveform](img/ch10.png)
 >
-> _(A checkpoint you hear, not see above is the theme's waveform; the drum heartbeat is the tall spikes.)_
+> _(A checkpoint you hear, not see: above is the theme's waveform; the drum heartbeat is the tall spikes.)_
 >
 > 📄 Full source: [`examples/tutorial/ch10.txt`](../examples/tutorial/ch10.txt)
 
 > **The APU is the PPU's twin.** Same shape as the graphics pipeline: author in a tool (MML instead of a
-> paint program), compile to a blob, pack it in the `.pak`, stream it at boot, then feed a _clock_ each frame
+> paint program), compile to a blob, pack it in the `.pak`, stream it at boot, then feed a _clock_ each frame:
 > `music_frame` is to the sequencer what `ppu_present` is to the screen. SFX layer on top by borrowing a
 > voice and returning it, so a handful of envelopes turn the events you already fire into a soundtrack.
 
@@ -1170,20 +1170,20 @@ One thing left before this is a _game_ and not just a session: it should remembe
 
 ---
 
-## Chapter 11 Save & load
+## Chapter 11: Save & load
 
 Right now every session starts from scratch. This chapter makes the world **persist**: climb out of the mine
 and your tunnels, ore, money, health, and torch are written to a save slot; boot again and it all comes back,
 the mine exactly as you left it. The trick is that a 100×100 grid of _mostly identical_ tiles compresses to
-almost nothing so we **run-length encode** it.
+almost nothing, so we **run-length encode** it.
 
 ### 11.1 What to save
 
 Two things: a handful of **scalars** (ore, money, hp, torch radius) and the **mine grid** (`world[]`, 10,000
-bytes). The surface is a static authored map, reloaded every boot, so it doesn't need saving only the mine
+bytes). The surface is a static authored map, reloaded every boot, so it doesn't need saving; only the mine
 changes as you dig it.
 
-Stored raw, the grid is 10 KB. But look at what's in it: long runs of the same tile a row of dirt, a band
+Stored raw, the grid is 10 KB. But look at what's in it: long runs of the same tile: a row of dirt, a band
 of background, a column of stone. That's the textbook case for **run-length encoding**: replace each run with
 a `(count, tile)` pair. A fresh mine RLEs to a few hundred bytes.
 
@@ -1230,7 +1230,7 @@ one-byte count can hold)?
 
 ### 11.3 How small is it?
 
-`sys_save` writes exactly the `off` bytes we filled, and those long runs collapse hard a fresh mine RLEs to
+`sys_save` writes exactly the `off` bytes we filled, and those long runs collapse hard: a fresh mine RLEs to
 around **400 bytes**. Even a heavily-tunnelled one stays a few KB; `SAVE_MAX` (12 KB) is just the buffer's
 capacity, and the `SAVE_MAX - 2` guard aborts the save (keeping the previous one) in the pathological case
 where digging fragments the runs past the buffer.
@@ -1261,7 +1261,7 @@ where digging fragments the runs past the buffer.
 
 ### 11.5 Save on the way out, load on boot
 
-At boot, ask whether a save exists load it, or start fresh. There's no world to generate the mine is the
+At boot, ask whether a save exists: load it, or start fresh. There's no world to generate; the mine is the
 authored map, already sitting in `world[]`:
 
 ```c
@@ -1270,7 +1270,7 @@ authored map, already sitting in `world[]`:
         go_to_surface();
 ```
 
-Then bank progress at the natural moment when you climb the ladder back out (and when you black out and
+Then bank progress at the natural moment, when you climb the ladder back out (and when you black out and
 wake at the base), with a brief `SAVED` banner as feedback:
 
 ```c
@@ -1283,7 +1283,7 @@ wake at the base), with a brief `SAVED` banner as feedback:
 > python tools/build_game.py deeper
 > ```
 >
-> Dig some tunnels, grab some ore, climb out a `SAVED` flashes. Quit, run it again: you're back at the base
+> Dig some tunnels, grab some ore, climb out: `SAVED` flashes. Quit, run it again: you're back at the base
 > with your money, and the mine still holds every tunnel you carved. (Delete `saves/deeper.0` to start over.)
 >
 > ![Chapter 11 checkpoint](img/ch11.png)
@@ -1291,24 +1291,24 @@ wake at the base), with a brief `SAVED` banner as feedback:
 > 📄 Full source: [`examples/tutorial/ch11.txt`](../examples/tutorial/ch11.txt)
 
 > **The byte-grid pays off one last time.** The same fused array that drew the world, reported collisions, and
-> held the loot now _is_ the save file and because it's mostly uniform, RLE shrinks 10 KB to a few hundred
+> held the loot now _is_ the save file, and because it's mostly uniform, RLE shrinks 10 KB to a few hundred
 > bytes for free. One array carried the entire game: picture, physics, loot, hazards, and now memory.
 
 And that's a game: a world you dig, an economy, danger, a soundtrack, and a save that remembers it all. The
-core loop is complete everything from here is yours.
+core loop is complete; everything from here is yours.
 
 ---
 
-## Chapter 12 Make it your own
+## Chapter 12: Make it your own
 
-The training wheels are off. _Deeper_ was never the point it was the excuse to build a little engine, and
+The training wheels are off. _Deeper_ was never the point; it was the excuse to build a little engine, and
 now you have one. What follows is a pile of ideas, not instructions: things you could reach for next, roughly
 easiest first. Pick whatever sounds fun and figure it out the same way we built everything else.
 
-**Deepen the world.** Make ore _tiers_ commoner rock up top, richer and rarer the further you fall, so every
+**Deepen the world.** Make ore _tiers_: commoner rock up top, richer and rarer the further you fall, so every
 descent is a gamble worth taking. Add rock you can't dig at all, gems that sparkle in the torchlight, hidden
 caverns behind a thin wall, pockets of underground water, or a background that scrolls slower than the
-foreground for a sense of depth. When one hand-painted mine stops feeling big enough, grow it or generate a
+foreground for a sense of depth. When one hand-painted mine stops feeling big enough, grow it, or generate a
 fresh one each trip.
 
 **Grow the economy.** Right now the shop sells one thing. Give it a proper counter: a stronger pickaxe that
@@ -1318,14 +1318,14 @@ Let prices climb as you buy, so wealth always feels a little scarce.
 
 **Raise the stakes.** Lava is only the first thing that wants you dead. Add creatures that skitter through
 your tunnels, rocks that fall when you dig beneath them, pockets of gas, an air supply that ticks down the
-deeper you go, a lantern that burns out. Make dying cost something a lost haul, a lost pickaxe and every
+deeper you go, a lantern that burns out. Make dying cost something (a lost haul, a lost pickaxe) and every
 trip down becomes a decision instead of a stroll.
 
 **Add juice.** Small touches sell a game more than big ones. Dust when a tile shatters, a flick of screen
 shake on a hard landing, a separate calm theme for the surface and a tense one for the deep, a bright little
-jingle the moment you strike a fat vein. You already have the palette flash reach for it more.
+jingle the moment you strike a fat vein. You already have the palette flash; reach for it more.
 
-**Give it a goal or don't.** A bottom to reach. A lost artifact to recover. A quota to hit before nightfall.
+**Give it a goal, or don't.** A bottom to reach. A lost artifact to recover. A quota to hit before nightfall.
 A story you dig up one carved sign at a time. Or leave it wide open and let players write their own reason to
 keep going down.
 
@@ -1335,4 +1335,4 @@ packed into flag bits; maps and music authored in real tools and streamed from a
 _digger_. Swap the art, redraw the maps, redefine the bits, and the same machinery is a farm, a dungeon
 crawl, a platformer, a puzzle box. The mine was just where we started.
 
-Whatever you make go make something. That was the whole point.
+Whatever you make, go make something. That was the whole point.
