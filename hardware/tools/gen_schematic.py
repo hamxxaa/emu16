@@ -207,11 +207,12 @@ FP_CP5 = "EMU16:CP_Radial_D5.0mm_P5.00mm"      # 10u, leads formed to 5.0 mm
 FP_CP10 = "Capacitor_THT:CP_Radial_D8.0mm_P5.00mm"   # 470u, 8x11
 FP_D = "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 FP_BTN = "Button_Switch_THT:SW_PUSH_6mm"
-FP_TERM2 = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"   # DEGSON DG127H-5.08-02P
-FP_SLIDE = "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"   # KLS7-SS06 slide switch, or 3 wires to a case-mounted one
+FP_TERM2 = "EMU16:TerminalBlock_1x02_P5.00mm_D10.4mm"   # 2-way screw terminal, 5.0 mm pitch (measured)
+FP_SLIDE = "EMU16:SW_Slide_KLS7-SS06_P3.00mm"   # KLS7-SS06 slide switch, or 3 wires to a case-mounted one
 FP_DEVKIT = "EMU16:ESP32-S3-DevKitC-1_Socket"
 FP_SJ = "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
 FP_HOLE = "MountingHole:MountingHole_3.2mm_M3"
+FP_HOLE_M2 = "MountingHole:MountingHole_2.2mm_M2"
 
 U1 = {1: "+3V3", 2: "+3V3", 3: NC, 4: "BTN_LEFT", 5: "BTN_UP", 6: "BTN_RIGHT", 7: "BTN_DOWN", 8: "BTN_A",
       9: "BTN_B", 10: "BTN_X", 11: "BTN_Y", 12: "U1_IO8", 13: "I2S_DIN", 14: NC, 15: "U1_IO9", 16: "U1_IO10",
@@ -286,7 +287,9 @@ PARTS += [
     ("D1", "Device:D_Schottky", "1N5819", FP_D, 320.04, 218.44, {1: "+5V_U1", 2: "+5V_SYS"}),
     ("D2", "Device:D_Schottky", "1N5819", FP_D, 320.04, 238.76, {1: "+5V_U2", 2: "+5V_SYS"}),
     # Optional shunt: fitted, both DevKits share one 5 V rail, so a USB cable in either board powers both and
-    # neither is left unpowered next to a running one. Fit it only if both DevKits have their own VBUS diode.
+    # neither is left unpowered next to a running one. Fit it only if both DevKits have a diode between each
+    # USB connector and their 5V rail (the YD-ESP32-S3 boards do; their IN-OUT jumper must be bridged so USB
+    # power reaches the 5V pin at all).
     ("JP1", "Jumper:Jumper_2_Open", "5V link", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
      345.44, 228.6, {1: "+5V_U1", 2: "+5V_U2"}),
 
@@ -294,7 +297,7 @@ PARTS += [
     ("BT1", "Device:Battery_Cell", "18650", "EMU16:BatteryHolder_18650_1x_P72.00mm", 340.36, 68.58, {1: "BAT_RAW", 2: "GND"}),
     # F1 limits a short on the battery wiring. D3 conducts if the cell is inserted backwards: it holds BAT+
     # at about -0.5 V and the fault current trips F1.
-    ("F1", "Device:Polyfuse", "FRK300-60F", "EMU16:PTC_Radial_W16.5mm_T3.0mm_P5.10mm", 325.12, 68.58,
+    ("F1", "Device:Polyfuse", "FRX300-60F", "EMU16:PTC_Disc_D23.6mm_P10.20mm_LyingFlat", 325.12, 68.58,
      {1: "BAT_RAW", 2: "BAT+"}),
     ("D3", "Device:D_Schottky", "1N5822", "Diode_THT:D_DO-201AD_P12.70mm_Horizontal", 386.08, 99.06,
      {1: "BAT+", 2: "GND"}),
@@ -302,6 +305,10 @@ PARTS += [
     ("R12", "Device:R", "100k", FP_R, 340.36, 99.06, {1: "BAT+", 2: "BAT_SENSE"}),
     ("R13", "Device:R", "100k", FP_R, 355.6, 116.84, {1: "BAT_SENSE", 2: "GND"}),
     ("C6", "Device:C", "100n", FP_C, 370.84, 116.84, {1: "BAT_SENSE", 2: "GND"}),
+    # Bulk capacitor on the powerbank board's battery side: it supplies the current pulses of the boost
+    # converter starting into a load, which the cell alone cannot deliver fast enough through the holder,
+    # F1 and the wiring (the FM5324 then sees the battery voltage dip, takes it for an overload and stops).
+    ("C7", "Device:C_Polarized", "470u", FP_CP10, 391.16, 116.84, {1: "BAT+", 2: "GND"}),
 ]
 BTNS = ["LEFT", "UP", "RIGHT", "DOWN", "A", "B", "X", "Y"]
 for i, b in enumerate(BTNS):
@@ -314,6 +321,12 @@ PARTS.append(("SW11", "Switch:SW_SPDT", "Mode (single/dual)", FP_SLIDE,
               124.46, 271.78, {1: "GND", 2: "PPU_EN", 3: NC}))
 for i in range(4):
     PARTS.append((f"H{i + 1}", "Mechanical:MountingHole", "M3", FP_HOLE, 200.66 + 10.16 * i, 27.94, {}))
+# M2 holes under the display module's four corner holes
+for i in range(4):
+    PARTS.append((f"H{i + 5}", "Mechanical:MountingHole", "M2", FP_HOLE_M2, 200.66 + 10.16 * i, 40.64, {}))
+# M2 holes under the SD module's two corner holes at the card-slot end (its socket holds the other end)
+for i in range(2):
+    PARTS.append((f"H{i + 9}", "Mechanical:MountingHole", "M2", FP_HOLE_M2, 200.66 + 10.16 * i, 53.34, {}))
 for i, net in enumerate(["GND", "+3V3", "+5V_U1"]):
     PARTS.append((f"#FLG0{i + 1}", "power:PWR_FLAG", "PWR_FLAG", "", 127.0 + 12.7 * i, 30.48, {1: net}))
 
