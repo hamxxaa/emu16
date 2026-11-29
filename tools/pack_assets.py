@@ -6,7 +6,7 @@ Usage:
 
 Writes:
     <out_basepath>.pak          the packed asset file (ships next to the .rom on flash/SD)
-    <out_basepath>_assets.txt   an include with one `var int ASSET_<NAME> = <id>;` per asset
+    <out_basepath>_assets.txt   an include with one `const ASSET_<NAME> = <id>;` per asset
 
 Manifest format (whitespace-separated, '#' starts a comment). One asset per line:
     <name> <type> <width> <height> <source>
