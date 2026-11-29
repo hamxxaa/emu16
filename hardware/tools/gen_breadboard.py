@@ -26,9 +26,10 @@ W, H = 1500, 960  # canvas
 # Schematic parts that the breadboard build replaces by direct wires (the two JST connectors) or leaves
 # out (the 1x04 test header: probe the strips directly).
 #
-# Also left out: D3 (the 1N5822's leads are too thick for a breadboard) and JP2-JP6 (solder jumpers that
-# stand in for U3 on the PCB; on a breadboard you would simply move wires).
-NOT_ON_BREADBOARD = {"J3", "J4", "J5", "D3", "JP2", "JP3", "JP4", "JP5", "JP6"}
+# Also left out: D3 (the 1N5822's leads are too thick for a breadboard), JP2-JP6 (solder jumpers that
+# stand in for U3 on the PCB; on a breadboard you would simply move wires) and C7, which is soldered
+# straight onto the powerbank board's B+ and B- pads: behind the breadboard's contacts it would not help.
+NOT_ON_BREADBOARD = {"J3", "J4", "J5", "D3", "C7", "JP2", "JP3", "JP4", "JP5", "JP6"}
 
 
 # ── connectivity model ───────────────────────────────────────────────────────────────────────────
@@ -265,7 +266,7 @@ def button(ref, label, p1, p2):
 
 
 def ptc(ref, p1, p2):
-    """Radial polyfuse, legs 5 mm apart."""
+    """Radial polyfuse; its legs (10.2 mm apart) are bent in to two columns."""
     leg(ref, 1, p1)
     leg(ref, 2, p2)
     mx, my = (p1.x + p2.x) / 2, (p1.y + p2.y) / 2
@@ -706,22 +707,32 @@ def wires_svg():
 
 
 STEPS = [
-    ("Rails and links between the breadboards", lambda l: l.startswith(("A top", "A −", "B top"))),
-    ("U3 (SN74LVC245ADWR on its adapter) and its short jumpers", lambda l: l.startswith("U3")),
-    ("Power and audio section (SW9, Q1, D1, D2, U4)", lambda l: l.startswith(("+5V", "U4", "C4", "BAT_SENSE", "SW9"))),
-    ("Buttons", lambda l: l.startswith("SW")),
-    ("U1 wires", lambda l: l.startswith("U1")),
-    ("U2 wires (two-chip mode only)", lambda l: l.startswith("U2")),
-    ("TFT and amplifier", lambda l: l.startswith(("TFT", "amp"))),
-    ("SD module", lambda l: l.startswith("SD") or "→ SD" in l or "← SD" in l),
-    ("Powerbank board and cell (last)", lambda l: l.startswith(("Powerbank", "cell"))),
+    ("Rails and links between the breadboards", lambda l: l.startswith(("A top", "A −", "B top")),
+     "With the multimeter on continuity: each rail end to end, and each link between the two breadboards."),
+    ("U3 (SN74LVC245ADWR on its adapter) and its short jumpers", lambda l: l.startswith("U3"), None),
+    ("Power and audio section (SW9, Q1, D1, D2, U4)", lambda l: l.startswith(("+5V", "U4", "C4", "BAT_SENSE", "SW9")), None),
+    ("Buttons", lambda l: l.startswith("SW"), None),
+    ("U1 wires", lambda l: l.startswith("U1"),
+     "Plug in U1 alone on USB and flash board_test. U4's output (column 39) reads 3.3 V. "
+     "<code>m</code>: IO2 = 0, IO41 = 1. <code>b</code>: every button prints pressed, then released."),
+    ("U2 wires (two-chip mode only)", lambda l: l.startswith("U2"),
+     "Plug in U2 and power both boards. <code>m</code> on U1: IO2 = 1 with SW11 on DUAL, 0 on SINGLE."),
+    ("TFT and amplifier", lambda l: l.startswith(("TFT", "amp")),
+     "SW11 on SINGLE. <code>d</code>: the screen shows red, green, blue, white, then EMU16. "
+     "<code>t</code>: two notes, the second one higher. Then flash <code>auto</code> on both boards (U2 with SW11 on DUAL): "
+     "the menu comes up in both SW11 positions, and moving SW11 restarts U1."),
+    ("SD module", lambda l: l.startswith("SD") or "→ SD" in l or "← SD" in l,
+     "With board_test on U1 and a card in: <code>s</code> prints the card type, its size and its files."),
+    ("Powerbank board and cell (last)", lambda l: l.startswith(("Powerbank", "cell")),
+     "USB cables out. SW9 on: the board starts from the cell without pressing the module's button, in both SW11 positions. "
+     "With board_test on U1, <code>v</code> reads the cell voltage. SW9 off: everything goes dark."),
 ]
 
 
 def wire_table():
     rows = []
     seen = set()
-    for title, pred in STEPS:
+    for title, pred, check in STEPS:
         items = [(i, w) for i, w in enumerate(wires) if i not in seen and pred(w[4] or "")]
         if not items:
             continue
@@ -731,6 +742,8 @@ def wire_table():
             rows.append(f'<tr data-net="{html.escape(net)}"><td><input type="checkbox" id="w{i}" aria-label="fitted"></td>'
                         f'<td><span class="sw" style="background:{color(net)}"></span>{html.escape(label or "")}</td>'
                         f'<td class="m">{html.escape(a.label)} → {html.escape(b.label)}</td><td class="m">{html.escape(net)}</td></tr>')
+        if check:
+            rows.append(f'<tr class="chk"><td></td><td colspan="3"><b>Check:</b> {check}</td></tr>')
     assert len(seen) == len(wires), [w[4] for i, w in enumerate(wires) if i not in seen]
     return "\n".join(rows)
 
@@ -742,12 +755,12 @@ def parts_list():
         ("R1–R5", "33 Ω", "A, columns 12–16, across the channel"),
         ("R6–R10", "33 Ω", "A, columns 18–22, across the channel"),
         ("R11", "10 kΩ", "A, bottom + rail → j9"),
-        ("SW11", "slide switch (mode)", "A, e58–e60"),
+        ("SW11", "slide switch (mode); bend its two metal frame tabs up, out of the board", "A, e58–e60"),
         ("R15", "470 kΩ (yellow-violet-yellow)", "A, b59 → top − rail"),
         ("R17", "470 kΩ (yellow-violet-yellow)", "A, d59 → f59 (across the channel)"),
         ("R16", "1 kΩ", "A, b61 → top − rail"),
         ("C1", "100 nF", "A, between the bottom rails, column 12"),
-        ("SW9", "slide switch", "A, e23–e25"),
+        ("SW9", "slide switch; bend its two metal frame tabs up, out of the board", "A, e23–e25"),
         ("Q1", "SSM3J325F soldered on a SOT23-3 → DIP adapter", "A, e26 (G), e27 (S), e28 (D); follow the adapter's pin labels"),
         ("R14", "100 kΩ", "A, b27 → b24"),
         ("D1, D2", "1N5819", "A, c28→c33 and h28→h33; banded end in column 33"),
@@ -756,7 +769,7 @@ def parts_list():
         ("C4", "470 µF", "A, a44 → top − rail"),
         ("C5", "100 nF", "A, a49 → top − rail"),
         ("JP1", "short wire (optional): joins the two boards' 5 V", "A, c40 → g33; read \"Rules for powering the boards\" above first"),
-        ("F1", "polyfuse, 3 A (Fuzetec FRK300-60F)", "A, c52 → c54 (5.1 mm lead spacing = two columns)"),
+        ("F1", "polyfuse, 3 A (Fuzetec FRX300-60F)", "A, c52 → c54 (bend the 10.2 mm-apart legs in to two columns)"),
         ("R12, R13", "100 kΩ", "A, e54→f54 and j54 → bottom − rail"),
         ("C6", "100 nF", "A, j57 → bottom − rail"),
         ("SW1–SW8", "6×6 mm push button", "B, legs three columns apart"),
@@ -798,6 +811,7 @@ code,.m{font-family:var(--mono);font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{font:600 12px var(--mono);text-align:left;color:var(--mute)}
 th,td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.chk td{background:var(--ok-bg);border-left:3px solid var(--accent);padding:8px 10px}
 tr.grp th{font:700 18px var(--disp);color:var(--fg);padding-top:18px;text-transform:none}
 tr.done td{opacity:.45;text-decoration:line-through}
 tr[data-net]{cursor:default}
@@ -831,6 +845,14 @@ svg.focus .sel{filter:drop-shadow(0 0 3px #ffb300) drop-shadow(0 0 7px #ffb300)}
 .board-wrap{position:relative}
 .info{background:var(--box);border:1px solid var(--line);padding:12px 14px;font-size:14px;margin-top:10px;max-height:340px;overflow:auto}
 @media (min-width:1000px){.info{position:absolute;right:14px;bottom:14px;width:330px;max-height:46%;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.12)}}
+/* Phones and tablets: the sheet scrolls sideways inside its frame, and the part/net panel sticks to the
+   bottom of the screen while the sheet is in view, so a tapped part's pins are visible without scrolling. */
+@media (max-width:999px){.board{max-height:72vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.board svg{min-width:960px}
+.info{position:sticky;bottom:env(safe-area-inset-bottom,0px);max-height:42vh;box-shadow:0 -2px 12px rgba(0,0,0,.18);z-index:2}
+.legend{max-height:160px;overflow-y:auto}
+.legend button{padding:6px 10px}
+td input[type=checkbox]{width:22px;height:22px}}
 .info-k{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .info-t{font:700 20px/1.2 var(--disp);margin:2px 0 4px}
 .info-d{margin:0 0 8px;color:var(--fg)}
@@ -864,7 +886,7 @@ def page(errors, nnets):
 <div class="ok">Every strip, rail, leg and wire in this drawing was compared automatically with the schematic's netlist: {nnets} nets are identical, and the pins that must stay open are open.</div>
 <section>
 <div class="legend" role="group" aria-label="Nets">{legend}</div>
-<p class="hint">Hover over a part (resistor, diode, IC, module, button): the part, every wire on it and the parts it connects to are highlighted, and its pins are listed at the bottom right. Hover over a wire, or over a net above, to highlight that net. Click to keep the selection; Esc or a click on empty space clears it.</p>
+<p class="hint">Hover over a part (resistor, diode, IC, module, button): the part, every wire on it and the parts it connects to are highlighted, and its pins are listed at the bottom right. Hover over a wire, or over a net above, to highlight that net. Click to keep the selection; Esc or a click on empty space clears it. On a phone, swipe the drawing to move around it and tap a part or a wire: its details appear at the bottom of the screen.</p>
 <div class="board-wrap"><div class="board"><svg id="sheet" viewBox="0 0 {W} {H}" role="img" aria-label="EMU16 breadboard layout">{''.join(svg)}{wires_svg()}</svg></div>
 <aside id="info" class="info" aria-live="polite"><div class="info-k">Info</div><p class="info-d">Hover over or tap a part or a wire.</p></aside></div>
 </section>
@@ -872,12 +894,14 @@ def page(errors, nnets):
 <section>
 <h2>Before you build</h2>
 <ul>
+<li><b>Testing as you build:</b> <code>hardware/bringup/board_test</code> is a test program for U1. Flash it with <code>pio run -t upload -t monitor</code> from that folder and type one letter in the serial monitor: <code>t</code> tone, <code>s</code> SD card, <code>b</code> buttons, <code>d</code> display, <code>m</code> mode and role lines, <code>v</code> battery voltage. The wire list below says after which step to check what.</li>
 <li><b>Powering the boards:</b> with both boards plugged in, power both: two USB cables, or the powerbank board, or one USB cable with JP1 fitted. If only one is powered, the other is half-fed through the signal wires. Details in "How it works".</li>
 <li><b>Mode:</b> at boot U1 reads U2's EN line (PPU_EN) on IO2 through R17. With SW11 on SINGLE, U2 is held in reset and U1 starts in single-chip mode; on DUAL, U2 runs and U1 is the CPU. Unplugging U2 also means single chip. U1 opens the display gate itself through IO42; the 10 kΩ keeps it off until then.</li>
 <li><b>Firmware:</b> flash the <code>auto</code> build on both boards. It reads the role strap and PPU_EN at boot and opens the display gate only in single-chip mode. Flash U2 with SW11 on DUAL: on SINGLE it is held in reset and the upload does not start.</li>
 <li><b>Fixed builds:</b> <code>cpu</code> on U1 with <code>ppu</code> on U2 also runs two chips. A fixed <code>single</code> build never opens the display gate, so the screen stays dark with it. To try one anyway, tie the free hole h9 (the column of U3 pin 19) to GND with a wire and keep SW11 on SINGLE. <b>Remove that wire before going back to two chips:</b> left in, U1 and U2 both drive the five display lines.</li>
 <li><b>U3 adapter:</b> the adapter for a wide-body SOIC-20 is 0.6 inch (15.24 mm) wide; its legs sit in rows c and g and cover the holes of d, e and f. The drawing assumes this. If your adapter is 0.3 inch wide, the legs land in e and f; the columns stay the same, so the connections do not change.</li>
 <li><b>Not on the breadboard:</b> D3 (1N5822, reverse-battery protection; its leads do not fit a breadboard hole) and JP2–JP6 (solder jumpers on the PCB). So on the breadboard, check the cell's polarity twice before you insert it.</li>
+<li><b>C7 (470 µF) goes on the powerbank board:</b> solder it straight across the FM5324's B+ and B− pads, long leg (+) on B+, with its legs cut short. When the board starts its 5 V output into a load it draws short pulses of several amps from the cell; through the breadboard's contacts the battery voltage dips below 3 V, the FM5324 takes that for an overload and stops, and its level LEDs blink. C7 supplies those pulses from right next to the board. In the breadboard's BAT+ strip it would be behind the same contacts and would not help.</li>
 <li><b>Buttons:</b> drawn with two legs. On 4-leg buttons the legs are joined in pairs inside. Fit the button so that it does not join the two strips unless it is pressed, and check with a multimeter.</li>
 <li><b>The probe header (J5) is not on the breadboard:</b> clip the oscilloscope directly on the TFT_SCLK strip (A, column 18, top) and the WIRE_SCLK strip (A, column 12, bottom).</li>
 <li><b>Polarity:</b> the long leg (+) of an electrolytic capacitor goes in the strip, the short leg in the − rail. The banded end of the diodes is in column 33.</li>

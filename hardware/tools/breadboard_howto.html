@@ -5,9 +5,10 @@
 <h3>1. The power chain</h3>
 <div class="flow">18650 cell → <b>F1</b> (fuse) → <b>FM5324</b> (charging, boost to 5 V) → <b>5V_IN</b> → <b>Q1</b> (on/off) → <b>+5V_SYS</b> → <b>D1</b> → U1's 5V pin, <b>D2</b> → U2's 5V pin</div>
 <ul>
-<li><b>The cell and the FM5324.</b> An 18650 cell is at about 4.2 V when full and 3.0 V when empty. The FM5324 boosts that to 5 V and charges the cell from its Type-C input. Its output enters the circuit on the 5V_IN line (terminal J3 on the PCB). Whether this module protects the cell against deep discharge and short circuits could not be confirmed from its documents, so the board carries its own protection (F1 and D3).</li>
-<li><b>Fuse (F1).</b> A 3 A polyfuse sits between the cell's positive end and the rest of the circuit (Fuzetec FRK300-60F: holds up to 3 A, trips at 6 A). Normally it is a 0.03–0.08 Ω piece of wire. A short on the battery wiring heats it, its resistance rises sharply within seconds and it cuts the current; once it cools it recovers by itself. An unprotected 18650 can deliver more than 20 A into a short, which is why this part is needed.</li>
+<li><b>The cell and the FM5324.</b> An 18650 cell is at about 4.2 V when full and 3.0 V when empty. The FM5324 boosts that to 5 V and charges the cell from its Type-C input. Its output enters the circuit on the 5V_IN line (terminal J3 on the PCB). The module stops at 2.90 V (deep discharge) and on an overload or short at its output, but nothing in it protects the wiring between the cell and the module, so the board carries its own protection there (F1 and D3).</li>
+<li><b>Fuse (F1).</b> A 3 A polyfuse sits between the cell's positive end and the rest of the circuit (Fuzetec FRX300-60F: holds up to 3 A, trips at 6 A). Normally it is a 0.03–0.08 Ω piece of wire. A short on the battery wiring heats it, its resistance rises sharply within seconds and it cuts the current; once it cools it recovers by itself. An unprotected 18650 can deliver more than 20 A into a short, which is why this part is needed.</li>
 <li><b>Reverse-battery protection (D3, PCB only).</b> D3 is normally reverse-biased and passes no current. If the cell is inserted backwards it conducts, holds the BAT+ line at about −0.5 V, and the large current trips F1. The FM5324 therefore never sees −4 V. D3 is a 1N5822 (3 A); its leads are too thick for a breadboard.</li>
+<li><b>C7 (470 µF) at the module's battery pads.</b> When the FM5324 starts its 5 V output into a load, it draws pulses of several amps from the cell. Through the holder contacts, F1 and the wiring, the battery voltage dips with each pulse; if the output then stays under 4.62 V for 14 ms the chip takes it for an overload and stops. C7 supplies those pulses from right next to the module, so the dips never reach it.</li>
 <li><b>One diode per board (D1, D2).</b> Each ESP32's 5V pin is connected to +5V_SYS through its own 1N5819 Schottky diode. When a USB cable is plugged into one ESP32, that cable's 5 V cannot reach the battery side or the other board, because the diode is reverse-biased.</li>
 <li><b>The ESP32 boards' own regulators.</b> Each DevKit brings the voltage on its 5V pin down to 3.3 V with its own regulator. U1's 3.3 V (<b>+3V3</b>) supplies U1, the TFT and the 74LVC245. U2's 3.3 V supplies only U2.</li>
 <li><b>A separate regulator for the amplifier (U4, LD1117V33).</b> The amplifier does not use the ESP32's 3.3 V. It makes its own (<b>+3V3_AUD</b>) from U1's 5 V line (+5V_U1), so the current peaks of loud audio do not pull the ESP32's supply down. C2 (10 µF) at the input, and C3 (10 µF) and C4 (470 µF) at the output, are the current reservoir; C5 (100 nF) filters high-frequency noise.</li>
@@ -25,7 +26,7 @@
 </table>
 <ul>
 <li><b>JP1 (optional).</b> With JP1 fitted the two boards' 5V pins are joined: whichever board the USB cable is in, both are powered, and the last case above cannot happen. On the PCB it is a two-pin header with a shunt, on the breadboard a short wire.</li>
-<li><b>One measurement before fitting JP1.</b> Fit JP1 only if both DevKits have their own diode at the USB input; without it, two USB cables plugged in at once join the 5 V of two computer ports. With the board connected to nothing, use the multimeter's diode range between the VBUS contact of the USB connector and the 5V pin, in both directions: about 0.2–0.4 V one way and open circuit the other way means the diode is there. Close to zero both ways means there is none; do not fit JP1 with that board. The same measurement tells whether it is safe to plug in USB while the battery is on.</li>
+<li><b>When JP1 is safe.</b> Only if each DevKit has its own diode at the USB input; without one, two USB cables plugged in at once join the 5 V of two computer ports. The YD-ESP32-S3 boards used here have one per USB connector, and a third one before the 5V pin, which the board's IN-OUT solder jumper bypasses. Bridge IN-OUT on both boards: with it open, USB power never comes out on the 5V pin, and the amplifier and the SD module (fed from U1's 5V pin) stay dark when running from USB. To check another board, use the multimeter's diode range between the VBUS contact of the USB connector and the 5V pin, both ways: about 0.2–0.4 V one way and open the other means there is a diode.</li>
 </ul>
 
 <h3>2. On/off (SW9, Q1, R14)</h3>
@@ -34,14 +35,14 @@
 <li><b>Off:</b> SW9 leaves the gate free and R14 (100 kΩ) pulls it to the source, that is to 5 V. With no voltage between gate and source, Q1 is off and the boards get no power.</li>
 <li><b>On:</b> SW9 connects the gate to GND. The gate is 5 V below the source and Q1 conducts fully (at most about 150 mΩ). This part's gate voltage limit is ±8 V; 5 V is inside it.</li>
 <li><b>Body diode.</b> Every MOSFET has a diode inside, from drain to source. Q1 is fitted so that this diode is reverse-biased when the switch is off and leaks no power.</li>
-<li><b>The FM5324's automatic shutdown (to be tried).</b> Powerbank boards switch themselves off some time after the load disappears and switch on again when a load appears. Two things must be tried first on the breadboard with this module: does it start giving 5 V by itself when SW9 is switched on, and is the idle current of a single chip enough to keep it on. If it does not start, the button on the module has to be pressed once.</li>
+<li><b>Starting and stopping the FM5324.</b> The module's K button is not wired. When SW9 is switched on, Q1 connects the load, the module sees it and starts its 5 V output. When SW9 is switched off the load is gone, and the module goes to standby 30 s later (it does that below about 80 mA). It does not start the boost below 3.21 V on the cell.</li>
 </ul>
 
 <h3>3. Battery level (R12, R13, C6)</h3>
 <ul>
 <li>Two equal 100 kΩ resistors halve the battery voltage: a full cell (4.2 V) gives 2.1 V, an empty one (3.0 V) gives 1.5 V. This voltage reaches U1's IO1 pin (ADC) on the <b>BAT_SENSE</b> line, inside the range the ESP32 can measure. It is taken from the BAT+ line, after F1.</li>
 <li>C6 (100 nF) keeps the ADC reading steady. The divider draws about 20 µA all the time, which does not matter for a 2800 mAh cell.</li>
-<li><b>One precondition.</b> The cell's negative end is connected to the board's GND. Check with a multimeter (continuity) that B− and 5V− are the same node on the FM5324 board; if they are not, the cell holder cannot be connected to the board this way.</li>
+<li><b>Common ground.</b> The cell's negative end is the board's GND. This works because the FM5324 has a single ground: its B− and 5V− pads are the same node.</li>
 </ul>
 
 <h3>4. One chip or two</h3>
@@ -95,17 +96,9 @@
 
 <h3>8. Differences between the PCB and the breadboard</h3>
 <ul>
-<li><b>On the PCB only:</b> D3 (reverse-battery protection), JP2–JP6 (fallback jumpers), terminals J3 and J4, probe header J5 and four M3 mounting holes. On the breadboard, plain wires take the place of the terminals.</li>
+<li><b>On the PCB only:</b> D3 (reverse-battery protection), JP2–JP6 (fallback jumpers), terminals J3 and J4, probe header J5 and the mounting holes. On the breadboard, plain wires take the place of the terminals, and C7 is soldered on the FM5324 module instead of sitting next to J4.</li>
 <li><b>Antenna area.</b> On the PCB no copper is left under the antenna ends of the two DevKits (neither tracks nor ground fill). Copper under the antenna shortens the wireless range.</li>
 <li><b>Power lines.</b> On the PCB the 5 V, battery, 3.3 V and GND lines are 0.8 mm wide (the "Power" net class); signal lines are 0.2 mm.</li>
 </ul>
 
-<h3>9. To verify before the PCB is ordered</h3>
-<ul>
-<li><b>DevKit row spacing.</b> The PCB uses 25.40 mm for both sockets. This could not be confirmed from Espressif's drawing, and the original board and the clone may differ. Measure the distance between the pin rows of both boards with calipers.</li>
-<li><b>Module pin orders.</b> The TFT (GND VCC SCL SDA RES DC CS BLK), the amplifier (LRC BCLK DIN GAIN SD GND VIN), the SD module (GND VCC MISO MOSI SCK CS) and the clone DevKit's pin order must be compared with the print on the parts at hand.</li>
-<li><b>The FM5324 board.</b> Are B− and 5V− the same node, does it start by itself when SW9 is switched on, does it stay on at a light load.</li>
-<li><b>Mechanical sizes.</b> The sizes of the TFT, amplifier and SD modules and which way each extends from its header; the pin spacing and hole diameter of the 18650 holder; whether the board size (150 × 95 mm) is within the manufacturer's limit. The module outlines in the PCB drawing are assumptions.</li>
-<li><b>To prove on the breadboard.</b> That U2 runs with USB in U2 only, thanks to R17 (PPU_EN ≈ 3.2 V); that the display works without errors through the gate in single-chip mode; that the <code>auto</code> firmware picks the right role in each socket and restarts when SW11 is moved; and that the <code>WireLoopback</code> test reports zero errors with two chips.</li>
-</ul>
 </section>
