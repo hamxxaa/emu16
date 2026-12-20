@@ -14,6 +14,33 @@ cd simulator && python -m http.server   # must be served over http://; file:// b
 
 Then open the printed `localhost` URL and drop a ROM in.
 
+## Hosted build
+
+`make site` packages the simulator together with the shipped games as a static website in
+`build/site/` (`tools/build_site.py`):
+
+| Path | Holds |
+|---|---|
+| `index.html`, `*.css`, `*.js`, `emu.wasm` | the simulator page, copied from `simulator/` |
+| `games/*.rom`, `games/*.pak` | every game in `firmware/data/` except the benchmark (`bench.*`) |
+| `games/games.json` | the list the page reads: `{"games": [{"rom": "arena.rom", "pak": "arena.pak"}, ...]}` |
+
+On start the page fetches `games/games.json`. When it exists, every ROM goes into the library and
+every pack is matched to its ROM, as if they had been dropped together, and the menu boots: press
+Run and pick a game, as on the handheld. When it does not (a plain `simulator/` checkout), the page
+waits for a drop. Dropping a file works the same on either.
+
+The site needs no server code and no special headers, so any static host serves it. CI deploys it
+to Cloudflare Pages (project `emu16`) on every push to `master` after the tests pass; the step is
+skipped when the repository has no `CLOUDFLARE_API_TOKEN` secret. It needs two repository secrets:
+
+| Secret | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | an API token with the *Cloudflare Pages: Edit* permission |
+| `CLOUDFLARE_ACCOUNT_ID` | the Cloudflare account id |
+
+To upload by hand instead: `make site`, then `npx wrangler pages deploy build/site --project-name=emu16`.
+
 ## Build
 
 `make wasm` (or `simulator/build.sh` directly) compiles `emulator/emu.cpp` + `emulator/ppu.cpp` +
@@ -65,6 +92,8 @@ always a stale cached `.wasm`, not a real bug.
   `-DEMU_COUNT_INSTRUCTIONS`, see above).
 - **CPU + PPU memory viewers**: hex dumps of guest memory and PPU graphics RAM, each with a
   jump-to-address field, live-updating while the emulator runs.
+- **Bundled games**: a hosted build starts with the shipped games and the menu already loaded
+  (see [Hosted build](#hosted-build)).
 - **Multi-file drop**: drop a ROM and its `.pak` together (or one at a time); an empty/missing
   palette after drop surfaces a warning rather than silently rendering black.
 - **Per-game saves**: `localStorage`, namespaced `emu16:<rom>.<slot>` via `EmuCore.setCurrentRom()`.

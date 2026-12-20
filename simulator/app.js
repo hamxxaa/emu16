@@ -47,6 +47,7 @@ class App {
         this._bindROMLoader();
         this._bindSpeedControl();
         this._bindVisibilityWarning();
+        this._loadBundledGames();
 
         // Initial debug update (core already initialized by the bootstrap).
         this.debug.update(this.cpu, this.isRunning);
@@ -155,14 +156,54 @@ class App {
             return;
         }
 
-        // Accumulate into the library (the syscall handler lists ROMs by name). Re-dropping a
-        // same-named file updates its bytes rather than duplicating it.
+        this._bootFromLibrary(this._addToLibrary(romBytes, name));
+    }
+
+    // Accumulate into the library (the syscall handler lists ROMs by name). Re-adding a same-named
+    // file updates its bytes rather than duplicating it. Returns the entry's index.
+    _addToLibrary(romBytes, name) {
         let idx = this.library.findIndex(e => e.name === name);
         if (idx < 0) { this.library.push({ name, bytes: romBytes }); idx = this.library.length - 1; }
         else this.library[idx].bytes = romBytes;
         if (name === 'menu.rom') this.menuIndex = idx;
+        return idx;
+    }
 
-        this._bootFromLibrary(idx);
+    // Games bundled with a hosted build (`make site`): games/games.json lists the ROMs and packs
+    // next to the page. They go into the library like dropped files, then the menu boots. A plain
+    // local checkout has no games/ folder; the fetch fails and the page waits for a drop as usual.
+    async _loadBundledGames() {
+        let list;
+        try {
+            const res = await fetch('games/games.json', { cache: 'no-cache' });
+            if (!res.ok) return;
+            list = await res.json();
+        } catch (e) {
+            return;
+        }
+        const get = async (file) => {
+            const res = await fetch('games/' + file, { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+            return new Uint8Array(await res.arrayBuffer());
+        };
+        try {
+            const games = await Promise.all(list.games.map(async g => ({
+                rom: g.rom, romBytes: await get(g.rom),
+                pak: g.pak, pakBytes: g.pak ? await get(g.pak) : null,
+            })));
+            this.assetPacks = this.assetPacks || {};
+            for (const g of games) {
+                if (g.pakBytes) this.assetPacks[g.rom.replace(/\.rom$/i, '')] = g.pakBytes;
+                this._addToLibrary(g.romBytes, g.rom);
+            }
+        } catch (e) {
+            console.error('Failed to load bundled games:', e);
+            this._showStatus(`Could not load the bundled games (${e.message}). Drop a .rom instead.`, 'error');
+            return;
+        }
+        if (this.currentIndex >= 0) return;   // the user dropped a ROM while the games loaded
+        this._bootFromLibrary(this.menuIndex >= 0 ? this.menuIndex : 0);
+        this._showStatus(`${this.library.length} ROMs loaded. Press Run to start the menu.`, 'success');
     }
 
     // Reset the core, push the current name list to the syscall handler, load a library ROM, run UI.
