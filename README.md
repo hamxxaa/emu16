@@ -99,7 +99,7 @@ graph TD
   boards running, the first runs the CPU and the APU and the second the PPU, linked by SPI at 40 MHz.
   A switch holds the second board in reset, and the first then drives the screen itself through a
   buffer that keeps the two boards off each other's lines. Pins:
-  [`firmware/src/hw_pins.h`](firmware/src/hw_pins.h).
+  [`firmware/src/hw_pins.h`](firmware/src/hw_pins.h); the board: [docs/hardware/](docs/hardware/carrier-board.md).
 - **Firmware:** a PlatformIO/Arduino project (`firmware/`) that boots the shared core on the ESP32.
   It contains no second emulator: `emu_shim.cpp`, `ppu_shim.cpp` and `apu_shim.cpp` `#include` the real
   `emulator/*.cpp`. The CPU to PPU seam is a command stream, so the same bytes are a function call on
@@ -197,6 +197,8 @@ table: **[docs/syscalls.md](docs/syscalls.md)**.
 | [docs/simulator.md](docs/simulator.md) | The browser simulator: build, JavaScript structure, debug and memory viewer. |
 | [docs/pc-emulator.md](docs/pc-emulator.md) | `pc_emu.exe`: command-line flags, output and how the regression suite uses it. |
 | [docs/firmware.md](docs/firmware.md) | The ESP32-S3 firmware: boot, main loop, the one- and two-chip builds, storage, syscall handler, audio. |
+| [docs/hardware/carrier-board.md](docs/hardware/carrier-board.md) | The carrier board: the one- and two-chip modes, the inter-chip link, power, the layout and its design rules. |
+| [docs/hardware/building.md](docs/hardware/building.md) | Building the board: the KiCad files and generators, the checks, the fabrication files, the breadboard build and bring-up. |
 | [bench/README.md](bench/README.md) | The benchmark of the `v0.9-prototip` baseline: the load ROM, the scripts and the results. |
 
 ## Directory layout
@@ -221,6 +223,8 @@ assets/      the sources of each game's assets: <game>/<game>.assets (the recipe
              sprites/, maps/, music/; assets/music/ holds songs that belong to no game (start with
              showcase.mml)
 docs/        reference documentation (table above); media/ holds the README's pictures
+hardware/    the carrier board: KiCad project (emu16/, with fab/ holding each revision's Gerbers), the
+             generators in tools/, the breadboard build page and the bring-up test program
 bench/       the benchmark of the v0.9-prototip baseline
 tests/       regression sources and tool tests, run by run_tests.py and verify_wasm.js
 ```
