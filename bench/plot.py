@@ -17,6 +17,7 @@ Needs matplotlib and SciencePlots (pip install matplotlib SciencePlots).
 """
 import argparse
 import csv
+import math
 import os
 import sys
 
@@ -76,40 +77,53 @@ def two_chip_frame(cpu, ppu):
     return max(num(cpu, "work_us"), num(ppu, "busy_us"))
 
 
+WIDE = (7.2, 2.2)                                  # page-width figures with one bar per step
+
+
+def step_axis(ax, ids):
+    """One x tick per step, labels vertical, a thin line between step groups (SPR_*, TILE_*, ...)."""
+    ax.set_xticks(range(len(ids)))
+    ax.set_xticklabels(ids, rotation=90, fontsize=5.5)
+    ax.set_xlim(-0.7, len(ids) - 0.3)
+    ax.tick_params(axis="x", which="both", top=False, bottom=False)
+    groups = [s.split("_")[0] for s in ids]
+    for i in range(1, len(ids)):
+        if groups[i] != groups[i - 1]:
+            ax.axvline(i - 0.5, color="#bdbdbd", linewidth=0.5, zorder=0)
+
+
 def fig_single_vs_two(single, cpu, ppu, out):
     ids = [r["id"] for r in single]
     s_ms = [num(r, "work_us") / 1000 for r in single]
     s_err = [[e / 1000 for e in err(r, "work_us")] for r in single]
     t_ms = [two_chip_frame(c, p) / 1000 for c, p in zip(cpu, ppu)]
     t_err = [[e / 1000 for e in err(c, "work_us")] for c in cpu]
-    fig, ax = plt.subplots(figsize=(7, 9))
-    y = range(len(ids))
-    h = 0.4
-    ax.barh([i - h / 2 for i in y], s_ms, h, xerr=list(zip(*s_err)), label="Tek çip", color="#0C5DA5")
-    ax.barh([i + h / 2 for i in y], t_ms, h, xerr=list(zip(*t_err)), label="Çift çip", color="#FF9500")
-    ax.axvline(1000 / 60, color="#474747", linestyle="--", linewidth=0.8, label="60 kare/sn (16,7 ms)")
-    ax.set_yticks(list(y))
-    ax.set_yticklabels(ids, fontsize=6)
-    ax.invert_yaxis()
-    ax.set_xlabel("Kare başına iş süresi (ms)")
-    ax.legend(loc="lower right", fontsize=7)
+    fig, ax = plt.subplots(figsize=WIDE)
+    x = range(len(ids))
+    w = 0.4
+    ax.bar([i - w / 2 for i in x], s_ms, w, yerr=list(zip(*s_err)), label="Tek çip", color="#0C5DA5")
+    ax.bar([i + w / 2 for i in x], t_ms, w, yerr=list(zip(*t_err)), label="Çift çip", color="#FF9500")
+    ax.axhline(1000 / 60, color="#474747", linestyle="--", linewidth=0.8, label="60 kare/sn (16,7 ms)")
+    step_axis(ax, ids)
+    ax.set_ylabel("Kare süresi (ms)")
+    ax.legend(loc="upper left", fontsize=6, ncol=3, frameon=False)
     save(fig, out, "work_time_single_vs_two")
 
 
-def fig_phases(rows, phases, title_key, out, name):
-    """Stacked per-step phase breakdown (ms)."""
+def fig_phases(rows, phases, title_key, out, name, ylabel):
+    """Stacked per-step phase breakdown (ms); the y range leaves room for the legend above the bars."""
     ids = [r["id"] for r in rows]
-    fig, ax = plt.subplots(figsize=(7, 9))
-    left = [0.0] * len(rows)
+    fig, ax = plt.subplots(figsize=WIDE)
+    bottom = [0.0] * len(rows)
     for label, values in phases(rows):
         vals = [v / 1000 for v in values]
-        ax.barh(range(len(ids)), vals, left=left, label=label, color=PHASE_COLORS.get(title_key(label), None))
-        left = [a + b for a, b in zip(left, vals)]
-    ax.set_yticks(range(len(ids)))
-    ax.set_yticklabels(ids, fontsize=6)
-    ax.invert_yaxis()
-    ax.set_xlabel("Kare başına süre (ms)")
-    ax.legend(loc="lower right", fontsize=7)
+        ax.bar(range(len(ids)), vals, 0.75, bottom=bottom, label=label,
+               color=PHASE_COLORS.get(title_key(label), None))
+        bottom = [a + b for a, b in zip(bottom, vals)]
+    step_axis(ax, ids)
+    ax.set_ylabel(ylabel)
+    ax.set_ylim(0, math.ceil(max(bottom) * 1.2 / 10) * 10)
+    ax.legend(loc="upper left", fontsize=6, ncol=4, frameon=False)
     save(fig, out, name)
 
 
@@ -227,9 +241,10 @@ def main():
     if single and cpu and ppu:
         fig_single_vs_two(single, cpu, ppu, out)
     if single:
-        fig_phases(single, labelled(single_phases), key_of, out, "phases_single")
+        fig_phases(single, labelled(single_phases), key_of, out, "phases_single", "Kare süresi (ms)")
     if ppu:
-        fig_phases(ppu, labelled(ppu_phases), key_of, out, "phases_ppu")
+        fig_phases(ppu, labelled(ppu_phases), key_of, out, "phases_ppu",
+                   "Kare başına süre (ms)")  # includes the idle wait
     if cpu:
         fig_kernel_throughput(cpu, out)
 
