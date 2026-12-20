@@ -1,0 +1,90 @@
+(footprint "PTC_Disc_D23.6mm_P10.20mm_LyingFlat"
+	(version 20260206)
+	(generator "emu16_gen_pcb")
+	(layer "F.Cu")
+	(descr "Radial PTC resettable fuse (Fuzetec FRX300-60F), disc 23.6 mm, leads 10.2 mm apart, bent so the disc lies flat on the -y side")
+	(property "Reference" "REF**"
+		(at 0 2.8 0)
+		(layer "F.SilkS")
+		(uuid "d800f387-fa03-5ccb-9296-09cf6d174950")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PTC_Disc_D23.6mm_P10.20mm_LyingFlat"
+		(at 0 -27.5 0)
+		(layer "F.Fab")
+		(uuid "d44798a6-9b1c-5698-b93c-7446650d7ced")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center 5.1 -13.3)
+		(end 16.9 -13.3)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "38674d7e-7477-5d7d-9df5-376c59f7085b")
+	)
+	(fp_circle
+		(center 5.1 -13.3)
+		(end 16.9 -13.3)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6557ba27-aea6-577b-93c9-d068b6d9bbcf")
+	)
+	(fp_rect
+		(start -6.95 -25.35)
+		(end 17.15 1.35)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9c52d37f-d2a7-5a1d-9831-c6a873dfdc9f")
+	)
+	(fp_text user "PTC lies flat"
+		(at 5.1 -13.3 0)
+		(layer "F.SilkS")
+		(uuid "2ae2dd63-c52c-525b-8528-c68aabc669f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.2 2.2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8a566d9e-2935-5eae-bf2a-6482e11b508b")
+	)
+	(pad "2" thru_hole circle
+		(at 10.2 0)
+		(size 2.2 2.2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "1bc2df39-710c-50d1-a5fe-894d5bc1f262")
+	)
+	(embedded_fonts no)
+)

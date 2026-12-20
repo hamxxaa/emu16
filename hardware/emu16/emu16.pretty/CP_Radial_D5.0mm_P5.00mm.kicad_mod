@@ -1,0 +1,90 @@
+(footprint "CP_Radial_D5.0mm_P5.00mm"
+	(version 20260206)
+	(generator "emu16_gen_pcb")
+	(layer "F.Cu")
+	(descr "Radial electrolytic, D5.0 mm body, leads formed to 5.00 mm pitch")
+	(property "Reference" "REF**"
+		(at 0 -3.8 0)
+		(layer "F.SilkS")
+		(uuid "d800f387-fa03-5ccb-9296-09cf6d174950")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CP_Radial_D5.0mm_P5.00mm"
+		(at 0 3.8 0)
+		(layer "F.Fab")
+		(uuid "9d1c9610-bf22-5ba0-a493-6c72596c367a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_circle
+		(center 2.5 0)
+		(end 4 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "08a49043-6ee5-57d1-a343-ba6e93808aef")
+	)
+	(fp_circle
+		(center 2.5 0)
+		(end 5 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d39096ef-2f8e-53ec-9983-a8ae284c1ffe")
+	)
+	(fp_rect
+		(start -1.25 -2.85)
+		(end 6.25 2.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "43ca345d-7586-515e-8b23-46b906190edb")
+	)
+	(fp_text user "+"
+		(at -0.2 -2 0)
+		(layer "F.SilkS")
+		(uuid "e4f142a4-7886-5203-9b4e-ba33113d3e02")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8a566d9e-2935-5eae-bf2a-6482e11b508b")
+	)
+	(pad "2" thru_hole circle
+		(at 5 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2b91c861-2a5c-532f-8d53-f2f55c6c44b4")
+	)
+	(embedded_fonts no)
+)

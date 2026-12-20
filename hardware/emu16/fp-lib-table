@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "EMU16")(type "KiCad")(uri "${KIPRJMOD}/emu16.pretty")(options "")(descr "EMU16 footprints"))
+)
