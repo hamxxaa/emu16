@@ -16,14 +16,17 @@ Everything is under `hardware/`.
 - `tools/check_netlist.py`: compares KiCad's exported netlist with the connections in
   `gen_schematic.py`.
 - `tools/gen_pcb.py`: writes `emu16/emu16.kicad_pcb` from the exported netlist, so parts, footprints and
-  nets always match the schematic. Placement is the `PLACE` table in that script. Once tracks are
-  routed by hand, the board file becomes a source file and is no longer regenerated.
+  nets always match the schematic. Placement is the `PLACE` table in that script. The board is now
+  routed, so `emu16.kicad_pcb` is a source file: `gen_pcb.py` refuses to write over a board that has
+  tracks. Changes to the board are made in KiCad from here on.
 - `emu16/emu16.pretty/`: project footprints drawn from caliper measurements of the parts (the DevKit on
   two 1x22 sockets, the 18650 holder, the 5 mm-pitch electrolytic, the polyfuse lying flat, the
   KLS7-SS06 slide switch, the 5.0 mm screw terminal). `gen_pcb.py` writes them.
 - `tools/gen_breadboard.py`: writes `breadboard/emu16_breadboard.html`, the same circuit on two
   breadboards (below).
 - `bringup/board_test/`: a test program for U1 on the breadboard build or the board.
+- `emu16/fab/`: the fabrication files of each ordered revision (`emu16-revA-gerber.zip`: Gerbers and
+  drill files). The revision is printed on the back silkscreen and tagged in git (`hw-revA`).
 
 ## Regenerate and check
 
@@ -36,24 +39,41 @@ python hardware/tools/check_netlist.py
 "$KICAD_CLI" sch export pdf -o hardware/emu16/emu16.pdf hardware/emu16/emu16.kicad_sch
 ```
 
-ERC must report 0 violations and `check_netlist.py` must print `OK`. After adding or renaming a project
-footprint, run `gen_pcb.py` once before ERC, or ERC warns that the footprint is not in the library.
+ERC must report 0 violations and `check_netlist.py` must print `OK`. The project footprints in
+`emu16.pretty/` were written by `gen_pcb.py`; with the board routed, edit them in KiCad.
 `gen_schematic.py` finds KiCad's symbol libraries in the default install folder; pass another folder as
 its argument or set `KICAD_SHARE`.
 
-Then the board, with KiCad's bundled Python (it provides `pcbnew`), and the breadboard page:
+Then the board check and the breadboard page:
 
 ```bash
-"$LOCALAPPDATA/Programs/KiCad/10.0/bin/python.exe" hardware/tools/gen_pcb.py
 "$KICAD_CLI" pcb drc --schematic-parity --severity-all -o hardware/emu16/drc.rpt hardware/emu16/emu16.kicad_pcb
 python hardware/tools/gen_breadboard.py
 ```
 
-DRC must report 0 schematic parity issues. Until the board is routed, unconnected-item errors are
-expected; the silkscreen warnings are cosmetic.
+DRC must report 0 errors, 0 unconnected items and 0 schematic parity issues; the silkscreen warnings
+are cosmetic. If the schematic changes, update the board from it in KiCad (Tools > Update PCB from
+Schematic) and route the new connections there.
 
 Before ordering, print the board at 1:1 and press both DevKits and every module through the paper: it
 shows the row spacing (25.05 mm, measured), the module outlines and which end of each header is pin 1.
+
+## Fabrication files
+
+The board is made unassembled, as a two-layer, 1.6 mm board; every part is soldered by hand. The
+Gerber and drill files for the fab come from the routed board:
+
+```bash
+mkdir -p gerber
+"$KICAD_CLI" pcb export gerbers --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts \
+    --no-x2 --subtract-soldermask -o gerber hardware/emu16/emu16.kicad_pcb
+"$KICAD_CLI" pcb export drill --format excellon --excellon-units mm --excellon-separate-th \
+    --excellon-oval-format alternate -o gerber/ hardware/emu16/emu16.kicad_pcb
+```
+
+The zip of that folder is what goes to the fab. Smallest track 0.25 mm, clearance 0.2 mm, smallest hole
+0.3 mm: within the standard class of the common fabs. A board change after an order is a new revision:
+new silkscreen text, new zip in `emu16/fab/`, new tag.
 
 ## The breadboard build
 

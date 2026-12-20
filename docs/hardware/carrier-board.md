@@ -70,6 +70,10 @@ U1 5V -> U4 (LD1117, 3.3 V) -> amplifier
   SW9 on connects the load and the module starts, switching it off removes the load and the module
   stops. It does not start the boost below 3.21 V and stops at 2.90 V. B- and 5V- are the same node
   (the chip has one ground), so the cell's negative end is the board's GND.
+- **R18, a minimum load, not fitted.** If the board ever draws under the module's 80 mA long enough for
+  it to go to standby, fit a 100 Ω 1 W resistor in R18 (top left on the front). It sits after Q1, so it
+  draws 50 mA (0.25 W) only while SW9 is on, and the module still stops when the board is switched off.
+  The cost is that 50 mA of battery life and a little heat; the breadboard build has not needed it.
 - **C7 (470 µF) on BAT+.** When the FM5324 starts into a load it draws pulses of several amps from the
   cell. Through the holder contacts, F1 and any wiring, BAT+ dips with each pulse; if the output then
   stays under 4.62 V for 14 ms the chip takes it for an overload, stops, and tries again: the level LEDs
@@ -120,8 +124,14 @@ The DEBUG button (IO21) and the battery sense (IO1) are wired but not read by th
 - **F1** would stand about 30 mm tall, so its legs are bent over and it lies flat on the front.
 - **Slide switches** (KLS7-SS06) stand with their levers up from the front; their holes also take
   three wires to a switch mounted in a case.
-- **Antenna keep-outs:** a rule area under each DevKit's antenna end forbids tracks, vias and copper
-  fill on both layers; copper there shortens the wireless range.
-- **Power net class:** 0.8 mm tracks for the 5 V, battery, 3.3 V and GND nets.
+- **Antenna keep-outs:** a rule area under each DevKit's antenna end, out to the tip of the ESP32
+  module (7 mm past the DevKit board), forbids tracks, vias and copper fill on both layers; copper there
+  shortens the wireless range. U1's has a notch for F1's BAT+ lead, which lies under the antenna tip; the
+  firmware does not use the radio.
+- **Net classes:** signals 0.25 mm, the 5 V and 3.3 V nets 0.8 mm, the battery path (BAT_RAW, BAT+)
+  1.5 mm, 0.2 mm clearance everywhere, vias 0.6/0.3 mm. These are within what common fabs make at their
+  standard price.
+- **Copper:** two layers, GND poured on both, joined by stitching vias about every 6 mm and around the
+  small pour islands. Signals and supplies are routed in tracks; GND is carried by the pours.
 - **Module outlines** for the TFT (with its visible area), the amplifier and the SD module are drawn on
   `Dwgs.User` from measured sizes, to judge placement by eye; DRC does not use them.
