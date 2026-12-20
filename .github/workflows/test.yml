@@ -8,6 +8,9 @@ name: tests
 #      checking they return the SAME values as pc_emu. This is the strongest evidence the native
 #      and browser builds haven't drifted, so it must run in this same job, after run_tests.py --
 #      verify_wasm.js doesn't compile ROMs itself, it expects them already sitting in build/roms/.
+#   3. Website -- on a push to master, once everything above passed, package the simulator with the
+#      shipped games (make site) and upload it to Cloudflare Pages. Skipped when the repository has
+#      no CLOUDFLARE_API_TOKEN secret (forks, pull requests).
 
 on:
   push:
@@ -16,6 +19,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -39,3 +44,15 @@ jobs:
 
       - name: Cross-check the WASM core against pc_emu
         run: node verify_wasm.js
+
+      - name: Package the website
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
+        run: make site
+
+      - name: Deploy the website to Cloudflare Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build/site --project-name=emu16 --branch=master --commit-dirty=true

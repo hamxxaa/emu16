@@ -15,6 +15,7 @@
 #   make wasm      # WebAssembly only        (needs emcc on PATH)
 #   make test      # regression tests
 #   make verify    # headless WASM cross-check via Node   (needs node on PATH)
+#   make site      # simulator + shipped games as a static website in build/site/
 #   make games     # every shipped game: ROM + asset pack + generated ids include
 #   make stage     # the same, then copy them into firmware/data/ (what uploadfs flashes)
 #   make clean     # remove all build artifacts
@@ -54,7 +55,7 @@ RM_BUILD = rm -rf build/roms build/games
 RM_PCEMU = rm -rf build/pc_emulator
 RM_PIO   = rm -rf firmware/.pio
 
-.PHONY: all pc_emu song_render wasm test verify games stage flash uploadfs monitor flash-cpu flash-ppu flash-auto mon-cpu mon-ppu mon-auto clean clean-roms
+.PHONY: all pc_emu song_render wasm site test verify games stage flash uploadfs monitor flash-cpu flash-ppu flash-auto mon-cpu mon-ppu mon-auto clean clean-roms
 
 all: pc_emu wasm
 
@@ -82,6 +83,11 @@ wasm: $(WASM_OUT)
 
 $(WASM_OUT): emulator/emu.cpp emulator/ppu.cpp emulator/apu.cpp emulator/emu_wasm.cpp $(EMU_HDRS)
 	$(EMCC) emulator/emu.cpp emulator/ppu.cpp emulator/apu.cpp emulator/emu_wasm.cpp $(EMCC_FLAGS) -o $(WASM_OUT)
+
+# ── Website ──────────────────────────────────────────────────────────────────
+# The simulator plus the games in firmware/data/ as a static site in build/site/ (what CI deploys).
+site: $(WASM_OUT)
+	python tools/build_site.py
 
 # ── Games (ROM + asset pack) ─────────────────────────────────────────────────
 # tools/build_game.py builds one game from its recipe (assets/<game>/<game>.assets): the ROM, the
