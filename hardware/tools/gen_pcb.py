@@ -35,6 +35,8 @@ DEVKIT_ROW_SPACING = 25.05   # centre to centre of the two header rows
 DEVKIT_W = 28.1              # board width
 DEVKIT_LEN = 56.9            # board length without the USB connectors
 DEVKIT_USB_END = 1.65        # board edge at the USB end to the centre of the nearest pin
+DEVKIT_ANT_OUT = 7.0         # the ESP32 module's antenna end sticks out this far past the board edge,
+DEVKIT_ANT_W = 18.0          # this wide, centred on the board's short edge
 
 
 def stroke(w):
@@ -61,7 +63,8 @@ def devkit_footprint():
     y0, y1 = -ant_end, rows + DEVKIT_USB_END
     fp = ["footprint", Q(name), ["version", 20260206], ["generator", Q("emu16_gen_pcb")], ["layer", Q("F.Cu")],
           ["descr", Q(f"ESP32-S3 DevKit (YD-ESP32-S3) on two 1x22 2.54 mm female headers, rows {s:.2f} mm apart. "
-                      f"Outline is the DevKit board ({DEVKIT_W} x {DEVKIT_LEN} mm); USB end at the bottom.")],
+                      f"Outline is the DevKit board ({DEVKIT_W} x {DEVKIT_LEN} mm) and the module's antenna end "
+                      f"({DEVKIT_ANT_W} mm wide, {DEVKIT_ANT_OUT} mm past the board); USB end at the bottom.")],
           ["tags", Q("ESP32 DevKitC socket")],
           fp_text_prop("Reference", "REF**", s / 2, y0 - 1.5, "F.SilkS"),
           fp_text_prop("Value", name, s / 2, y1 + 1.5, "F.Fab"),
@@ -71,6 +74,8 @@ def devkit_footprint():
     for layer, w in (("F.SilkS", 0.12), ("F.Fab", 0.1)):
         fp.append(["fp_rect", ["start", x0, y0], ["end", x1, y1], stroke(w),
                    ["fill", "no"], ["layer", Q(layer)], ["uuid", uid("rect", layer)]])
+        fp.append(["fp_rect", ["start", s / 2 - DEVKIT_ANT_W / 2, y0 - DEVKIT_ANT_OUT], ["end", s / 2 + DEVKIT_ANT_W / 2, y0],
+                   stroke(w), ["fill", "no"], ["layer", Q(layer)], ["uuid", uid("ant", layer)]])
     for col in (0, s):
         fp.append(["fp_rect", ["start", col - 1.77, -1.77], ["end", col + 1.77, rows + 1.77], stroke(0.05),
                    ["fill", "no"], ["layer", Q("F.CrtYd")], ["uuid", uid("crtyd", col)]])
@@ -294,6 +299,8 @@ PLACE = {
     "D3": (24.0, 90.0, 0, F),
     "C7": (30.0, 78.0, 0, F),                                                             # battery bulk cap, near J4
     "J5": (27.0, 64.0, 90, F),
+    # front, top left, clear of the D-pad: the FM5324 minimum-load footprint (not fitted)
+    "R18": (10.0, 24.0, 0, F),
     # back, top right: the microSD module lies flat on J6 (straight header), 11 mm up, with its card slot
     # at the right edge. Its header end rests on J6, the slot end on M2 standoffs in H9/H10.
     "J6": (SD_X + SD_PIN1_FROM_HEADER_EDGE, SD_Y + SD_PIN1_FROM_SIDE, 0, B),
@@ -302,10 +309,15 @@ PLACE = {
     "H1": (4.5, 4.5, 0, F), "H2": (145.5, 4.5, 0, F), "H3": (4.5, 90.5, 0, F), "H4": (145.5, 90.5, 0, F),
 }
 
-# Copper keep-out under each DevKit's antenna (the module end, which stops 1.9 mm past pin 1) and past the
-# end of the board: no tracks, vias or fill on either layer. It starts just below R10. x1, y1, x2, y2 in
-# board mm.
-ANTENNA_KEEPOUT = [(42.4, 58.0, 64.2, 68.0), (76.4, 58.0, 98.2, 68.0)]
+# Copper keep-out under each DevKit's antenna: the board end, 1.9 mm past pin 1, and the module's antenna
+# end 7 mm beyond it, up to 69.25 mm (the battery holder starts at 71.5). No tracks, vias or fill on either
+# layer. It starts just below R10. Polygons in board mm. U1's has a notch for F1's BAT+ lead (pad 2 at
+# x 54.9, y 69.2), which lies under the tip of the antenna, and for its track out toward the battery side:
+# the radio is not used, and F1 cannot move clear (the gap between the two keep-outs is narrower than F1).
+ANTENNA_KEEPOUT = [
+    [(42.4, 58.0), (64.2, 58.0), (64.2, 69.5), (56.6, 69.5), (56.6, 67.6), (53.2, 67.6), (53.2, 69.5), (42.4, 69.5)],
+    [(76.4, 58.0), (98.2, 58.0), (98.2, 69.5), (76.4, 69.5)],
+]
 
 # Where the plugged-in modules lie, drawn on Dwgs.User so placement can be judged by eye (measured sizes;
 # DRC does not use them).
@@ -316,9 +328,16 @@ MODULE_OUTLINES = [
     ("SD module 42 x 24 (back, flat, 11 mm up; card slot at the edge)", SD_X, SD_Y, SD_X + 42.0, SD_Y + 24.0),
 ]
 
-# Wide tracks for the supply nets when the board is routed (net names as in the netlist).
-POWER_NETCLASS = {"name": "Power", "track_width": 0.8, "clearance": 0.25, "via_diameter": 1.0, "via_drill": 0.5}
-POWER_PATTERNS = ["*5V_*", "*BAT+", "*BAT_RAW", "*+3V3*", "*/GND"]
+# Net classes (net names as in the netlist). The battery path carries the cell's start-up pulses; GND is
+# left to the copper pours on both layers, so the autorouter is told to skip it.
+DEFAULT_TRACK = 0.25
+NETCLASSES = [
+    {"name": "Battery", "track_width": 1.5, "clearance": 0.2, "via_diameter": 1.2, "via_drill": 0.6, "priority": 0},
+    {"name": "GND", "track_width": 0.8, "clearance": 0.2, "via_diameter": 1.0, "via_drill": 0.5, "priority": 1},
+    {"name": "Power", "track_width": 0.8, "clearance": 0.2, "via_diameter": 1.0, "via_drill": 0.5, "priority": 2},
+]
+NETCLASS_PATTERNS = [("Battery", "*BAT+"), ("Battery", "*BAT_RAW"), ("GND", "*/GND"),
+                     ("Power", "*5V_*"), ("Power", "*5V_IN"), ("Power", "*+3V3*")]
 
 
 # ── netlist ──────────────────────────────────────────────────────────────────────────────────────
@@ -328,7 +347,8 @@ def read_netlist(path):
     for c in find_all(find(root, "components"), "comp"):
         ref = str(find(c, "ref")[1])
         comps[ref] = dict(value=str(find(c, "value")[1]), footprint=str(find(c, "footprint")[1]),
-                          tstamp=str(find(c, "tstamps")[1]))
+                          tstamp=str(find(c, "tstamps")[1]),
+                          dnp=any(str(find(pr, "name")[1]) == "dnp" for pr in find_all(c, "property")))
     nets = {}
     for n in find_all(find(root, "nets"), "net"):
         name = str(find(n, "name")[1])
@@ -362,6 +382,7 @@ def build():
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(ref)
         fp.SetValue(c["value"])
+        fp.SetDNP(c["dnp"])   # footprint on the board, part not fitted
         fp.SetPath(pcbnew.KIID_PATH("/" + c["tstamp"]))
         if hasattr(fp, "SetSheetname"):
             fp.SetSheetname("/")
@@ -392,7 +413,7 @@ def build():
     edge.SetWidth(pcbnew.FromMM(0.1))
     board.Add(edge)
 
-    for i, (x1, y1, x2, y2) in enumerate(ANTENNA_KEEPOUT):
+    for i, poly in enumerate(ANTENNA_KEEPOUT):
         zone = pcbnew.ZONE(board)
         zone.SetIsRuleArea(True)
         zone.SetZoneName(f"Antenna {i + 1}: no copper")
@@ -407,7 +428,7 @@ def build():
         zone.SetLayerSet(layers)
         outline = zone.Outline()
         outline.NewOutline()
-        for x, y in ((x1, y1), (x2, y1), (x2, y2), (x1, y2)):
+        for x, y in poly:
             outline.Append(mm(x, y))
         board.Add(zone)
 
@@ -441,22 +462,28 @@ def build():
 
 
 def write_netclasses():
-    """Adds the Power net class and its net-name patterns to the project file (KiCad keeps net classes
+    """Writes the net classes and their net-name patterns to the project file (KiCad keeps net classes
     there, not in the board). Everything else in the file is left as it is."""
     path = os.path.join(PRJ, "emu16.kicad_pro")
     pro = json.load(open(path, encoding="utf-8"))
     ns = pro.setdefault("net_settings", {})
     classes = ns.setdefault("classes", [])
-    default = next((c for c in classes if c.get("name") == "Default"), {})
-    power = dict(default, priority=0, **POWER_NETCLASS)
-    ns["classes"] = [c for c in classes if c.get("name") != POWER_NETCLASS["name"]] + [power]
-    ns["netclass_patterns"] = [{"netclass": POWER_NETCLASS["name"], "pattern": p} for p in POWER_PATTERNS]
+    default = next((c for c in classes if c.get("name") == "Default"), {"name": "Default"})
+    default["track_width"] = DEFAULT_TRACK
+    names = {c["name"] for c in NETCLASSES}
+    ns["classes"] = [default] + [dict(default, **c) for c in NETCLASSES] + \
+        [c for c in classes if c.get("name") not in names | {"Default"}]
+    ns["netclass_patterns"] = [{"netclass": c, "pattern": p} for c, p in NETCLASS_PATTERNS]
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(pro, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
 
 if __name__ == "__main__":
+    # Once tracks are routed the board file is the source: never build over it.
+    out = os.path.join(PRJ, "emu16.kicad_pcb")
+    if os.path.exists(out) and "(segment" in open(out, encoding="utf-8").read() and "--force" not in sys.argv:
+        sys.exit("emu16.kicad_pcb has routed tracks; it is a source file now (pass --force to overwrite it)")
     write_footprints()
     write_netclasses()
     build()

@@ -2,7 +2,7 @@
 	(version 20260206)
 	(generator "emu16_gen_pcb")
 	(layer "F.Cu")
-	(descr "ESP32-S3 DevKit (YD-ESP32-S3) on two 1x22 2.54 mm female headers, rows 25.05 mm apart. Outline is the DevKit board (28.1 x 56.9 mm); USB end at the bottom.")
+	(descr "ESP32-S3 DevKit (YD-ESP32-S3) on two 1x22 2.54 mm female headers, rows 25.05 mm apart. Outline is the DevKit board (28.1 x 56.9 mm) and the module's antenna end (18.0 mm wide, 7.0 mm past the board); USB end at the bottom.")
 	(tags "ESP32 DevKitC socket")
 	(property "Reference" "REF**"
 		(at 12.525 -3.41 0)
@@ -39,6 +39,17 @@
 		(uuid "7f6a04ac-b821-51c5-88bb-5a996b28af23")
 	)
 	(fp_rect
+		(start 3.525 -8.91)
+		(end 21.525 -1.91)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "023b5635-a843-521d-bc9c-2e0632ef9f18")
+	)
+	(fp_rect
 		(start -1.525 -1.91)
 		(end 26.575 54.99)
 		(stroke
@@ -48,6 +59,17 @@
 		(fill no)
 		(layer "F.Fab")
 		(uuid "20a5523b-8bad-5be0-b1c9-2938c791fecc")
+	)
+	(fp_rect
+		(start 3.525 -8.91)
+		(end 21.525 -1.91)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "97eb0734-5e0d-56f7-b3f8-0ede4e15617e")
 	)
 	(fp_rect
 		(start -1.77 -1.77)

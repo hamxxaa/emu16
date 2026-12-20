@@ -11135,6 +11135,117 @@
 		(uuid "c8aa9534-ddb6-5ec4-aff0-008157bdfab3")
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 345.44 228.6 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "0681f860-c52c-5f63-99e0-37f7e79892be")
+		(property "Reference" "R18"
+			(at 347.98 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100R 1W"
+			(at 347.98 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
+			(at 345.44 228.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 345.44 228.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 345.44 228.6 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2c4bfa0c-8d28-5d08-98fd-354911da8fc5")
+		)
+		(pin "2"
+			(uuid "da5aba46-c8e0-526c-be23-0c7d409b521e")
+		)
+		(instances
+			(project "emu16"
+				(path "/e25d734a-623d-51e7-a1c1-5ea2132cea42"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 345.44 224.79)
+			(xy 345.44 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdac53c0-55da-58d8-b77a-b65f6d0f614d")
+	)
+	(label "+5V_SYS"
+		(at 345.44 222.25 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a67cb4fd-0d28-5c9e-9686-83beb0b71edb")
+	)
+	(wire
+		(pts
+			(xy 345.44 232.41)
+			(xy 345.44 234.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec8522c0-297e-5356-a116-1398b794f672")
+	)
+	(label "GND"
+		(at 345.44 234.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "491a437c-2282-58e0-8e13-5b87f2ffafbc")
+	)
+	(symbol
 		(lib_id "Jumper:Jumper_2_Open")
 		(at 345.44 228.6 0)
 		(unit 1)

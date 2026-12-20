@@ -29,7 +29,8 @@ W, H = 1500, 960  # canvas
 # Also left out: D3 (the 1N5822's leads are too thick for a breadboard), JP2-JP6 (solder jumpers that
 # stand in for U3 on the PCB; on a breadboard you would simply move wires) and C7, which is soldered
 # straight onto the powerbank board's B+ and B- pads: behind the breadboard's contacts it would not help.
-NOT_ON_BREADBOARD = {"J3", "J4", "J5", "D3", "C7", "JP2", "JP3", "JP4", "JP5", "JP6"}
+# R18 is a footprint that is not fitted.
+NOT_ON_BREADBOARD = {"J3", "J4", "J5", "D3", "C7", "JP2", "JP3", "JP4", "JP5", "JP6", "R18"}
 
 
 # ── connectivity model ───────────────────────────────────────────────────────────────────────────

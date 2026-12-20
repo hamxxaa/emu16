@@ -202,6 +202,7 @@ def pins_of(lib_id):
 
 # ── parts: (ref, lib_id, value, footprint, x, y, {pin: net}) ──────────────────────────────────────
 FP_R = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+FP_R1W = "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
 FP_C = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 FP_CP5 = "EMU16:CP_Radial_D5.0mm_P5.00mm"      # 10u, leads formed to 5.0 mm
 FP_CP10 = "Capacitor_THT:CP_Radial_D8.0mm_P5.00mm"   # 470u, 8x11
@@ -286,6 +287,9 @@ PARTS += [
      {1: "GND", 2: "PWR_GATE", 3: NC}),
     ("D1", "Device:D_Schottky", "1N5819", FP_D, 320.04, 218.44, {1: "+5V_U1", 2: "+5V_SYS"}),
     ("D2", "Device:D_Schottky", "1N5819", FP_D, 320.04, 238.76, {1: "+5V_U2", 2: "+5V_SYS"}),
+    # Minimum load for the FM5324, not fitted: the module stops 30 s after its load falls under about 80 mA.
+    # Fit it only if the board ever goes dark at idle; it then draws 50 mA (0.25 W) whenever SW9 is on.
+    ("R18", "Device:R", "100R 1W", FP_R1W, 345.44, 228.6, {1: "+5V_SYS", 2: "GND"}),
     # Optional shunt: fitted, both DevKits share one 5 V rail, so a USB cable in either board powers both and
     # neither is left unpowered next to a running one. Fit it only if both DevKits have a diode between each
     # USB connector and their 5V rail (the YD-ESP32-S3 boards do; their IN-OUT jumper must be bridged so USB
@@ -394,6 +398,9 @@ def extents(lib_id, nets):
     return top + 1.27, bottom
 
 
+DNP = {"R18"}   # footprint on the board, part not fitted
+
+
 def build():
     items = []
     seen_refs = set()
@@ -407,7 +414,7 @@ def build():
         is_flag = ref.startswith("#")
         no_bom = is_flag or lib_id in ("Mechanical:MountingHole", "Jumper:SolderJumper_2_Open")   # nothing to buy
         inst = ["symbol", ["lib_id", Q(lib_id)], ["at", x, y, 0], ["unit", 1], ["exclude_from_sim", "no"],
-                ["in_bom", "no" if no_bom else "yes"], ["on_board", "no" if is_flag else "yes"], ["dnp", "no"],
+                ["in_bom", "no" if no_bom else "yes"], ["on_board", "no" if is_flag else "yes"], ["dnp", "yes" if ref in DNP else "no"],
                 ["uuid", uid("sym", ref)]]
         if lib_id in ("Device:R", "Device:C", "Device:C_Polarized"):
             ref_at, val_at, just = (r(x + 2.54), r(y - 1.27)), (r(x + 2.54), r(y + 1.27)), "left"
